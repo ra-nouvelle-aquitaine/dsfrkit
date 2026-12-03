@@ -38,3 +38,34 @@ jobs:
 
       - name: Test
         run: pnpm test
+
+  react-19:
+    name: Composants sous React 19
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: lts/*
+          cache: pnpm
+
+      # Le dépôt développe en React 18 ; ce job vérifie que la plage `^18 || ^19` annoncée aux
+      # projets tient aussi en React 19.
+      - name: Install dependencies with React 19
+        run: |
+          npm pkg set "pnpm.overrides.react=^19.0.0" "pnpm.overrides.react-dom=^19.0.0" \
+            "pnpm.overrides.@types/react=^19.0.0" "pnpm.overrides.@types/react-dom=^19.0.0"
+          pnpm install --no-frozen-lockfile
+
+      - name: Typecheck
+        run: pnpm --filter @dsfrkit/react typecheck
+
+      - name: Test
+        run: pnpm --filter @dsfrkit/react test

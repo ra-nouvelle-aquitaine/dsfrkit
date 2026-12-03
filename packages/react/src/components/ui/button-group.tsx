@@ -167,7 +167,7 @@ export interface ButtonGroupItemProps
   extends React.ComponentPropsWithoutRef<typeof ToggleGroupPrimitive.Item> {}
 
 const ButtonGroupItem = React.forwardRef<
-  React.ElementRef<typeof ToggleGroupPrimitive.Item>,
+  React.ComponentRef<typeof ToggleGroupPrimitive.Item>,
   ButtonGroupItemProps
 >(({ className, children, onKeyDown, ...props }, ref) => {
   const context = React.useContext(ButtonGroupContext)

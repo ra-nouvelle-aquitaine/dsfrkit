@@ -34,7 +34,7 @@ const AvatarContext = React.createContext<VariantProps<typeof avatarVariants>>({
   shape: 'circle',
 })
 
-const Avatar = React.forwardRef<React.ElementRef<typeof AvatarPrimitive.Root>, AvatarProps>(
+const Avatar = React.forwardRef<React.ComponentRef<typeof AvatarPrimitive.Root>, AvatarProps>(
   ({ className, size, shape, ...props }, ref) => {
     const contextValue = React.useMemo(() => ({ size, shape }), [size, shape])
 
@@ -52,7 +52,7 @@ const Avatar = React.forwardRef<React.ElementRef<typeof AvatarPrimitive.Root>, A
 Avatar.displayName = AvatarPrimitive.Root.displayName
 
 const AvatarImage = React.forwardRef<
-  React.ElementRef<typeof AvatarPrimitive.Image>,
+  React.ComponentRef<typeof AvatarPrimitive.Image>,
   React.ComponentPropsWithoutRef<typeof AvatarPrimitive.Image>
 >(({ className, ...props }, ref) => (
   <AvatarPrimitive.Image
@@ -141,7 +141,7 @@ const AVATAR_COLOR_CLASSES: Record<string, string> = {
 }
 
 const AvatarFallback = React.forwardRef<
-  React.ElementRef<typeof AvatarPrimitive.Fallback>,
+  React.ComponentRef<typeof AvatarPrimitive.Fallback>,
   AvatarFallbackProps
 >(({ className, autoColor, children, ...props }, ref) => {
   const { shape } = React.useContext(AvatarContext)

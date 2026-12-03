@@ -58,7 +58,7 @@ const radioVariants = cva(
 
 /* RadioGroup */
 const RadioGroup = React.forwardRef<
-  React.ElementRef<typeof RadioGroupPrimitive.Root>,
+  React.ComponentRef<typeof RadioGroupPrimitive.Root>,
   React.ComponentPropsWithoutRef<typeof RadioGroupPrimitive.Root>
 >(({ className, ...props }, ref) => (
   <RadioGroupPrimitive.Root ref={ref} className={cn('grid gap-3', className)} {...props} />
@@ -83,7 +83,7 @@ export interface RadioGroupItemProps
 }
 
 const RadioGroupItem = React.forwardRef<
-  React.ElementRef<typeof RadioGroupPrimitive.Item>,
+  React.ComponentRef<typeof RadioGroupPrimitive.Item>,
   RadioGroupItemProps
 >(({ className, variant, size, label, hint, pictogram, id, ...props }, ref) => {
   const generatedId = React.useId()

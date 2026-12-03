@@ -11,7 +11,7 @@ type HeaderContextValue = {
   mobileOpen: boolean
   setMobileOpen: React.Dispatch<React.SetStateAction<boolean>>
   mobileMenuId: string
-  mobileButtonRef: React.RefObject<HTMLButtonElement>
+  mobileButtonRef: { current: HTMLButtonElement | null }
 }
 
 const HeaderContext = React.createContext<HeaderContextValue>({
@@ -38,7 +38,7 @@ const Header = React.forwardRef<HTMLElement, HeaderProps>(
   ({ className, children, size, ...props }, ref) => {
     const [mobileOpen, setMobileOpen] = React.useState(false)
     const mobileMenuId = React.useId()
-    const mobileButtonRef = React.useRef<HTMLButtonElement>(null)
+    const mobileButtonRef = React.useRef<HTMLButtonElement | null>(null)
 
     const contextValue = React.useMemo(
       () => ({ mobileOpen, setMobileOpen, mobileMenuId, mobileButtonRef }),

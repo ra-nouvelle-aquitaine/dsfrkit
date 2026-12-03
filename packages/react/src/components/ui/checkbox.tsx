@@ -71,7 +71,7 @@ export interface CheckboxProps
  * <Checkbox label="Obligatoire" error="Ce champ est requis" variant="error" />
  * ```
  */
-const Checkbox = React.forwardRef<React.ElementRef<typeof CheckboxPrimitive.Root>, CheckboxProps>(
+const Checkbox = React.forwardRef<React.ComponentRef<typeof CheckboxPrimitive.Root>, CheckboxProps>(
   (
     {
       className,

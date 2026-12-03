@@ -11,7 +11,7 @@ pnpm add @dsfrkit/react @dsfrkit/icons @dsfrkit/tokens
 pnpm add -D @dsfrkit/config tailwindcss
 ```
 
-Dépendances attendues : `react` et `react-dom` 18, `tailwindcss` 3.4.
+Dépendances attendues : `react` et `react-dom` 18 ou 19, `tailwindcss` 3.4.
 
 ### Tailwind
 

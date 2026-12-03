@@ -72,7 +72,7 @@ export interface ToggleProps
  * <Toggle label="Bluetooth" error="Impossible d'activer le Bluetooth" />
  * ```
  */
-const Toggle = React.forwardRef<React.ElementRef<typeof SwitchPrimitive.Root>, ToggleProps>(
+const Toggle = React.forwardRef<React.ComponentRef<typeof SwitchPrimitive.Root>, ToggleProps>(
   (
     {
       className,
