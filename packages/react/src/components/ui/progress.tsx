@@ -53,7 +53,7 @@ export interface ProgressProps
   animationDuration?: number
 }
 
-const Progress = React.forwardRef<React.ElementRef<typeof ProgressPrimitive.Root>, ProgressProps>(
+const Progress = React.forwardRef<React.ComponentRef<typeof ProgressPrimitive.Root>, ProgressProps>(
   ({ className, value, animationDuration = 500, variant, size, ...props }, ref) => {
     const clampedValue = value == null ? null : Math.min(100, Math.max(0, value))
 

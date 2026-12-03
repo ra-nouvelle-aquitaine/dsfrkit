@@ -26,7 +26,7 @@ export interface RangeProps extends React.ComponentPropsWithoutRef<typeof Slider
  * <Range label="Budget" min={0} max={100} showValue formatValue={(v) => \`\${v} €\`} />
  * ```
  */
-const Range = React.forwardRef<React.ElementRef<typeof SliderPrimitive.Root>, RangeProps>(
+const Range = React.forwardRef<React.ComponentRef<typeof SliderPrimitive.Root>, RangeProps>(
   (
     {
       className,
