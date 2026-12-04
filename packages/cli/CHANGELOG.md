@@ -1,3 +1,8 @@
+# [v1.3.0](https://github.com/ra-nouvelle-aquitaine/dsfrkit/compare/@dsfrkit/cli@1.2.2...@dsfrkit/cli@1.3.0) (2026-12-04)
+
+## ✨ Nouvelles fonctionnalités
+- [`ac8fe2c`](https://github.com/ra-nouvelle-aquitaine/dsfrkit/commit/ac8fe2c)  react : compatible React 19, sans casser React 18
+
 # [v1.2.2](https://github.com/ra-nouvelle-aquitaine/dsfrkit/compare/@dsfrkit/cli@1.2.1...@dsfrkit/cli@1.2.2) (2026-09-14)
 
 ## 📝 Documentation
