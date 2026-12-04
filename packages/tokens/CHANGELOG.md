@@ -1,3 +1,8 @@
+# [v1.5.1](https://github.com/ra-nouvelle-aquitaine/dsfrkit/compare/@dsfrkit/tokens@1.5.0...@dsfrkit/tokens@1.5.1) (2026-12-04)
+
+## 📦 Dépendances
+- [`2402090`](https://github.com/ra-nouvelle-aquitaine/dsfrkit/commit/2402090)  dépendances : mises à jour mineures et correctives (Radix, date-fns, tailwind-merge, Vite, Storybook 10.6)
+
 # [v1.5.0](https://github.com/ra-nouvelle-aquitaine/dsfrkit/compare/@dsfrkit/tokens@1.4.0...@dsfrkit/tokens@1.5.0) (2026-10-30)
 
 ## ✨ Nouvelles fonctionnalités
