@@ -64,8 +64,9 @@ jobs:
             "pnpm.overrides.@types/react=^19.0.0" "pnpm.overrides.@types/react-dom=^19.0.0"
           pnpm install --no-frozen-lockfile
 
+      # Turbo construit d'abord les paquets dont dépendent les composants (icônes, jetons).
       - name: Typecheck
-        run: pnpm --filter @dsfrkit/react typecheck
+        run: pnpm typecheck --filter=@dsfrkit/react
 
       - name: Test
-        run: pnpm --filter @dsfrkit/react test
+        run: pnpm test --filter=@dsfrkit/react
