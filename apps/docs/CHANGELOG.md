@@ -1,3 +1,21 @@
+# [v1.7.4](https://github.com/ra-nouvelle-aquitaine/dsfrkit/compare/docs@1.7.3...docs@1.7.4) (2026-12-04)
+
+## 🐛 Corrections de bugs
+- [`7c4fa6b`](https://github.com/ra-nouvelle-aquitaine/dsfrkit/commit/7c4fa6b)  suite de la revue : user-event déclaré, thème initial et plage Node 
+
+## 📦 Dépendances
+- [`2402090`](https://github.com/ra-nouvelle-aquitaine/dsfrkit/commit/2402090)  dépendances : mises à jour mineures et correctives (Radix, date-fns, tailwind-merge, Vite, Storybook 10.6) 
+- [`00976b1`](https://github.com/ra-nouvelle-aquitaine/dsfrkit/commit/00976b1)  dépendances : Vitest 5, jest-dom 8, Biome 2.6 et semantic-release changelog 7 / git 11 
+- [`c2bb7ec`](https://github.com/ra-nouvelle-aquitaine/dsfrkit/commit/c2bb7ec)  doc : Storybook 11, bascule clair/sombre native 
+
+
+
+### Dependencies
+
+* **@dsfrkit/config:** upgraded to 1.4.2
+* **@dsfrkit/react:** upgraded to 1.7.1
+* **@dsfrkit/tokens:** upgraded to 1.5.1
+
 # [v1.7.3](https://github.com/ra-nouvelle-aquitaine/dsfrkit/compare/docs@1.7.2...docs@1.7.3) (2026-12-04)
 
 
