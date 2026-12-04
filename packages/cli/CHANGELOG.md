@@ -1,3 +1,8 @@
+# [v1.3.1](https://github.com/ra-nouvelle-aquitaine/dsfrkit/compare/@dsfrkit/cli@1.3.0...@dsfrkit/cli@1.3.1) (2026-12-04)
+
+## 📦 Dépendances
+- [`2402090`](https://github.com/ra-nouvelle-aquitaine/dsfrkit/commit/2402090)  dépendances : mises à jour mineures et correctives (Radix, date-fns, tailwind-merge, Vite, Storybook 10.6)
+
 # [v1.3.0](https://github.com/ra-nouvelle-aquitaine/dsfrkit/compare/@dsfrkit/cli@1.2.2...@dsfrkit/cli@1.3.0) (2026-12-04)
 
 ## ✨ Nouvelles fonctionnalités
