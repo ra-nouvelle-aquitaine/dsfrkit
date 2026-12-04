@@ -29,6 +29,12 @@ const TestLink = ({ children, ...props }: { children?: React.ReactNode } & Recor
 const withRouter = (ui: React.ReactNode) =>
   render(<RouterProvider Link={TestLink}>{ui}</RouterProvider>)
 
+const ToLink = ({ children, ...props }: { children?: React.ReactNode } & Record<string, any>) => (
+  <a data-to={props.to} href={props.to}>
+    {children}
+  </a>
+)
+
 describe('RouterAnchor', () => {
   it('should render a native anchor when no RouterProvider is mounted', () => {
     render(
@@ -78,15 +84,6 @@ describe('RouterAnchor', () => {
   })
 
   it('should apply linkPropsAdapter so routers expecting `to` receive it', () => {
-    const ToLink = ({
-      children,
-      ...props
-    }: { children?: React.ReactNode } & Record<string, any>) => (
-      <a data-to={props.to} href={props.to}>
-        {children}
-      </a>
-    )
-
     render(
       <RouterProvider
         Link={ToLink}

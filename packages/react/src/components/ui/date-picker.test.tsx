@@ -7,6 +7,26 @@ import { DatePicker } from './date-picker'
 const sameDay = (date: Date | undefined, year: number, month: number, day: number) =>
   date?.getFullYear() === year && date.getMonth() === month && date.getDate() === day
 
+function ControlledWithButtons() {
+  const [date, setDate] = useState<Date | undefined>(new Date(2026, 8, 1))
+  return (
+    <>
+      <DatePicker label="Date" value={date} onValueChange={setDate} />
+      <button type="button" onClick={() => setDate(new Date(2026, 11, 25))}>
+        Noël
+      </button>
+      <button type="button" onClick={() => setDate(undefined)}>
+        Vider
+      </button>
+    </>
+  )
+}
+
+function ControlledEmpty() {
+  const [date, setDate] = useState<Date | undefined>()
+  return <DatePicker label="Date" value={date} onValueChange={setDate} />
+}
+
 describe('Component: DatePicker (DSFR)', () => {
   it('should render the label, the format hint and the calendar button', () => {
     render(<DatePicker label="Date de naissance" />)
@@ -163,21 +183,7 @@ describe('Component: DatePicker (DSFR)', () => {
 
   it('should follow the value in controlled mode, including an emptied value', async () => {
     const user = userEvent.setup()
-    function Controlled() {
-      const [date, setDate] = useState<Date | undefined>(new Date(2026, 8, 1))
-      return (
-        <>
-          <DatePicker label="Date" value={date} onValueChange={setDate} />
-          <button type="button" onClick={() => setDate(new Date(2026, 11, 25))}>
-            Noël
-          </button>
-          <button type="button" onClick={() => setDate(undefined)}>
-            Vider
-          </button>
-        </>
-      )
-    }
-    render(<Controlled />)
+    render(<ControlledWithButtons />)
 
     const input = screen.getByLabelText('Date')
     expect(input).toHaveValue('01/09/2026')
@@ -191,11 +197,7 @@ describe('Component: DatePicker (DSFR)', () => {
 
   it('should keep an invalid text typed in controlled mode', async () => {
     const user = userEvent.setup()
-    function Controlled() {
-      const [date, setDate] = useState<Date | undefined>()
-      return <DatePicker label="Date" value={date} onValueChange={setDate} />
-    }
-    render(<Controlled />)
+    render(<ControlledEmpty />)
 
     await user.type(screen.getByLabelText('Date'), '3102')
 
