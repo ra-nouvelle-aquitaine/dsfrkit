@@ -1,6 +1,5 @@
 import type { Preview } from '@storybook/react-vite'
 import React from 'react'
-import { useDarkMode } from 'storybook-dark-mode'
 import { dsfrTheme } from './dsfr-theme'
 import '../src/index.css'
 import { ThemeProvider, useTheme } from '@dsfrkit/react'
@@ -14,18 +13,25 @@ import {
   Subtitle,
   Title,
 } from '@storybook/addon-docs/blocks'
+import { GLOBALS_UPDATED, SET_GLOBALS } from 'storybook/internal/core-events'
 import { addons } from 'storybook/preview-api'
-import { DARK_MODE_EVENT_NAME } from 'storybook-dark-mode'
 import { CliInstallation } from '../src/components/CliInstallation'
+import { initialTheme } from './theme-global'
 
 const CustomDocsContainer = (props: React.ComponentProps<typeof BaseDocsContainer>) => {
-  const [isDark, setDark] = React.useState(false)
+  const [isDark, setDark] = React.useState(() => initialTheme() === 'dark')
 
+  // Le conteneur des docs est hors des décorateurs : il suit le global `theme` par le canal.
   React.useEffect(() => {
     const channel = addons.getChannel()
-    // Initializer and listener
-    channel.on(DARK_MODE_EVENT_NAME, setDark)
-    return () => channel.removeListener(DARK_MODE_EVENT_NAME, setDark)
+    const onGlobals = ({ globals }: { globals?: Record<string, unknown> }) =>
+      setDark(globals?.theme === 'dark')
+    channel.on(SET_GLOBALS, onGlobals)
+    channel.on(GLOBALS_UPDATED, onGlobals)
+    return () => {
+      channel.removeListener(SET_GLOBALS, onGlobals)
+      channel.removeListener(GLOBALS_UPDATED, onGlobals)
+    }
   }, [])
 
   const currentTheme = isDark ? dsfrTheme.dark : dsfrTheme.light
@@ -113,7 +119,13 @@ const ThemeSync = ({
 }
 
 const RealThemeWrapper = ({ children, context }: { children: React.ReactNode; context: any }) => {
-  const isDark = useDarkMode()
+  const isDark = context.globals?.theme === 'dark'
+
+  // Classe light/dark sur <html> pour les styles qui s'y réfèrent.
+  React.useEffect(() => {
+    document.documentElement.classList.toggle('dark', isDark)
+    document.documentElement.classList.toggle('light', !isDark)
+  }, [isDark])
 
   return React.createElement(
     ThemeProvider,
@@ -130,7 +142,7 @@ const RealThemeWrapper = ({ children, context }: { children: React.ReactNode; co
 }
 
 const ThemeWrapper = ({ children, context }: { children: React.ReactNode; context: any }) => {
-  // Bypass storybook-dark-mode useDarkMode crash in Vitest due to duplicate React instances or missing channels
+  // En test (Vitest), thème clair fixe : les rendus restent identiques quel que soit le poste.
   const isTest = typeof process !== 'undefined' && process.env.NODE_ENV === 'test'
 
   if (isTest) {
@@ -148,6 +160,21 @@ const ThemeWrapper = ({ children, context }: { children: React.ReactNode; contex
 }
 
 const preview: Preview = {
+  globalTypes: {
+    theme: {
+      description: 'Thème clair ou sombre',
+      toolbar: {
+        title: 'Thème',
+        icon: 'mirror',
+        items: [
+          { value: 'light', icon: 'sun', title: 'Clair' },
+          { value: 'dark', icon: 'moon', title: 'Sombre' },
+        ],
+        dynamicTitle: true,
+      },
+    },
+  },
+  initialGlobals: { theme: initialTheme() },
   argTypes: {
     // Masquer globalement les props Radix internes non pertinentes pour la doc
     asChild: { table: { disable: true } },
@@ -193,14 +220,6 @@ const preview: Preview = {
         type: 'dynamic',
         language: 'tsx',
       },
-    },
-    darkMode: {
-      dark: { ...dsfrTheme.dark, brandImage: './logo-dark.svg' },
-      light: { ...dsfrTheme.light, brandImage: './logo-light.svg' },
-      stylePreview: true,
-      darkClass: 'dark',
-      lightClass: 'light',
-      classTarget: 'html',
     },
     // ... viewport and controls ...
     viewport: {

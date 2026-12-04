@@ -27,7 +27,7 @@ const meta = {
       control: 'text',
       description:
         "Le titre générique ou la description lue par les lecteurs d'écran attachée au tableau.",
-      defaultValue: 'Liste des agents',
+      table: { defaultValue: { summary: 'Liste des agents' } },
     },
     captionHidden: {
       control: 'boolean',
