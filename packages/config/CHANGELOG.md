@@ -1,3 +1,11 @@
+# [v1.4.2](https://github.com/ra-nouvelle-aquitaine/dsfrkit/compare/@dsfrkit/config@1.4.1...@dsfrkit/config@1.4.2) (2026-12-04)
+
+
+
+### Dependencies
+
+* **@dsfrkit/tokens:** upgraded to 1.5.1
+
 # [v1.4.1](https://github.com/ra-nouvelle-aquitaine/dsfrkit/compare/@dsfrkit/config@1.4.0...@dsfrkit/config@1.4.1) (2026-10-30)
 
 
