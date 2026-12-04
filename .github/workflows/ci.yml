@@ -70,3 +70,35 @@ jobs:
 
       - name: Test
         run: pnpm test --filter=@dsfrkit/react
+
+  storybook:
+    name: Stories et accessibilité
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: lts/*
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      # Les stories importent les paquets publiés depuis leur dossier dist.
+      - name: Build packages
+        run: pnpm build --filter=docs^...
+
+      - name: Install Chromium
+        run: pnpm --filter docs exec playwright install --with-deps chromium-headless-shell
+
+      # Chaque story est rendue dans Chromium ; l'addon a11y y relève les écarts d'accessibilité
+      # en avertissement (mode « todo » par défaut).
+      - name: Test stories
+        run: pnpm --filter docs test-storybook:ci

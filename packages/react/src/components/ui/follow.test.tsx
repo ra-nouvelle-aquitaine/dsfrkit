@@ -10,6 +10,8 @@ import {
   FollowTitle,
 } from './follow'
 
+const CustomLink = () => <a href="https://www.linkedin.com">LinkedIn</a>
+
 describe('Component: Follow (fr-follow)', () => {
   it('should submit the typed email address', async () => {
     const user = userEvent.setup()
@@ -100,7 +102,6 @@ describe('Component: Follow (fr-follow)', () => {
   })
 
   it('should render the title and list when title is explicit, whatever the children', () => {
-    const CustomLink = () => <a href="https://www.linkedin.com">LinkedIn</a>
     render(
       <FollowSocial title="Retrouvez-nous">
         <CustomLink />
