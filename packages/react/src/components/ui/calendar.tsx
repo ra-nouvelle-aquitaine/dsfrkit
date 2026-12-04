@@ -7,6 +7,34 @@ import { buttonVariants } from './button'
 
 export type CalendarProps = React.ComponentProps<typeof DayPicker>
 
+const CHEVRON_PATHS = {
+  left: 'm15 18-6-6 6-6',
+  right: 'm9 18 6-6-6-6',
+  up: 'm18 15-6-6-6 6',
+  down: 'm6 9 6 6 6-6',
+} as const
+
+// Hors du rendu de Calendar : un composant recréé à chaque rendu ferait remonter le DOM des flèches.
+function CalendarChevron({ orientation = 'right' }: { orientation?: keyof typeof CHEVRON_PATHS }) {
+  return (
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      width="24"
+      height="24"
+      viewBox="0 0 24 24"
+      fill="none"
+      aria-hidden="true"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className="h-4 w-4"
+    >
+      <path d={CHEVRON_PATHS[orientation]} />
+    </svg>
+  )
+}
+
 /**
  * Composant de calendrier interactif basé sur react-day-picker v9.
  * Conçu pour s'intégrer harmonieusement avec le DSFR et les DatePickers complexes.
@@ -65,84 +93,7 @@ function Calendar({ className, classNames, showOutsideDays = true, ...props }: C
         dropdown_icon: 'h-4 w-4 opacity-50 shrink-0',
         ...classNames,
       }}
-      components={{
-        Chevron: (chevronProps) => {
-          if (chevronProps.orientation === 'left') {
-            return (
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                width="24"
-                height="24"
-                viewBox="0 0 24 24"
-                fill="none"
-                aria-hidden="true"
-                stroke="currentColor"
-                strokeWidth="2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                className="h-4 w-4"
-              >
-                <path d="m15 18-6-6 6-6" />
-              </svg>
-            )
-          }
-          if (chevronProps.orientation === 'down') {
-            return (
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                width="24"
-                height="24"
-                viewBox="0 0 24 24"
-                fill="none"
-                aria-hidden="true"
-                stroke="currentColor"
-                strokeWidth="2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                className="h-4 w-4"
-              >
-                <path d="m6 9 6 6 6-6" />
-              </svg>
-            )
-          }
-          if (chevronProps.orientation === 'up') {
-            return (
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                width="24"
-                height="24"
-                viewBox="0 0 24 24"
-                fill="none"
-                aria-hidden="true"
-                stroke="currentColor"
-                strokeWidth="2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                className="h-4 w-4"
-              >
-                <path d="m18 15-6-6-6 6" />
-              </svg>
-            )
-          }
-          return (
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              width="24"
-              height="24"
-              viewBox="0 0 24 24"
-              fill="none"
-              aria-hidden="true"
-              stroke="currentColor"
-              strokeWidth="2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              className="h-4 w-4"
-            >
-              <path d="m9 18 6-6-6-6" />
-            </svg>
-          )
-        },
-      }}
+      components={{ Chevron: CalendarChevron }}
       {...props}
     />
   )
