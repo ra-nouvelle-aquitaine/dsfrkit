@@ -1,3 +1,16 @@
+# [v1.5.8](https://github.com/ra-nouvelle-aquitaine/dsfrkit/compare/example-react-vite@1.5.7...example-react-vite@1.5.8) (2026-12-04)
+
+## 📦 Dépendances
+- [`2402090`](https://github.com/ra-nouvelle-aquitaine/dsfrkit/commit/2402090)  dépendances : mises à jour mineures et correctives (Radix, date-fns, tailwind-merge, Vite, Storybook 10.6) 
+
+
+
+### Dependencies
+
+* **@dsfrkit/config:** upgraded to 1.4.2
+* **@dsfrkit/react:** upgraded to 1.7.1
+* **@dsfrkit/tokens:** upgraded to 1.5.1
+
 # [v1.5.7](https://github.com/ra-nouvelle-aquitaine/dsfrkit/compare/example-react-vite@1.5.6...example-react-vite@1.5.7) (2026-12-04)
 
 
