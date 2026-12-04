@@ -1,3 +1,12 @@
+# [v1.7.1](https://github.com/ra-nouvelle-aquitaine/dsfrkit/compare/@dsfrkit/react@1.7.0...@dsfrkit/react@1.7.1) (2026-12-04)
+
+## 🐛 Corrections de bugs
+- [`5f913ee`](https://github.com/ra-nouvelle-aquitaine/dsfrkit/commit/5f913ee)  calendar : flèches définies hors du rendu 
+
+## 📦 Dépendances
+- [`2402090`](https://github.com/ra-nouvelle-aquitaine/dsfrkit/commit/2402090)  dépendances : mises à jour mineures et correctives (Radix, date-fns, tailwind-merge, Vite, Storybook 10.6) 
+- [`00976b1`](https://github.com/ra-nouvelle-aquitaine/dsfrkit/commit/00976b1)  dépendances : Vitest 5, jest-dom 8, Biome 2.6 et semantic-release changelog 7 / git 11
+
 # [v1.7.0](https://github.com/ra-nouvelle-aquitaine/dsfrkit/compare/@dsfrkit/react@1.6.1...@dsfrkit/react@1.7.0) (2026-12-04)
 
 ## ✨ Nouvelles fonctionnalités
