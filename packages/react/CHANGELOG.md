@@ -1,8 +1,3 @@
-# [v1.7.0](https://github.com/ra-nouvelle-aquitaine/dsfrkit/compare/@dsfrkit/react@1.6.1...@dsfrkit/react@1.7.0) (2026-12-04)
-
-## ✨ Nouvelles fonctionnalités
-- [`ac8fe2c`](https://github.com/ra-nouvelle-aquitaine/dsfrkit/commit/ac8fe2c)  react : compatible React 19, sans casser React 18
-
 # [v1.6.1](https://github.com/ra-nouvelle-aquitaine/dsfrkit/compare/@dsfrkit/react@1.6.0...@dsfrkit/react@1.6.1) (2026-10-30)
 
 ## 🐛 Corrections de bugs
