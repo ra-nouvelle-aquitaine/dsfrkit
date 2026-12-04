@@ -51,7 +51,8 @@ const ThemeSync = ({
 }) => {
   const { resolvedTheme, setTheme } = useTheme()
 
-  const lastIsDark = React.useRef(isDark)
+  // `undefined` au montage : le thème du fournisseur s'aligne d'emblée sur celui de la barre d'outils.
+  const lastIsDark = React.useRef<boolean | undefined>(undefined)
 
   React.useEffect(() => {
     // Si isDark n'a pas vraiment changé depuis la dernière fois qu'on l'a observé,
