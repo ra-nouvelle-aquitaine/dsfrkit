@@ -59,6 +59,26 @@ describe('Component: Stepper (DSFR)', () => {
     expect(active?.className).not.toMatch(/animate-stepper-shine(\s|$)/)
   })
 
+  it("colore l'étape courante en primaire par défaut", () => {
+    const { container } = render(<Stepper steps={steps} currentStep={2} />)
+    expect(segmentsOf(container)[1]).toHaveClass('bg-primary')
+  })
+
+  it("colore l'étape courante selon `currentStepVariant`, sans toucher aux autres", () => {
+    const { container } = render(
+      <Stepper
+        steps={steps.map((step, index) => (index === 0 ? { ...step, variant: 'success' } : step))}
+        currentStep={2}
+        currentStepVariant="error"
+      />
+    )
+    const [premier, courant, suivant] = segmentsOf(container)
+    expect(premier).toHaveClass('bg-success')
+    expect(courant).toHaveClass('bg-destructive')
+    expect(courant).not.toHaveClass('bg-primary')
+    expect(suivant).toHaveClass('bg-background-contrast')
+  })
+
   it("ne change pas la barre de progression accessible lorsqu'elle est animée", () => {
     const { container: fixe } = render(<Stepper steps={steps} currentStep={2} />)
     const { container: anime } = render(<Stepper steps={steps} currentStep={2} animated />)

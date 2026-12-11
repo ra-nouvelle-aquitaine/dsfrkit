@@ -27,6 +27,12 @@ export interface StepperProps extends React.HTMLAttributes<HTMLDivElement> {
    * `@dsfrkit/config` : sans lui, le segment reste fixe. Par défaut: false.
    */
   animated?: boolean
+  /**
+   * Couleur du segment de l'étape courante (par défaut: 'primary'). Par exemple 'error'
+   * quand l'étape en cours a échoué. La couleur ne porte pas l'information à elle seule :
+   * dites aussi l'état de l'étape dans le texte (titre, `stepLabel` ou contenu voisin).
+   */
+  currentStepVariant?: NonNullable<StepperStep['variant']>
 }
 
 const variantColorMap: Record<string, string> = {
@@ -67,6 +73,7 @@ const shineClasses = {
  * ]
  * <Stepper steps={steps} currentStep={3} />
  * <Stepper steps={steps} currentStep={2} animated />
+ * <Stepper steps={steps} currentStep={2} currentStepVariant="error" />
  * ```
  */
 const Stepper = React.forwardRef<HTMLDivElement, StepperProps>(
@@ -78,6 +85,7 @@ const Stepper = React.forwardRef<HTMLDivElement, StepperProps>(
       stepLabel,
       orientation = 'horizontal',
       animated = false,
+      currentStepVariant = 'primary',
       ...props
     },
     ref
@@ -130,7 +138,7 @@ const Stepper = React.forwardRef<HTMLDivElement, StepperProps>(
             const stepColor = isCompleted
               ? (variantColorMap[step.variant ?? 'primary'] ?? 'bg-primary')
               : isActive
-                ? 'bg-primary'
+                ? variantColorMap[currentStepVariant]
                 : 'bg-background-contrast'
             return (
               <div
