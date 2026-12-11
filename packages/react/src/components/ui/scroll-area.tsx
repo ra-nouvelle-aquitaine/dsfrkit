@@ -49,7 +49,7 @@ const ScrollBar = React.forwardRef<
     )}
     {...props}
   >
-    <ScrollAreaPrimitive.ScrollAreaThumb className="relative flex-1 bg-border transition-colors hover:bg-grey-600 motion-reduce:transition-none" />
+    <ScrollAreaPrimitive.ScrollAreaThumb className="relative flex-1 bg-border transition-colors hover:bg-border-contrast motion-reduce:transition-none" />
   </ScrollAreaPrimitive.ScrollAreaScrollbar>
 ))
 ScrollBar.displayName = ScrollAreaPrimitive.ScrollAreaScrollbar.displayName
