@@ -42,6 +42,12 @@ const meta = {
       description: "Index de l'étape courante (commence à 1)",
       table: { type: { summary: 'number' } },
     },
+    animated: {
+      control: 'boolean',
+      description:
+        "Anime le segment de l'étape courante d'un reflet qui le traverse, pour signaler une étape en train de se faire. Désactivé sous `prefers-reduced-motion: reduce`.",
+      table: { type: { summary: 'boolean' }, defaultValue: { summary: 'false' } },
+    },
   },
 } satisfies Meta<typeof Stepper>
 
@@ -101,6 +107,24 @@ export const MixedVariants: Story = {
     ],
     currentStep: 4,
   },
+}
+
+export const AnimatedCurrentStep: Story = {
+  name: 'Étape en cours animée',
+  args: { steps, currentStep: 2, animated: true },
+  parameters: {
+    docs: {
+      description: {
+        story:
+          "Avec `animated`, un reflet traverse en boucle le segment de l'étape courante pour montrer qu'elle est en train de se faire (traitement, envoi, vérification). L'animation est purement décorative et ne se joue pas lorsque l'usager a demandé à réduire les animations.",
+      },
+    },
+  },
+}
+
+export const AnimatedCurrentStepVertical: Story = {
+  name: 'Étape en cours animée (verticale)',
+  args: { steps, currentStep: 3, orientation: 'vertical', animated: true },
 }
 
 type FormValues = {

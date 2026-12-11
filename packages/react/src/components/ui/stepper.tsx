@@ -18,6 +18,15 @@ export interface StepperProps extends React.HTMLAttributes<HTMLDivElement> {
   stepLabel?: string
   /** Orientation de la barre de progression (par défaut: horizontal) */
   orientation?: 'horizontal' | 'vertical'
+  /**
+   * Anime le segment de l'étape courante pour signaler une étape en train de se faire :
+   * un reflet clair le traverse en boucle (de gauche à droite, ou de haut en bas en vertical).
+   * Purement décoratif : la barre de progression et son libellé ne changent pas, et aucune
+   * animation n'est jouée lorsque l'usager a demandé à réduire les animations
+   * (`prefers-reduced-motion: reduce`). L'animation est fournie par le preset
+   * `@dsfrkit/config` : sans lui, le segment reste fixe. Par défaut: false.
+   */
+  animated?: boolean
 }
 
 const variantColorMap: Record<string, string> = {
@@ -29,10 +38,25 @@ const variantColorMap: Record<string, string> = {
 }
 
 /**
+ * Reflet du segment de l'étape courante quand `animated` est actif. Les keyframes
+ * `stepper-shine` et `stepper-shine-vertical` viennent du preset `@dsfrkit/config`.
+ * Hors animation, le reflet reste caché hors du segment, puis il est masqué sous
+ * `prefers-reduced-motion: reduce`.
+ */
+const shineClasses = {
+  horizontal:
+    "relative overflow-hidden after:content-[''] after:absolute after:inset-y-0 after:left-0 after:w-[45%] after:translate-x-[-110%] after:bg-gradient-to-r after:from-transparent after:via-grey-1000/55 after:to-transparent motion-safe:after:animate-stepper-shine motion-reduce:after:hidden",
+  vertical:
+    "relative overflow-hidden after:content-[''] after:absolute after:inset-x-0 after:top-0 after:h-[45%] after:translate-y-[-110%] after:bg-gradient-to-b after:from-transparent after:via-grey-1000/55 after:to-transparent motion-safe:after:animate-stepper-shine-vertical motion-reduce:after:hidden",
+} as const
+
+/**
  * Composant Stepper (Indicateur d'étapes) DSFR — fr-stepper
  * Conforme : https://www.systeme-de-design.gouv.fr/elements-d-interface/composants/indicateur-d-etapes
  *
  * Chaque étape peut avoir sa propre couleur via la prop `variant` dans l'objet step.
+ * La prop `animated` signale une étape en cours de traitement par un reflet qui traverse
+ * le segment de l'étape courante.
  *
  * @example
  * ```tsx
@@ -42,10 +66,22 @@ const variantColorMap: Record<string, string> = {
  *   { title: 'Confirmation' },
  * ]
  * <Stepper steps={steps} currentStep={3} />
+ * <Stepper steps={steps} currentStep={2} animated />
  * ```
  */
 const Stepper = React.forwardRef<HTMLDivElement, StepperProps>(
-  ({ className, steps, currentStep, stepLabel, orientation = 'horizontal', ...props }, ref) => {
+  (
+    {
+      className,
+      steps,
+      currentStep,
+      stepLabel,
+      orientation = 'horizontal',
+      animated = false,
+      ...props
+    },
+    ref
+  ) => {
     const total = steps.length
     if (total === 0) return null
 
@@ -102,7 +138,8 @@ const Stepper = React.forwardRef<HTMLDivElement, StepperProps>(
                 className={cn(
                   'flex-1 transition-colors',
                   orientation === 'horizontal' ? 'h-2' : 'w-2',
-                  stepColor
+                  stepColor,
+                  animated && isActive && shineClasses[orientation]
                 )}
                 aria-hidden="true"
               />
