@@ -95,6 +95,30 @@ describe('DSFR Tailwind Preset', () => {
     expect(result.css).toContain('@media (min-width: 48em)')
   })
 
+  it('should generate the Stepper shine animations, guarded by reduced motion', async () => {
+    const config: Config = {
+      presets: [dsfrPreset as Config],
+      content: [
+        {
+          raw: 'motion-safe:after:animate-stepper-shine motion-safe:after:animate-stepper-shine-vertical after:via-grey-1000/55',
+        },
+      ],
+      corePlugins: { preflight: false },
+    }
+
+    const result = await postcss([tailwindcss(config)]).process('@tailwind utilities;', {
+      from: undefined,
+    })
+
+    expect(result.css).toContain('@keyframes stepper-shine')
+    expect(result.css).toContain('@keyframes stepper-shine-vertical')
+    expect(result.css).toContain('translateX(250%)')
+    expect(result.css).toContain('translateY(250%)')
+    expect(result.css).toContain('animation: stepper-shine 1.6s ease-in-out infinite')
+    expect(result.css).toContain('@media (prefers-reduced-motion: no-preference)')
+    expect(result.css).toContain('rgb(255 255 255 / 0.55)')
+  })
+
   it('should inject plugins', () => {
     expect(Array.isArray(dsfrPreset.plugins)).toBe(true)
     expect(dsfrPreset.plugins?.length).toBeGreaterThan(0)
