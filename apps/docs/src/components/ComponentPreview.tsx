@@ -325,14 +325,19 @@ function FichePreview({
   dossier: Dossier
   onStatut: (statut: Statut) => void
 }) {
+  // Identifiant unique par événement : deux actions identiques restent distinctes.
+  const prochainId = useRef(3)
   const [historique, setHistorique] = useState([
-    { date: '2026-09-02', texte: 'Pièce « Photo d’identité » ajoutée' },
-    { date: dossier.depot, texte: `Dossier déposé par ${dossier.eleve}` },
+    { id: 1, date: '2026-09-02', texte: 'Pièce « Photo d’identité » ajoutée' },
+    { id: 2, date: dossier.depot, texte: `Dossier déposé par ${dossier.eleve}` },
   ])
 
   const changer = (statut: Statut, texte: string) => {
     onStatut(statut)
-    setHistorique((current) => [{ date: '2026-09-08', texte }, ...current])
+    setHistorique((current) => [
+      { id: prochainId.current++, date: '2026-09-08', texte },
+      ...current,
+    ])
     toast({
       title: `Dossier ${dossier.numero}`,
       description: texte,
@@ -419,10 +424,7 @@ function FichePreview({
           </Heading>
           <ol className="m-0 list-none border-l-2 border-border p-0">
             {historique.map((evenement, index) => (
-              <li
-                key={`${evenement.date}-${evenement.texte}`}
-                className="swap-in relative pb-6 pl-6 last:pb-0"
-              >
+              <li key={evenement.id} className="swap-in relative pb-6 pl-6 last:pb-0">
                 <span
                   aria-hidden="true"
                   className={`absolute -left-[7px] top-1.5 h-3 w-3 rounded-full ${

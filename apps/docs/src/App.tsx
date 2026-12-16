@@ -142,9 +142,8 @@ const atouts = [
 
 /** Chiffres clés de « Pourquoi DSFRKit », animés à leur arrivée à l'écran. */
 const chiffres = [
-  { value: __DSFRKIT_MODULES__, label: 'modules documentés, une fiche chacun' },
-  { value: 89, label: 'pictogrammes officiels du DSFR' },
-  { value: 2, label: 'thèmes, clair et sombre' },
+  { value: __DSFRKIT_MODULES__, label: 'composants prêts à l’emploi, chacun documenté' },
+  { value: 102, label: `pictogrammes officiels du DSFR ${__DSFR_VERSION__}` },
 ].filter((chiffre) => chiffre.value > 0)
 
 /**
@@ -338,7 +337,7 @@ function AppContent() {
       <main id="main-content" tabIndex={-1} className="flex-1 outline-none">
         {/* Bandeau d'introduction : promesse, actions, et une vraie interface DSFRKit */}
         <section className="overflow-hidden bg-background-alt-blue-france">
-          <Container className="grid items-center gap-12 py-16 lg:grid-cols-12 lg:py-24">
+          <Container className="grid items-center gap-12 py-10 lg:grid-cols-12 lg:py-12">
             <Box className="lg:col-span-6">
               <Badge variant="info" noIcon className="hero-in mb-6">
                 Version {VERSION} · DSFR {__DSFR_VERSION__}
@@ -404,10 +403,14 @@ function AppContent() {
             </Text>
             <dl
               data-reveal
-              className="m-0 mb-10 grid gap-6 border-y border-border py-6 sm:grid-cols-3"
+              className="m-0 mb-10 grid gap-6 border-y border-border py-6 sm:grid-cols-2"
             >
               {chiffres.map((chiffre) => (
-                <div key={chiffre.label} data-reveal-item className="flex flex-col-reverse">
+                <div
+                  key={chiffre.label}
+                  data-reveal-item
+                  className="flex flex-col-reverse justify-end"
+                >
                   <dt className="text-foreground-muted">{chiffre.label}</dt>
                   <dd className="m-0 text-h2 font-bold text-primary md:text-h2-desktop">
                     <CountUp value={chiffre.value} />
@@ -448,8 +451,7 @@ function AppContent() {
               Démarrer avec DSFRKit
             </Heading>
             <Text size="4" className="mb-8 max-w-3xl">
-              Copiez les composants dans votre projet avec la CLI, ou installez le paquet npm. Les
-              deux approches se combinent.
+              Copiez les composants dans votre projet avec la CLI, ou installez le paquet npm.
             </Text>
             <Tabs defaultValue="installation" data-reveal>
               <TabsList aria-label="Guides de démarrage">
@@ -502,7 +504,7 @@ function AppContent() {
             <Text size="4" className="mb-8 max-w-3xl">
               Un service fictif de transport scolaire, assemblé uniquement avec des composants
               DSFRKit, et qui fonctionne&nbsp;: tiroirs, modale, filtres, notifications, formulaire
-              validé. Basculez le thème depuis l’en-tête pour le voir en sombre.
+              validé.
             </Text>
             <Box data-reveal>
               <ComponentPreview />
