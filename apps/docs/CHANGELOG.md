@@ -1,3 +1,42 @@
+# [v1.8.0](https://github.com/ra-nouvelle-aquitaine/dsfrkit/compare/docs@1.7.4...docs@1.8.0) (2026-12-16)
+
+## ✨ Nouvelles fonctionnalités
+- [`d23f349`](https://github.com/ra-nouvelle-aquitaine/dsfrkit/commit/d23f349)  stepper : animer l&#x27;étape en cours et colorer son état (animated, currentStepVariant) (#5) (Issues: [`#5`](https://github.com/ra-nouvelle-aquitaine/dsfrkit/issues/5))
+- [`f0e4de7`](https://github.com/ra-nouvelle-aquitaine/dsfrkit/commit/f0e4de7)  site : refonte du site de présentation avec les composants DSFRKit 
+
+## 💄 Interface & style
+- [`57caaa9`](https://github.com/ra-nouvelle-aquitaine/dsfrkit/commit/57caaa9)  site : bandeau compact, vitrine en tableau de bord et textes resserrés 
+- [`abf1f81`](https://github.com/ra-nouvelle-aquitaine/dsfrkit/commit/abf1f81)  site : vitrine du bandeau en inspecteur de composants 
+- [`158ec9e`](https://github.com/ra-nouvelle-aquitaine/dsfrkit/commit/158ec9e)  site, exemple : actions de suppression en rouge 
+
+## ♿ Accessibilité
+- [`bd696ed`](https://github.com/ra-nouvelle-aquitaine/dsfrkit/commit/bd696ed)  stepper, command : niveau de titre réglable et titre de la palette 
+- [`3ef5a2a`](https://github.com/ra-nouvelle-aquitaine/dsfrkit/commit/3ef5a2a)  formulaires : legend, hint, error et success sur radiogroup et select 
+- [`27143bf`](https://github.com/ra-nouvelle-aquitaine/dsfrkit/commit/27143bf)  notice, accordion : niveau de titre ajustable avec titleAs (Issues: [`#1550`](https://github.com/ra-nouvelle-aquitaine/dsfrkit/issues/1550))
+
+## 🐛 Corrections de bugs
+- [`152159f`](https://github.com/ra-nouvelle-aquitaine/dsfrkit/commit/152159f)  artwork : pictogrammes tronqués et pictogrammes evenodd rétablis 
+- [`bad6260`](https://github.com/ra-nouvelle-aquitaine/dsfrkit/commit/bad6260)  tabs : onglet actif raccordé au panneau et gardé visible en mobile (Issues: [`#1545`](https://github.com/ra-nouvelle-aquitaine/dsfrkit/issues/1545))
+- [`0af4242`](https://github.com/ra-nouvelle-aquitaine/dsfrkit/commit/0af4242)  radio, select : structure stable quand un message d&#x27;erreur apparaît 
+- [`4efff17`](https://github.com/ra-nouvelle-aquitaine/dsfrkit/commit/4efff17)  command : titre par défaut seulement sans ModalTitle enfant 
+
+## ♻️ Refactorisation
+- [`cca2403`](https://github.com/ra-nouvelle-aquitaine/dsfrkit/commit/cca2403)  header : logo, serviceTitle et serviceTagline dépréciées 
+
+## 📝 Documentation
+- [`7414c34`](https://github.com/ra-nouvelle-aquitaine/dsfrkit/commit/7414c34)  docs : fiches llms régénérées 
+- [`4b5b11d`](https://github.com/ra-nouvelle-aquitaine/dsfrkit/commit/4b5b11d)  stories : quand utiliser chaque composant, et quand ne pas l&#x27;utiliser 
+- [`75a3c1d`](https://github.com/ra-nouvelle-aquitaine/dsfrkit/commit/75a3c1d)  llms : guide de choix des composants et liens relatifs vers les fiches 
+
+
+
+### Dependencies
+
+* **@dsfrkit/config:** upgraded to 1.5.0
+* **@dsfrkit/icons:** upgraded to 1.3.3
+* **@dsfrkit/react:** upgraded to 1.8.0
+* **@dsfrkit/tokens:** upgraded to 1.5.2
+
 # [v1.7.4](https://github.com/ra-nouvelle-aquitaine/dsfrkit/compare/docs@1.7.3...docs@1.7.4) (2026-12-04)
 
 ## 🐛 Corrections de bugs
