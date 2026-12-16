@@ -75,7 +75,10 @@ export interface SheetContentProps
    * Élément dans lequel ouvrir le tiroir, au lieu de la fenêtre entière (`document.body`).
    * Le voile et le tiroir passent alors de `fixed` à `absolute` et se placent dans ce
    * conteneur, qui doit être positionné et couper ce qui dépasse :
-   * `className="relative overflow-hidden"`. Le tiroir ne dépasse jamais sa largeur.
+   * `className="relative overflow-hidden"`. Le tiroir ne dépasse jamais la largeur du
+   * conteneur, ni la hauteur de l'écran (`100dvh`) quand le conteneur est plus haut ; son
+   * contenu défile alors à l'intérieur. Sous un en-tête collant, réduire ce plafond par
+   * `className` (par exemple `scroll-mt-20 max-h-[calc(100dvh-5rem)]`).
    *
    * Le tiroir reste modal : pendant l'ouverture, le défilement de la page est bloqué et
    * le reste de la page est masqué aux technologies d'assistance (`aria-hidden`), comme

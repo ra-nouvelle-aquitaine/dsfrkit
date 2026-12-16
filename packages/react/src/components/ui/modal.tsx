@@ -60,7 +60,7 @@ export interface ModalContentProps
    * Le voile et la fenêtre passent alors de `fixed` à `absolute` et se placent dans ce
    * conteneur (centrés, ou en bas sous `md`), qui doit être positionné et couper ce qui
    * dépasse : `className="relative overflow-hidden"`. La hauteur est limitée à celle du
-   * conteneur, au lieu de celle de l'écran.
+   * conteneur et à celle de l'écran, la plus petite des deux ; au-delà, le contenu défile.
    *
    * La modale reste modale : pendant l'ouverture, le défilement de la page est bloqué et
    * le reste de la page est masqué aux technologies d'assistance (`aria-hidden`), comme
@@ -105,7 +105,8 @@ const ModalContent = React.forwardRef<
         aria-modal="true"
         className={cn(
           modalContentVariants({ size }),
-          container && 'absolute max-h-[calc(100%-2rem)] md:max-h-[calc(100%-2rem)]',
+          container &&
+            'absolute max-h-[min(calc(100%-2rem),calc(100dvh-2rem))] md:max-h-[min(calc(100%-2rem),calc(100dvh-2rem))]',
           className
         )}
         onOpenAutoFocus={(event) => {

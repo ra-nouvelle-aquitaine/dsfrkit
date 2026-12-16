@@ -34,7 +34,7 @@ describe('Sheet : prop container', () => {
     )
     const dialog = screen.getByRole('dialog', { name: 'Filtres' })
     expect(screen.getByTestId('conteneur')).toContainElement(dialog)
-    expect(dialog).toHaveClass('absolute', 'max-w-full')
+    expect(dialog).toHaveClass('absolute', 'max-w-full', 'max-h-[100dvh]', 'overflow-y-auto')
     expect(dialog).not.toHaveClass('fixed')
     const overlay = overlayDe(dialog)
     expect(overlay).toHaveClass('absolute', 'inset-0')
@@ -74,7 +74,11 @@ describe('Modal : prop container', () => {
     )
     const dialog = screen.getByRole('dialog', { name: 'Supprimer le dossier ?' })
     expect(screen.getByTestId('conteneur')).toContainElement(dialog)
-    expect(dialog).toHaveClass('absolute', 'max-w-sm', 'max-h-[calc(100%-2rem)]')
+    expect(dialog).toHaveClass(
+      'absolute',
+      'max-w-sm',
+      'max-h-[min(calc(100%-2rem),calc(100dvh-2rem))]'
+    )
     expect(dialog).not.toHaveClass('fixed', 'max-h-[calc(100vh-2rem)]')
     const overlay = overlayDe(dialog)
     expect(overlay).toHaveClass('absolute')
@@ -121,5 +125,39 @@ describe('revealInViewport', () => {
 
   it('aligne par le haut une superposition plus haute que l’écran', () => {
     expect(evenementSur(-400, window.innerHeight + 200)).toHaveBeenCalledWith({ block: 'start' })
+  })
+
+  it('compte la marge de défilement comme hors de l’écran', () => {
+    vi.spyOn(window, 'getComputedStyle').mockReturnValue({
+      scrollMarginTop: '80px',
+      scrollMarginBottom: '0px',
+    } as CSSStyleDeclaration)
+    const scroll = evenementSur(20, 300)
+    expect(scroll).toHaveBeenCalledWith({ block: 'nearest' })
+  })
+
+  it('mesure la position finale, hors animation d’entrée, puis reprend l’animation', () => {
+    const animation = {
+      currentTime: 0 as number | null,
+      effect: { getComputedTiming: () => ({ endTime: 500 }) },
+    }
+    const tempsVus: Array<number | null> = []
+    const element = document.createElement('div')
+    // Au début du glissement, le tiroir est décalé hors de l'écran ; à la fin, il est visible.
+    element.getBoundingClientRect = () => {
+      tempsVus.push(animation.currentTime)
+      return (
+        animation.currentTime === 500
+          ? { top: 400, bottom: 600, height: 200 }
+          : { top: 600, bottom: 800, height: 200 }
+      ) as DOMRect
+    }
+    element.getAnimations = () => [animation as unknown as Animation]
+    element.scrollIntoView = vi.fn()
+    element.addEventListener('ouverture', revealInViewport)
+    element.dispatchEvent(new Event('ouverture'))
+    expect(tempsVus).toEqual([500])
+    expect(element.scrollIntoView).not.toHaveBeenCalled()
+    expect(animation.currentTime).toBe(0)
   })
 })

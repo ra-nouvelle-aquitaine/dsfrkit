@@ -285,7 +285,7 @@ function ListePreview({
         <SheetContent
           container={fenetre}
           side="right"
-          className="scroll-mt-20 overflow-y-auto"
+          className={`scroll-mt-20 overflow-y-auto ${fenetre ? 'max-h-[calc(100dvh-5rem)]' : ''}`}
           onCloseAutoFocus={(event) => {
             event.preventDefault()
             boutonFiltres.current?.focus()
@@ -820,7 +820,7 @@ export function ComponentPreview() {
         <SheetContent
           container={fenetre}
           side="right"
-          className="scroll-mt-20 overflow-y-auto sm:max-w-lg"
+          className={`scroll-mt-20 overflow-y-auto sm:max-w-lg ${fenetre ? 'max-h-[calc(100dvh-5rem)]' : ''}`}
           onCloseAutoFocus={(event) => {
             // Retour sur l'élément déclencheur, ou sur l'écran s'il a changé.
             event.preventDefault()
