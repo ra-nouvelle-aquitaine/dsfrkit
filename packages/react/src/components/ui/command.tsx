@@ -56,8 +56,9 @@ function hasChildOfType(children: React.ReactNode, type: React.ElementType): boo
  * remplace le titre ou la description par défaut ; ne le combinez pas avec `title` ou
  * `description`, le dialogue en aurait deux.
  *
- * Le bouton « Fermer » de la modale reste en haut à droite, centré dans la bande du champ
- * de recherche, qui lui réserve sa place pour que le texte saisi ne passe pas dessous.
+ * Comme dans une modale DSFR (`fr-modal__header`), le bouton « Fermer » a sa propre bande
+ * en haut à droite, au-dessus du champ de recherche : il ne se mêle plus à la saisie et le
+ * champ garde toute la largeur.
  *
  * @example
  * ```tsx
@@ -78,13 +79,13 @@ const CommandDialog = ({ children, title, description, ...props }: CommandDialog
   return (
     <Modal {...props}>
       {/*
-        La modale garde son bouton « Fermer » (dernier enfant de ModalContent) : on le recentre
-        verticalement dans la bande du champ de recherche (48 px) et le champ lui réserve
-        112 px à droite (`pr-28`) pour que le texte saisi ne passe jamais dessous.
-        `md:p-0` annule le `md:p-8` de la modale, qui décalait le champ sous le bouton.
+        La modale garde son bouton « Fermer » (dernier enfant de ModalContent, en haut à
+        droite) : `pt-12` / `sm:pt-16` lui réservent une bande d'en-tête, comme
+        `fr-modal__header`, et le champ commence dessous, séparé par un filet.
+        `gap-0` et `md:p-0` annulent l'espacement et le `md:p-8` de la modale.
       */}
       <ModalContent
-        className="overflow-hidden p-0 elevation-lifted sm:max-w-[500px] md:p-0 [&>button:last-child]:right-2 [&>button:last-child]:top-2"
+        className="gap-0 overflow-hidden p-0 pt-12 elevation-lifted sm:max-w-[500px] sm:pt-16 md:p-0 md:pt-16"
         // Sans description, on le dit explicitement à Radix pour éviter son avertissement.
         {...(hasDescription ? {} : { 'aria-describedby': undefined })}
       >
@@ -94,7 +95,7 @@ const CommandDialog = ({ children, title, description, ...props }: CommandDialog
         {description !== undefined && (
           <ModalDescription className="sr-only">{description}</ModalDescription>
         )}
-        <Command className="border-0 [&_[cmdk-group-heading]]:px-2 [&_[cmdk-group-heading]]:font-medium [&_[cmdk-group-heading]]:text-foreground-muted [&_[cmdk-group]:not([hidden])_~[cmdk-group]]:pt-0 [&_[cmdk-group]]:px-2 [&_[cmdk-input-wrapper]_svg]:h-5 [&_[cmdk-input-wrapper]_svg]:w-5 [&_[cmdk-input-wrapper]]:pr-28 [&_[cmdk-input]]:h-12 [&_[cmdk-item]]:px-2 [&_[cmdk-item]]:py-3 [&_[cmdk-item]_svg]:h-5 [&_[cmdk-item]_svg]:w-5">
+        <Command className="border-0 [&_[cmdk-group-heading]]:px-2 [&_[cmdk-group-heading]]:font-medium [&_[cmdk-group-heading]]:text-foreground-muted [&_[cmdk-group]:not([hidden])_~[cmdk-group]]:pt-0 [&_[cmdk-group]]:px-2 [&_[cmdk-input-wrapper]_svg]:h-5 [&_[cmdk-input-wrapper]_svg]:w-5 [&_[cmdk-input-wrapper]]:border-t [&_[cmdk-input]]:h-12 [&_[cmdk-item]]:px-2 [&_[cmdk-item]]:py-3 [&_[cmdk-item]_svg]:h-5 [&_[cmdk-item]_svg]:w-5">
           {children}
         </Command>
       </ModalContent>
@@ -196,7 +197,7 @@ const CommandItem = React.forwardRef<
   <CommandPrimitive.Item
     ref={ref}
     className={cn(
-      'relative flex cursor-default select-none items-center px-2 py-1.5 text-sm outline-none aria-selected:bg-background-contrast aria-selected:text-primary data-[disabled=true]:pointer-events-none data-[disabled=true]:opacity-50',
+      'relative flex cursor-default select-none items-center px-2 py-1.5 text-sm outline-none aria-selected:bg-background-contrast data-[disabled=true]:pointer-events-none data-[disabled=true]:opacity-50',
       className
     )}
     {...props}
