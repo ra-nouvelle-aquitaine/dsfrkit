@@ -64,18 +64,14 @@ export function TableauDeBordPage({ route }: { route: string }) {
         {indicateurs.map((indicateur, index) => (
           <li key={indicateur.label} className="flex">
             {/*
-              Apparition en cascade. Tuile DSFR non cliquable : contour fin et trait bas de
-              4 px gris (le trait bleu est réservé aux tuiles qui sont des liens), dessinés
-              en ombres internes pour que le trait couvre le contour sans biseau aux coins.
-              Le chiffre est l'information principale, le libellé le précise dessous.
+              Apparition en cascade. Carte non cliquable : contour fin seul, sans trait bas
+              (le trait bleu des tuiles DSFR signale un lien ; un trait gris clair formait
+              une bande blanche en sombre). Le chiffre est l'information principale, le
+              libellé le précise dessous.
             */}
             <Reveal delay={index * 80} className="flex w-full">
-              <Card
-                size="sm"
-                variant="ghost"
-                className="w-full shadow-[inset_0_-4px_0_0_var(--border-plain-grey),inset_0_0_0_1px_var(--border-default-grey)]"
-              >
-                <CardHeader className="pb-7">
+              <Card size="sm" className="w-full">
+                <CardHeader className="pb-6">
                   <Text size="7" weight="bold" className="m-0 text-foreground-title">
                     {indicateur.value}
                   </Text>
