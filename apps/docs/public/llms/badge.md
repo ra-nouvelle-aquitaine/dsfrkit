@@ -34,7 +34,11 @@ Badge pour afficher des statuts, des labels ou des compteurs
 export interface BadgeProps
   extends React.HTMLAttributes<HTMLSpanElement>,
     VariantProps<typeof badgeVariants> {
-  /** Icône optionnelle personnalisée à afficher avant le texte. Remplace l'icône par défaut du statut. */
+  /**
+   * Icône optionnelle personnalisée à afficher avant le texte. Remplace l'icône par défaut du statut.
+   * Le DSFR (1.15.4) la réserve aux badges système (succès, erreur, information, attention,
+   * nouveau) : pas d'icône sur les badges d'accent.
+   */
   icon?: React.ReactNode
   /** Permet de masquer l'icône associée par défaut au statut (Succès, Erreur, Info, Attention, Nouveau) */
   noIcon?: boolean

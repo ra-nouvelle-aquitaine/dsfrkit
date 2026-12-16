@@ -54,7 +54,7 @@ Voici la liste exhaustive des exports publics de `@dsfrkit/react`, générée de
 - [Follow](/llms/follow.md) (Follow, FollowDescription, FollowNewsletter, FollowNewsletterForm, FollowSocial, FollowSocialLink, FollowTitle) : Lettre d'information et réseaux sociaux (fr-follow) : bandeau bleu clair placé en bas de page, avant le pied de page, qui invite à suivre l'actualité du site.
 - [Footer](/llms/footer.md) (Footer, FooterBody, FooterBottom, FooterBrand, FooterContent, FooterLegalLinks, FooterLinks, FooterTop, footerInstitutionalLinks) : Pied de page DSFR (fr-footer).
 - [Grid](/llms/grid.md) : Conteneur basé sur CSS Grid.
-- [Header](/llms/header.md) (Header, HeaderActions, HeaderBody, HeaderBrand, HeaderMenuButton, HeaderNav) : Conteneur principal du Header DSFR.
+- [Header](/llms/header.md) (Header, HeaderActions, HeaderBody, HeaderBrand, HeaderMenuButton, HeaderNav) : En-tête DSFR (fr-header) : bloc-marque, nom et devise du service, navigation principale et menu burger en mobile.
 - [Heading](/llms/heading.md) : Titrage sémantique et visuel pour définir la structure logique de la page (de h1 à h6).
 - [Highlight](/llms/highlight.md) : Mise en valeur d'un texte court ou d'une citation dans le flux de lecture.
 - [HoverCard](/llms/hover-card.md) (HoverCard, HoverCardContent, HoverCardTrigger) : Affiche une carte de prévisualisation au survol d'un élément (utile pour un aperçu rapide sans quitter la page).
