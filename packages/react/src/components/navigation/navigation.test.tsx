@@ -1,5 +1,6 @@
 import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
+import type { ReactNode } from 'react'
 import { describe, expect, it } from 'vitest'
 import { Header, HeaderBody, HeaderBrand, HeaderNav } from './header'
 import {
@@ -215,4 +216,53 @@ describe('Component: Navigation (menus DSFR)', () => {
       'false'
     )
   })
+})
+
+describe('Component: NavigationItem (aria-current)', () => {
+  const renderItems = (items: ReactNode, orientation?: 'vertical') =>
+    render(
+      <Navigation aria-label="Menu" orientation={orientation}>
+        {items}
+      </Navigation>
+    )
+
+  it('should set aria-current="page" on the active item by default', () => {
+    renderItems(
+      <>
+        <NavigationItem href="#a" isActive>
+          A
+        </NavigationItem>
+        <NavigationItem href="#b">B</NavigationItem>
+      </>
+    )
+    expect(screen.getByRole('link', { name: 'A' })).toHaveAttribute('aria-current', 'page')
+    expect(screen.getByRole('link', { name: 'B' })).not.toHaveAttribute('aria-current')
+  })
+
+  it.each([undefined, 'vertical'] as const)(
+    'should respect the provided aria-current value (orientation %s)',
+    (orientation) => {
+      renderItems(
+        <>
+          <NavigationItem href="#a" isActive aria-current="location">
+            A
+          </NavigationItem>
+          <NavigationItem href="#b" aria-current="location">
+            B
+          </NavigationItem>
+          <NavigationItem href="#c" isActive aria-current="true">
+            C
+          </NavigationItem>
+          <NavigationItem href="#d" isActive aria-current={false}>
+            D
+          </NavigationItem>
+        </>,
+        orientation
+      )
+      expect(screen.getByRole('link', { name: 'A' })).toHaveAttribute('aria-current', 'location')
+      expect(screen.getByRole('link', { name: 'B' })).not.toHaveAttribute('aria-current')
+      expect(screen.getByRole('link', { name: 'C' })).toHaveAttribute('aria-current', 'true')
+      expect(screen.getByRole('link', { name: 'D' })).not.toHaveAttribute('aria-current')
+    }
+  )
 })

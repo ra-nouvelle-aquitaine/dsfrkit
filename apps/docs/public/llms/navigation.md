@@ -25,7 +25,7 @@ Navigation principale du site (`fr-nav` : liens, menus déroulants, méga-menus)
 - les liens du pied de page → `Footer` (`FooterLinks`, `FooterLegalLinks`).
 
 **Navigation principale** (`orientation="horizontal"`, par défaut) :
-- `NavigationItem` — lien direct ; `isActive` pose `aria-current="page"` et le soulignement bleu ;
+- `NavigationItem` — lien direct ; `isActive` pose `aria-current="page"` et le soulignement bleu. La prop `aria-current` change la valeur posée sur l'élément actif : `"location"` pour un menu d'ancres vers les sections d'une même page, `false` pour n'en poser aucun ;
 - `NavigationMenu` — bouton qui déroule une liste de liens (menu) ;
 - `NavigationMegaMenu` — bouton qui ouvre un panneau pleine largeur avec bouton « Fermer », accroche éditoriale facultative (`leader`) et colonnes `NavigationMegaMenuCategory`.
 
@@ -56,7 +56,14 @@ en orientation horizontale, équivalent de `NavigationMenu`.
 ## Props et types
 ```ts
 export interface NavigationItemProps extends React.AnchorHTMLAttributes<HTMLAnchorElement> {
+  /** Lien de la page (ou de la section) courante : soulignement bleu et `aria-current`. */
   isActive?: boolean
+  /**
+   * Valeur d'`aria-current` posée quand `isActive` est vrai. Par défaut `"page"`.
+   * Un menu d'ancres de la même page prend `"location"` ; `false` n'en pose aucun.
+   * Sans `isActive`, l'attribut n'est jamais posé.
+   */
+  'aria-current'?: React.AriaAttributes['aria-current']
   /**
    * L'icône à afficher dans l'élément (ex: `<RemixIcon />`)
    */

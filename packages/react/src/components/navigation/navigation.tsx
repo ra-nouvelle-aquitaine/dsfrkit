@@ -698,7 +698,14 @@ NavigationSection.displayName = 'NavigationSection'
 // ─── NavigationItem (Link) ───────────────────────────────────────────
 
 export interface NavigationItemProps extends React.AnchorHTMLAttributes<HTMLAnchorElement> {
+  /** Lien de la page (ou de la section) courante : soulignement bleu et `aria-current`. */
   isActive?: boolean
+  /**
+   * Valeur d'`aria-current` posée quand `isActive` est vrai. Par défaut `"page"`.
+   * Un menu d'ancres de la même page prend `"location"` ; `false` n'en pose aucun.
+   * Sans `isActive`, l'attribut n'est jamais posé.
+   */
+  'aria-current'?: React.AriaAttributes['aria-current']
   /**
    * L'icône à afficher dans l'élément (ex: `<RemixIcon />`)
    */
@@ -711,10 +718,24 @@ export interface NavigationItemProps extends React.AnchorHTMLAttributes<HTMLAnch
 
 const NavigationItem = React.forwardRef<HTMLAnchorElement, NavigationItemProps>(
   (
-    { className, isActive, href, children, icon, iconPosition = 'start', onClick, ...props },
+    {
+      className,
+      isActive,
+      href,
+      children,
+      icon,
+      iconPosition = 'start',
+      onClick,
+      'aria-current': ariaCurrentProp = 'page',
+      ...props
+    },
     ref
   ) => {
     const { orientation, depth, panel, setOpenMenu } = React.useContext(NavigationContext)
+    const ariaCurrent =
+      isActive && ariaCurrentProp !== false && ariaCurrentProp !== 'false'
+        ? ariaCurrentProp
+        : undefined
     const isVertical = orientation === 'vertical'
 
     const content = (
@@ -739,7 +760,7 @@ const NavigationItem = React.forwardRef<HTMLAnchorElement, NavigationItemProps>(
           <RouterAnchor
             ref={ref}
             href={href}
-            aria-current={isActive ? 'page' : undefined}
+            aria-current={ariaCurrent}
             onClick={onClick}
             className={cn(
               'flex items-center gap-2 w-full h-full transition-colors no-underline',
@@ -769,7 +790,7 @@ const NavigationItem = React.forwardRef<HTMLAnchorElement, NavigationItemProps>(
         <RouterAnchor
           ref={ref}
           href={href}
-          aria-current={isActive ? 'page' : undefined}
+          aria-current={ariaCurrent}
           data-active={isActive || undefined}
           onClick={(event) => {
             onClick?.(event)

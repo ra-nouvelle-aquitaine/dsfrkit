@@ -299,8 +299,8 @@ function AppContent() {
                   key={section.id}
                   href={`#${section.id}`}
                   isActive={active === section.id}
-                  // Ancre de la même page : « location » plutôt que le « page » posé par isActive.
-                  aria-current={active === section.id ? 'location' : undefined}
+                  // Ancre de la même page : « location » plutôt que « page ».
+                  aria-current="location"
                 >
                   {section.label}
                 </NavigationItem>
