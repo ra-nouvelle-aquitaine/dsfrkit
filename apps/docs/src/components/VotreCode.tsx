@@ -1,8 +1,6 @@
 import {
-  RiAccessibilityLineIcon,
   RiCodeSSlashLineIcon,
   RiLightbulbLineIcon,
-  RiMoonLineIcon,
   RiNpmjsLineIcon,
   RiReactjsLineIcon,
   RiRouteLineIcon,
@@ -276,18 +274,19 @@ const piliers = [
 
 const atouts = [
   {
-    title: 'Ou le paquet npm',
+    title: 'Aussi en paquet npm',
     icon: <RiNpmjsLineIcon />,
     text: (
       <>
-        <Code>@dsfrkit/react</Code> fournit les mêmes composants sans copie, pour prototyper vite.
+        Sans copier de code&nbsp;: installez <Code>@dsfrkit/react</Code>, mêmes composants, mis à
+        jour par une simple montée de version.
       </>
     ),
   },
   {
-    title: 'Léger',
+    title: 'Seulement ce que vous importez',
     icon: <RiSpeedUpLineIcon />,
-    text: 'Importer Button seul ajoute 12 ko gzip, dix composants usuels 55 ko (mesuré avec Vite, webpack et esbuild, hors React).',
+    text: 'Le paquet est déclaré sans effet de bord : Vite et webpack n’embarquent que les composants utilisés.',
   },
   {
     title: 'TypeScript strict',
@@ -308,16 +307,6 @@ const atouts = [
         navigation.
       </>
     ),
-  },
-  {
-    title: 'Thème sombre natif',
-    icon: <RiMoonLineIcon />,
-    text: 'Les couleurs passent par les variables CSS du DSFR : ThemeProvider bascule tout le site.',
-  },
-  {
-    title: 'Radix UI dessous',
-    icon: <RiAccessibilityLineIcon />,
-    text: 'Focus, clavier et motifs WAI-ARIA viennent des primitives Radix UI.',
   },
   {
     title: 'Inspiré de shadcn/ui',
@@ -421,7 +410,7 @@ export function VotreCode() {
 
       <ul
         data-reveal
-        className="m-0 mt-16 grid list-none gap-px border border-border bg-border p-0 sm:grid-cols-2 lg:grid-cols-4"
+        className="m-0 mt-16 grid list-none gap-px border border-border bg-border p-0 sm:grid-cols-2 lg:grid-cols-3"
       >
         {atouts.map((atout) => (
           <li key={atout.title} data-reveal-item className="bg-background p-6">

@@ -283,77 +283,69 @@
 }
 
 /*
- * Scène en boucle de la vitrine du bandeau (HeroShowcase). Les éléments
- * masqués gardent leur place (rien ne saute), sauf les lignes filtrées qui se
- * replient dans une zone de hauteur fixe. Avec « réduire les animations », la
- * scène est figée sur son état final et rien ne transite.
+ * Vitrine du bandeau (HeroShowcase) : tableau de bord et cartes flottantes.
+ * Uniquement transform et opacity ; la carte qui « joue » se soulève un peu.
+ * Avec « réduire les animations », la scène est figée sur son état final.
  */
-.docs-site .hero-scene .scene-fade:not([data-on]),
 .docs-site .hero-scene .scene-toast:not([data-on]) {
   opacity: 0;
-  transform: translateY(-4px);
-}
-.docs-site .hero-scene .scene-row {
-  grid-template-rows: 1fr;
-}
-.docs-site .hero-scene .scene-row:not([data-on]) {
-  grid-template-rows: 0fr;
-  opacity: 0;
-}
-.docs-site .hero-scene .scene-row-inner[data-choisi] {
-  background-color: var(--background-alt-blue-france);
-}
-.docs-site .hero-scene .hero-layer-front:not([data-on]) {
-  opacity: 0;
-  transform: translate(12px, 16px);
+  transform: translateY(12px);
 }
 .docs-site .hero-scene .scene-press[data-on] {
   transform: scale(0.96);
 }
-.docs-site .hero-scene[data-sortie] .scene-body,
-.docs-site .hero-scene[data-sortie] .hero-layer-front,
-.docs-site .hero-scene[data-sortie] .scene-toast {
-  opacity: 0;
+
+/* Vitrine : Stepper et champ compacts, à l'échelle de la fenêtre miniature. */
+.docs-site .hero-scene .hero-stepper p,
+.docs-site .hero-scene .hero-stepper h2 {
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  margin-bottom: 0.25rem;
+}
+.docs-site .hero-scene .hero-stepper,
+.docs-site .hero-scene .hero-stepper > :last-child {
+  margin-bottom: 0;
+}
+.docs-site .hero-scene .hero-input label {
+  font-size: 0.75rem;
+}
+.docs-site .hero-scene .hero-input input {
+  font-size: 0.8125rem;
+  padding-top: 0.375rem;
+  padding-bottom: 0.375rem;
+}
+.docs-site .hero-scene .hero-input p {
+  font-size: 0.75rem;
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .docs-site .hero-scene .scene-fade,
   .docs-site .hero-scene .scene-toast {
     transition:
-      opacity 300ms var(--motion-ease-out),
-      transform 300ms var(--motion-ease-out);
-  }
-  .docs-site .hero-scene .scene-row {
-    transition:
-      grid-template-rows 350ms var(--motion-ease-out),
-      opacity 250ms ease;
-  }
-  .docs-site .hero-scene .scene-row-inner {
-    transition: background-color 250ms ease;
+      opacity 350ms var(--motion-ease-out),
+      transform 350ms var(--motion-ease-out);
   }
   .docs-site .hero-scene .scene-press {
     transition: transform 150ms var(--motion-ease-out);
-  }
-  .docs-site .hero-scene .scene-body {
-    transition: opacity 600ms ease;
   }
   .docs-site .hero-scene .scene-swap {
     display: inline-flex;
     animation: docs-pop 300ms var(--motion-ease-out);
   }
 
-  /* Flottement qui suit la souris : quelques pixels, en sens opposés. */
+  /* Plans : léger flottement qui suit la souris, et soulèvement de la carte active. */
   .docs-site .hero-scene .hero-layer-back,
-  .docs-site .hero-scene .hero-layer-front {
-    transition:
-      transform 500ms var(--motion-ease-out),
-      opacity 400ms var(--motion-ease-out);
+  .docs-site .hero-scene .hero-float {
+    transition: transform 500ms var(--motion-ease-out);
   }
   .docs-site .hero-scene .hero-layer-back {
-    transform: translate(calc(var(--px, 0) * -4px), calc(var(--py, 0) * -3px));
+    transform: translate(calc(var(--px, 0) * -3px), calc(var(--py, 0) * -2px));
   }
-  .docs-site .hero-scene .hero-layer-front[data-on] {
-    transform: translate(calc(var(--px, 0) * 8px), calc(var(--py, 0) * 6px));
+  /* La carte du parcours descend de 2rem sous la liste (débord voulu), plus le flottement. */
+  .docs-site .hero-scene .hero-float-b {
+    transform: translate(calc(var(--px, 0) * 8px), calc(var(--py, 0) * 6px + 2rem));
+  }
+  .docs-site .hero-scene .hero-float-b[data-actif] {
+    transform: translate(calc(var(--px, 0) * 8px), calc(var(--py, 0) * 6px + 2rem - 6px));
   }
 }
 

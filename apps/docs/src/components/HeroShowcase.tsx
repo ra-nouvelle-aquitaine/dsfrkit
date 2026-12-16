@@ -1,56 +1,65 @@
-import { RiCheckLineIcon, RiSearchLineIcon } from '@dsfrkit/icons'
-import { Badge, Button, Input, Tag, usePrefersReducedMotion } from '@dsfrkit/react'
+import { RiArrowDownLineIcon, RiArrowUpLineIcon, RiCheckLineIcon } from '@dsfrkit/icons'
+import {
+  Badge,
+  Button,
+  Input,
+  Stepper,
+  type StepperStep,
+  Tag,
+  usePrefersReducedMotion,
+} from '@dsfrkit/react'
 import { useEffect, useRef, useState } from 'react'
 import { DSFRKitLogo } from './DSFRKitLogo'
 
 /*
- * Vitrine du bandeau d'accueil : une scène courte et cohérente du même service
- * fictif que l'aperçu (transport scolaire). Le gestionnaire cherche
- * « Bordeaux », filtre les dossiers à compléter, ouvre celui de Camille Martin
- * et le valide : le statut change dans la liste et une notification confirme.
+ * Vitrine du bandeau d'accueil : un tableau de bord dense du service fictif de
+ * transport scolaire (indicateurs, dossiers, tiroir d'aperçu), entouré de
+ * cartes de composants qui débordent légèrement. Une séquence longue et
+ * lisible les anime à tour de rôle : le courriel se corrige, le dossier est
+ * validé (badge, indicateurs, notification), le parcours avance.
  */
 
-const RECHERCHE = 'Bordeaux'
+type Statut = 'À compléter' | 'En instruction' | 'Validé' | 'Refusé'
 
-const dossiers = [
-  { eleve: 'Camille Martin', etablissement: 'Lycée Montesquieu, Bordeaux', statut: 'À compléter' },
-  {
-    eleve: 'Léa Moreau',
-    etablissement: 'Lycée Camille-Jullian, Bordeaux',
-    statut: 'En instruction',
-  },
-  { eleve: 'Yanis Bernard', etablissement: 'Collège Jean-Moulin, Poitiers', statut: 'À compléter' },
-  { eleve: 'Inès Dubois', etablissement: 'Lycée Gay-Lussac, Limoges', statut: 'En instruction' },
-] as const
-
-type Statut = 'À compléter' | 'En instruction' | 'Validé'
-
-const variante: Record<Statut, 'warning' | 'info' | 'success'> = {
+const variante: Record<Statut, 'warning' | 'info' | 'success' | 'error'> = {
   'À compléter': 'warning',
   'En instruction': 'info',
   Validé: 'success',
+  Refusé: 'error',
 }
 
-/** Chronologie d'un cycle (12,3 s), en millisecondes : chaque étape a le temps d'être lue. */
+const dossiers: { eleve: string; lieu: string; statut: Statut }[] = [
+  { eleve: 'Camille Martin', lieu: 'Lycée Montesquieu, Bordeaux', statut: 'À compléter' },
+  { eleve: 'Léa Moreau', lieu: 'Lycée Camille-Jullian, Bordeaux', statut: 'En instruction' },
+  { eleve: 'Inès Dubois', lieu: 'Lycée Gay-Lussac, Limoges', statut: 'Validé' },
+  { eleve: 'Yanis Bernard', lieu: 'Collège Jean-Moulin, Poitiers', statut: 'En instruction' },
+  { eleve: 'Lucas Petit', lieu: 'Collège Albert-Camus, Pau', statut: 'Refusé' },
+]
+
+const COURRIEL = 'sophie.martin@exemple.fr'
+const COURRIEL_DEBUT = 'sophie.martin@'
+
+/** Chronologie d'un cycle (14 s), en millisecondes : chaque étape a le temps d'être lue. */
 const T = {
-  frappe: 800, // la recherche se tape, une lettre toutes les 100 ms
-  filtre: 3200, // le filtre « Statut : à compléter » s'ajoute
-  ouverture: 4800, // le dossier de Camille Martin s'ouvre
-  appui: 6800, // appui sur « Valider le dossier »
-  valide: 7200, // le statut passe à « Validé », dans la fiche et dans la liste
-  toast: 7700, // notification « Dossier validé »
-  sortie: 11500, // la scène s'efface
-  fin: 12300, // puis repart de l'état initial
+  frappe: 1200, // le courriel se complète, une lettre toutes les 90 ms
+  appui: 4200, // appui sur « Valider le dossier »
+  valide: 4600, // le dossier passe à « Validé », les indicateurs suivent
+  toast: 5100, // notification « Dossier validé »
+  etape: 7600, // le parcours passe à l'étape 3
+  toastFin: 10600, // la notification se retire
+  sortie: 13200, // tout revient en douceur
+  fin: 14000,
 }
 const TICK_MS = 100
-const FIN_STATIQUE = T.sortie - TICK_MS
+/** État figé, complet, pour « réduire les animations ». */
+const ETAT_FINAL = T.toast + 400
 
 /**
  * Horloge de la scène : avance seulement quand la vitrine est visible et
  * l'onglet affiché. Avec « réduire les animations », figée sur l'état final.
  */
 function useSceneClock(ref: React.RefObject<HTMLElement | null>, reduced: boolean) {
-  const [elapsed, setElapsed] = useState(reduced ? FIN_STATIQUE : 0)
+  const [elapsed, setElapsed] = useState(reduced ? ETAT_FINAL : 0)
   const [visible, setVisible] = useState(false)
   const [pageVisible, setPageVisible] = useState(true)
 
@@ -69,7 +78,7 @@ function useSceneClock(ref: React.RefObject<HTMLElement | null>, reduced: boolea
 
   useEffect(() => {
     if (reduced) {
-      setElapsed(FIN_STATIQUE)
+      setElapsed(ETAT_FINAL)
       return
     }
     if (!visible || !pageVisible) return
@@ -84,8 +93,8 @@ function useSceneClock(ref: React.RefObject<HTMLElement | null>, reduced: boolea
 }
 
 /**
- * Léger flottement des deux plans qui suit la souris (quelques pixels), sur
- * un pointeur précis seulement : rien au tactile ni avec « réduire les
+ * Léger flottement des plans qui suit la souris (quelques pixels), sur un
+ * pointeur précis seulement : rien au tactile ni avec « réduire les
  * animations ». Passe par des variables CSS, sans nouveau rendu React.
  */
 function useParallax(ref: React.RefObject<HTMLElement | null>, reduced: boolean) {
@@ -111,6 +120,37 @@ function useParallax(ref: React.RefObject<HTMLElement | null>, reduced: boolean)
   }, [ref, reduced])
 }
 
+function Indicateur({
+  valeur,
+  libelle,
+  tendance,
+  hausse,
+}: {
+  valeur: number
+  libelle: string
+  tendance: string
+  hausse: boolean
+}) {
+  return (
+    <div className="min-w-0 border border-border bg-background px-3 py-2">
+      <span key={valeur} className="scene-swap block text-2xl font-bold leading-tight text-primary">
+        {valeur}
+      </span>
+      <span className="block truncate text-xs text-foreground">{libelle}</span>
+      <span
+        className={`flex items-center gap-0.5 text-xs ${hausse ? 'text-success' : 'text-foreground-muted'}`}
+      >
+        {hausse ? (
+          <RiArrowUpLineIcon className="h-3 w-3" />
+        ) : (
+          <RiArrowDownLineIcon className="h-3 w-3" />
+        )}
+        {tendance}
+      </span>
+    </div>
+  )
+}
+
 export function HeroShowcase() {
   const ref = useRef<HTMLDivElement>(null)
   const reduced = usePrefersReducedMotion()
@@ -118,148 +158,163 @@ export function HeroShowcase() {
   useParallax(ref, reduced)
 
   const at = (moment: number) => t >= moment
+  const entre = (debut: number, fin: number) => t >= debut && t < fin
+
+  // Courriel : se complète, puis l'erreur devient un succès.
   const lettres = at(T.frappe)
-    ? Math.min(RECHERCHE.length, Math.floor((t - T.frappe) / 100) + 1)
-    : 0
-  const recherche = RECHERCHE.slice(0, lettres)
-  const rechercheFaite = lettres === RECHERCHE.length
-  const filtre = at(T.filtre)
+    ? Math.min(COURRIEL.length, COURRIEL_DEBUT.length + Math.floor((t - T.frappe) / 90))
+    : COURRIEL_DEBUT.length
+  const courriel = COURRIEL.slice(0, lettres)
+  const courrielOk = lettres === COURRIEL.length
+
   const valide = at(T.valide)
-
-  const statutDe = (eleve: string, statut: Statut): Statut =>
-    eleve === 'Camille Martin' && valide ? 'Validé' : statut
-
-  const visible = (dossier: (typeof dossiers)[number]) =>
-    (!rechercheFaite || dossier.etablissement.includes(RECHERCHE)) &&
-    // Le dossier ouvert reste affiché une fois validé.
-    (!filtre || dossier.statut === 'À compléter')
-
-  const nombre = dossiers.filter(visible).length
+  const etape = at(T.etape) ? 3 : 2
+  const etapes: StepperStep[] = [
+    { title: 'Informations sur l’élève', variant: 'success' },
+    { title: 'Pièces justificatives', variant: etape === 3 ? 'success' : undefined },
+    { title: 'Confirmation' },
+  ]
 
   return (
     <>
       <p className="sr-only">
-        Illustration animée&nbsp;: dans un service fictif de transport scolaire, un gestionnaire
-        recherche les dossiers de Bordeaux, filtre ceux à compléter, ouvre le dossier de Camille
-        Martin et le valide.
+        Illustration animée d’un service fictif de transport scolaire construit avec DSFRKit&nbsp;:
+        tableau de bord, liste de dossiers, dossier ouvert dont le courriel est corrigé puis validé,
+        parcours en étapes et notification.
       </p>
       <div
         ref={ref}
         aria-hidden="true"
         {...{ inert: '' }}
-        data-sortie={at(T.sortie) || undefined}
-        className="hero-art hero-scene pointer-events-none relative mx-auto w-full max-w-xl select-none pb-10"
+        className="hero-art hero-scene pointer-events-none relative mx-auto w-full max-w-2xl select-none pb-10"
       >
-        {/* Fenêtre principale : dossiers à traiter */}
-        <div className="hero-layer-back relative border border-border bg-background elevation-raised">
-          <div className="flex items-center justify-between gap-4 border-b border-border px-4 py-3">
+        {/* Fenêtre principale : tableau de bord du service */}
+        <div className="hero-layer-back border border-border bg-background elevation-raised">
+          <div className="flex items-center justify-between gap-4 border-b border-border px-4 py-2.5">
             <div className="flex items-center gap-2">
-              <DSFRKitLogo className="h-7 w-7" />
-              <span className="font-bold text-foreground-title">Transport scolaire</span>
+              <DSFRKitLogo className="h-6 w-6" />
+              <span className="text-sm font-bold text-foreground-title">Transport scolaire</span>
             </div>
-            <span className="truncate font-mono text-xs text-foreground-muted">
-              transport-scolaire.example
+            <span className="flex items-center gap-2 text-xs text-foreground-muted">
+              Sophie Laurent
+              <span className="flex h-6 w-6 items-center justify-center rounded-full bg-primary text-[0.625rem] font-bold text-primary-foreground">
+                SL
+              </span>
             </span>
           </div>
-          <div className="scene-body space-y-3 p-4">
-            <div className="flex items-baseline justify-between gap-4">
-              <p className="m-0 font-bold text-foreground-title">Dossiers à traiter ({nombre})</p>
-            </div>
-            <Input
-              aria-label="Rechercher un dossier"
-              type="search"
-              value={recherche}
-              readOnly
-              placeholder="Rechercher une commune"
-              icon={<RiSearchLineIcon />}
-              tabIndex={-1}
+
+          <div className="grid grid-cols-3 gap-3 border-b border-border bg-background-alt p-3">
+            <Indicateur valeur={128} libelle="Dossiers reçus" tendance="12 cette semaine" hausse />
+            <Indicateur
+              valeur={valide ? 22 : 23}
+              libelle="À traiter"
+              tendance="3 depuis lundi"
+              hausse={false}
             />
-            <div className="h-8">
-              <span className="scene-fade inline-flex" data-on={filtre || undefined}>
+            <Indicateur valeur={valide ? 97 : 96} libelle="Validés" tendance="75 %" hausse />
+          </div>
+
+          <div className="grid grid-cols-[minmax(0,1fr)_40%]">
+            {/* Liste des dossiers ; le bas de colonne accueille la carte du parcours */}
+            <div className="relative min-w-0 p-3">
+              <div className="mb-2 flex items-center justify-between gap-3">
+                <span className="text-sm font-bold text-foreground-title">Dossiers</span>
                 <Tag size="sm" dismissible>
-                  Statut&nbsp;: à compléter
+                  Rentrée 2026
                 </Tag>
-              </span>
-            </div>
-            <ul className="m-0 h-[13.5rem] list-none p-0">
-              {dossiers.map((dossier) => {
-                const statut = statutDe(dossier.eleve, dossier.statut)
-                const choisi = dossier.eleve === 'Camille Martin' && at(T.ouverture)
-                return (
-                  <li
-                    key={dossier.eleve}
-                    className="scene-row grid"
-                    data-on={visible(dossier) || undefined}
-                  >
-                    <div className="min-h-0 overflow-hidden">
-                      <div
-                        className="scene-row-inner flex items-center justify-between gap-4 border-b border-border px-2 py-2"
-                        data-choisi={choisi || undefined}
-                      >
-                        <span className="min-w-0">
-                          <span className="block truncate text-sm font-bold text-foreground">
-                            {dossier.eleve}
-                          </span>
-                          <span className="block truncate text-xs text-foreground-muted">
-                            {dossier.etablissement}
-                          </span>
+              </div>
+              <ul className="m-0 list-none p-0">
+                {dossiers.slice(0, 3).map((dossier, index) => {
+                  const statut: Statut = index === 0 && valide ? 'Validé' : dossier.statut
+                  return (
+                    <li
+                      key={dossier.eleve}
+                      className={`flex items-center justify-between gap-3 border-b border-border px-2 py-1.5 ${
+                        index === 0 ? 'bg-background-alt-blue-france' : ''
+                      }`}
+                    >
+                      <span className="min-w-0">
+                        <span className="block truncate text-xs font-bold text-foreground">
+                          {dossier.eleve}
                         </span>
-                        <span key={statut} className="scene-swap shrink-0">
-                          <Badge size="sm" variant={variante[statut]}>
-                            {statut}
-                          </Badge>
+                        <span className="block truncate text-[0.6875rem] text-foreground-muted">
+                          {dossier.lieu}
                         </span>
-                      </div>
-                    </div>
-                  </li>
-                )
-              })}
-            </ul>
-          </div>
+                      </span>
+                      <span key={statut} className="scene-swap shrink-0">
+                        <Badge size="sm" variant={variante[statut]} noIcon>
+                          {statut}
+                        </Badge>
+                      </span>
+                    </li>
+                  )
+                })}
+              </ul>
 
-          {/* Notification de confirmation, en haut à droite de la fenêtre */}
-          <div
-            className="scene-toast absolute right-3 top-14 flex items-center gap-2 border-l-4 border-l-success bg-success-background px-3 py-2 text-sm text-foreground elevation-lifted"
-            data-on={at(T.toast) || undefined}
-          >
-            <RiCheckLineIcon className="h-4 w-4 text-success" />
-            Dossier validé
-          </div>
-        </div>
-
-        {/* Plan avant : le dossier ouvert, légèrement décalé sur la fenêtre */}
-        <div
-          className="hero-layer-front absolute bottom-0 right-0 w-[68%]"
-          data-on={at(T.ouverture) || undefined}
-        >
-          <div className="scene-card border border-border bg-background p-4 elevation-lifted">
-            <p className="m-0 font-mono text-xs text-foreground-muted">TS-2026-0142</p>
-            <div className="mb-3 flex items-center justify-between gap-3">
-              <p className="m-0 font-bold text-foreground-title">Camille Martin</p>
-              <span key={valide ? 'v' : 'a'} className="scene-swap">
-                <Badge size="sm" variant={valide ? 'success' : 'warning'}>
-                  {valide ? 'Validé' : 'À compléter'}
-                </Badge>
-              </span>
-            </div>
-            <dl className="m-0 mb-4 grid grid-cols-[auto_1fr] gap-x-3 gap-y-1 text-sm">
-              <dt className="text-foreground-muted">Trajet</dt>
-              <dd className="m-0 truncate text-foreground">Saint-Médard → Bordeaux</dd>
-              <dt className="text-foreground-muted">Pièces</dt>
-              <dd className="m-0 text-foreground">3 sur 3 reçues</dd>
-            </dl>
-            <div className="flex justify-end gap-2">
-              <Button size="sm" variant="secondary" tabIndex={-1}>
-                Demander une pièce
-              </Button>
-              <span
-                className="scene-press inline-flex"
-                data-on={(at(T.appui) && !valide) || undefined}
+              {/* Carte flottante : parcours en étapes, sous la liste, qui déborde de la fenêtre */}
+              <div
+                className="hero-float hero-float-b scene-focus relative -mx-1 mt-4 translate-y-8 border border-border bg-background px-3 pb-2 pt-3 elevation-lifted"
+                data-actif={entre(T.etape, T.toastFin) || undefined}
               >
-                <Button size="sm" tabIndex={-1} icon={valide ? <RiCheckLineIcon /> : undefined}>
-                  {valide ? 'Validé' : 'Valider le dossier'}
+                <Stepper
+                  steps={etapes}
+                  currentStep={etape}
+                  titleAs="p"
+                  animated={etape === 2}
+                  className="hero-stepper"
+                />
+              </div>
+            </div>
+
+            {/* Tiroir d'aperçu, ouvert sur la droite de la fenêtre */}
+            <div className="relative flex min-w-0 flex-col border-l border-border bg-background p-3 pb-12 shadow-[-6px_0_12px_-8px_rgba(0,0,18,0.25)]">
+              <div className="mb-3">
+                <span className="block font-mono text-[0.6875rem] text-foreground-muted">
+                  TS-2026-0142
+                </span>
+                <span className="mb-1 block truncate text-sm font-bold text-foreground-title">
+                  Camille Martin
+                </span>
+                <span key={valide ? 'v' : 'a'} className="scene-swap">
+                  <Badge size="sm" variant={valide ? 'success' : 'warning'} noIcon>
+                    {valide ? 'Validé' : 'À compléter'}
+                  </Badge>
+                </span>
+              </div>
+              <div className="hero-input mb-3">
+                <Input
+                  label="Courriel du responsable"
+                  type="email"
+                  value={courriel}
+                  readOnly
+                  tabIndex={-1}
+                  error={courrielOk ? undefined : 'Nom de domaine manquant'}
+                  success={courrielOk ? 'Adresse valide' : undefined}
+                />
+              </div>
+              <dl className="m-0 mb-3 text-xs">
+                <dt className="text-foreground-muted">Trajet</dt>
+                <dd className="m-0 truncate text-foreground">Saint-Médard → Bordeaux</dd>
+              </dl>
+              <span className="scene-press flex" data-on={entre(T.appui, T.valide) || undefined}>
+                <Button
+                  size="sm"
+                  fullWidth
+                  tabIndex={-1}
+                  icon={valide ? <RiCheckLineIcon /> : undefined}
+                >
+                  {valide ? 'Dossier validé' : 'Valider le dossier'}
                 </Button>
               </span>
+
+              {/* Carte flottante : notification, qui déborde à droite sous le bouton */}
+              <div
+                className="hero-float hero-float-c scene-toast absolute -bottom-6 -right-4 flex items-center gap-2 whitespace-nowrap border-l-4 border-l-success bg-success-background px-4 py-3 text-sm font-bold text-foreground elevation-lifted"
+                data-on={entre(T.toast, T.toastFin) || (reduced && valide) || undefined}
+              >
+                <RiCheckLineIcon className="h-4 w-4 text-success" />
+                Dossier validé
+              </div>
             </div>
           </div>
         </div>
