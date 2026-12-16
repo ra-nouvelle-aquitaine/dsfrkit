@@ -62,6 +62,7 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "typecheck": "tsc --noEmit",
+    "generate:pictograms": "jiti scripts/generate-pictograms.ts",
     "clean": "rm -rf dist"
   },
   "keywords": [

@@ -8,6 +8,7 @@ import {
   Flex,
   Heading,
   Input,
+  PICTOGRAMS_DSFR_VERSION,
   pictogramsByCategory,
   Range,
   Select,
@@ -42,7 +43,7 @@ Utilisation simple via la prop \`name\` :
 <Artwork name="light" />
 \`\`\`
 
-**${allPictograms.length} pictogrammes DSFR** répartis en 10 catégories.
+**${allPictograms.length} pictogrammes DSFR** (version ${PICTOGRAMS_DSFR_VERSION}) répartis en ${Object.keys(pictogramsByCategory).length} catégories. Une couche peut compter plusieurs chemins, chacun avec sa règle de remplissage (\`fill-rule\`), comme dans les SVG officiels.
 `,
       },
     },
@@ -235,6 +236,7 @@ export const Pictogrammes: Story = {
 Cliquez sur un pictogramme pour copier son nom. Utilisation :
 
 \`\`\`tsx
+
 import { Artwork } from '@dsfrkit/react'
 
 <Artwork name="environment/sun" size={80} />

@@ -2,9 +2,22 @@ import * as React from 'react'
 import { cn } from '../../lib/utils'
 import { artworkByName as registry } from './pictograms'
 
+/** Chemin SVG d'une couche de pictogramme */
+export interface ArtworkPath {
+  /** Données du chemin (attribut `d`) */
+  d: string
+  /** Règle de remplissage (`fill-rule`) du chemin. @default 'nonzero' */
+  fillRule?: 'nonzero' | 'evenodd'
+}
+
+/** Couche d'un pictogramme DSFR */
+export type ArtworkLayer = 'decorative' | 'minor' | 'major'
+
 /**
  * Données SVG d'un pictogramme DSFR.
  * Chaque couche (decorative, minor, major) contient un chemin SVG (path `d`).
+ * Quand une couche compte plusieurs chemins ou un remplissage `evenodd`, son
+ * détail figure dans `paths`, qui prime alors sur la chaîne pour le rendu.
  */
 export interface ArtworkData {
   /** Nom du pictogramme */
@@ -17,6 +30,36 @@ export interface ArtworkData {
   minor: string
   /** Couche majeure (élément principal) */
   major: string
+  /**
+   * Détail des chemins par couche, avec leur règle de remplissage. Facultatif :
+   * une couche absente est rendue à partir de sa chaîne.
+   */
+  paths?: Partial<Record<ArtworkLayer, ArtworkPath[]>>
+}
+
+interface ArtworkLayerProps {
+  data: ArtworkData
+  layer: ArtworkLayer
+  style: React.CSSProperties
+}
+
+/** Rend une couche : un seul `<path>`, ou un `<g>` quand la couche détaille plusieurs chemins. */
+function ArtworkLayerPaths({ data, layer, style }: ArtworkLayerProps) {
+  const className = `fr-artwork-${layer}`
+  const paths = data.paths?.[layer]
+  if (!paths || paths.length === 0) {
+    return <path className={className} style={style} d={data[layer]} />
+  }
+  if (paths.length === 1) {
+    return <path className={className} style={style} d={paths[0].d} fillRule={paths[0].fillRule} />
+  }
+  return (
+    <g className={className} style={style}>
+      {paths.map((path) => (
+        <path key={path.d} d={path.d} fillRule={path.fillRule} />
+      ))}
+    </g>
+  )
 }
 
 export interface ArtworkProps extends React.SVGAttributes<SVGElement> {
@@ -102,17 +145,17 @@ const Artwork = React.forwardRef<SVGSVGElement, ArtworkProps>(
         aria-hidden="true"
         {...props}
       >
-        <path
-          className="fr-artwork-decorative"
+        <ArtworkLayerPaths
+          data={resolved}
+          layer="decorative"
           style={{ fill: decorativeColor, opacity: decorativeOpacity }}
-          d={resolved.decorative}
         />
-        <path
-          className="fr-artwork-minor"
+        <ArtworkLayerPaths
+          data={resolved}
+          layer="minor"
           style={{ fill: minorColor, opacity: minorOpacity }}
-          d={resolved.minor}
         />
-        <path className="fr-artwork-major" style={{ fill: majorColor }} d={resolved.major} />
+        <ArtworkLayerPaths data={resolved} layer="major" style={{ fill: majorColor }} />
       </svg>
     )
   }
