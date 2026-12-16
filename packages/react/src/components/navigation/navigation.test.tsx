@@ -281,10 +281,10 @@ describe('Component: NavigationItem (aria-current)', () => {
 })
 
 describe('Component: NavigationSection (menu latéral)', () => {
-  it('ne marque comme courant que le lien de la page, pas la section qui le contient', () => {
+  const renderSection = (defaultOpen: boolean) =>
     render(
       <Navigation aria-label="Menu latéral" orientation="vertical">
-        <NavigationSection title="Demandes" defaultOpen isActive>
+        <NavigationSection title="Demandes" defaultOpen={defaultOpen} isActive>
           <NavigationItem href="#toutes" isActive>
             Toutes les demandes
           </NavigationItem>
@@ -293,18 +293,51 @@ describe('Component: NavigationSection (menu latéral)', () => {
       </Navigation>
     )
 
+  it('section ouverte : seul le lien courant porte le trait, la section garde aria-current', () => {
+    renderSection(true)
     const section = screen.getByRole('button', { name: 'Demandes' })
     const courant = screen.getByRole('link', { name: 'Toutes les demandes' })
 
-    // La section reste ouverte et signale la rubrique par la couleur, sans trait ni fond.
     expect(section).toHaveAttribute('aria-expanded', 'true')
-    expect(section).not.toHaveAttribute('aria-current')
+    expect(section).toHaveAttribute('data-state', 'open')
+    expect(section).toHaveAttribute('aria-current', 'true')
+    // Titre en bleu ; le trait n'est prévu que fermé, jamais le fond.
     expect(section).toHaveClass('text-primary', 'border-transparent')
     expect(section).not.toHaveClass('border-primary')
     expect(section).not.toHaveClass('bg-background-alt')
 
-    // Seul le lien courant porte le trait et aria-current.
     expect(courant).toHaveAttribute('aria-current', 'page')
     expect(courant).toHaveClass('border-primary')
+  })
+
+  it('section fermée : elle garde le trait, indice qui ne repose pas sur la couleur', async () => {
+    renderSection(false)
+    const section = screen.getByRole('button', { name: 'Demandes' })
+
+    expect(section).toHaveAttribute('aria-expanded', 'false')
+    expect(section).toHaveAttribute('data-state', 'closed')
+    expect(section).toHaveAttribute('aria-current', 'true')
+    expect(section).toHaveClass('data-[state=closed]:border-primary')
+
+    // Une fois ouverte, le trait passe au lien courant.
+    await userEvent.click(section)
+    expect(section).toHaveAttribute('data-state', 'open')
+    expect(screen.getByRole('link', { name: 'Toutes les demandes' })).toHaveAttribute(
+      'aria-current',
+      'page'
+    )
+  })
+
+  it("n'ajoute pas aria-current à une section inactive", () => {
+    render(
+      <Navigation aria-label="Menu latéral" orientation="vertical">
+        <NavigationSection title="Autres" defaultOpen>
+          <NavigationItem href="#x">X</NavigationItem>
+        </NavigationSection>
+      </Navigation>
+    )
+    const section = screen.getByRole('button', { name: 'Autres' })
+    expect(section).not.toHaveAttribute('aria-current')
+    expect(section).not.toHaveClass('data-[state=closed]:border-primary')
   })
 })

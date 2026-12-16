@@ -597,9 +597,9 @@ export interface NavigationSectionProps extends React.HTMLAttributes<HTMLLIEleme
   title: string
   defaultOpen?: boolean
   /**
-   * La page courante est dans cette section. En vertical, le titre passe en bleu, sans
-   * trait ni fond : ceux-ci restent au seul `NavigationItem` courant (`isActive`).
-   * En horizontal, `aria-current="true"` sur le bouton du menu.
+   * La page courante est dans cette section : `aria-current="true"` sur son bouton.
+   * En vertical, section ouverte, le titre passe en bleu sans trait ni fond (réservés au
+   * `NavigationItem` courant) ; section fermée, elle garde aussi le trait à gauche.
    */
   isActive?: boolean
   /**
@@ -636,15 +636,17 @@ const NavigationSection = React.forwardRef<HTMLLIElement, NavigationSectionProps
       )
     }
 
-    // Comme fr-sidemenu : seul le lien de la page courante porte le trait, le fond et
-    // `aria-current`. La section qui le contient le signale plus discrètement, par la
-    // couleur de son titre ; deux traits superposés ne disaient plus où l'on est.
+    // Comme fr-sidemenu : section ouverte, seul le lien de la page courante porte le trait
+    // et le fond ; la section qui le contient n'a que son titre en bleu (deux traits
+    // superposés ne disaient plus où l'on est). Section fermée, le lien courant est caché :
+    // la section garde le trait, indice qui ne repose pas sur la seule couleur (RGAA 3.1).
     const sectionClasses = cn(
       'py-3 text-base font-bold text-foreground-title',
       collapsible && 'hover:bg-background-alt',
       depth === 0 ? 'px-4' : 'pl-8 pr-4',
       'border-l-[3px] border-transparent',
-      isActive && 'text-primary'
+      isActive && 'text-primary',
+      isActive && collapsible && 'data-[state=closed]:border-primary'
     )
 
     const content = (
@@ -658,7 +660,12 @@ const NavigationSection = React.forwardRef<HTMLLIElement, NavigationSectionProps
     if (!collapsible) {
       return (
         <li ref={ref} className={cn('relative list-none', className)} {...props}>
-          <div className={cn('flex items-center w-full', sectionClasses)}>{title}</div>
+          <div
+            className={cn('flex items-center w-full', sectionClasses)}
+            aria-current={isActive ? 'true' : undefined}
+          >
+            {title}
+          </div>
           <div>{content}</div>
         </li>
       )
@@ -668,6 +675,7 @@ const NavigationSection = React.forwardRef<HTMLLIElement, NavigationSectionProps
       <li ref={ref} className={cn('relative list-none', className)} {...props}>
         <CollapsiblePrimitive.Root defaultOpen={defaultOpen}>
           <CollapsiblePrimitive.Trigger
+            aria-current={isActive ? 'true' : undefined}
             className={cn(
               'flex items-center justify-between w-full cursor-pointer transition-colors',
               'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring',
