@@ -1,3 +1,17 @@
+# [v1.9.1](https://github.com/ra-nouvelle-aquitaine/dsfrkit/compare/docs@1.9.0...docs@1.9.1) (2026-12-16)
+
+## 📝 Documentation
+- [`dc9b368`](https://github.com/ra-nouvelle-aquitaine/dsfrkit/commit/dc9b368)  licence etalab 2.0 et aria-current documenté pour un menu d&#x27;ancres (#9) (Issues: [`#9`](https://github.com/ra-nouvelle-aquitaine/dsfrkit/issues/9))
+
+
+
+### Dependencies
+
+* **@dsfrkit/config:** upgraded to 1.5.1
+* **@dsfrkit/icons:** upgraded to 1.3.4
+* **@dsfrkit/react:** upgraded to 1.9.1
+* **@dsfrkit/tokens:** upgraded to 1.5.3
+
 # [v1.9.0](https://github.com/ra-nouvelle-aquitaine/dsfrkit/compare/docs@1.8.0...docs@1.9.0) (2026-12-16)
 
 ## ✨ Nouvelles fonctionnalités
