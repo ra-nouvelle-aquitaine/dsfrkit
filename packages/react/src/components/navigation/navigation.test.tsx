@@ -1,5 +1,6 @@
 import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
+import type { ReactNode } from 'react'
 import { describe, expect, it } from 'vitest'
 import { Header, HeaderBody, HeaderBrand, HeaderNav } from './header'
 import {
@@ -215,4 +216,65 @@ describe('Component: Navigation (menus DSFR)', () => {
       'false'
     )
   })
+})
+
+describe('Component: NavigationItem (aria-current)', () => {
+  const renderItems = (items: ReactNode, orientation?: 'vertical') =>
+    render(
+      <Navigation aria-label="Menu" orientation={orientation}>
+        {items}
+      </Navigation>
+    )
+
+  it('should set aria-current="page" on the active item by default', () => {
+    renderItems(
+      <>
+        <NavigationItem href="#a" isActive>
+          A
+        </NavigationItem>
+        <NavigationItem href="#b">B</NavigationItem>
+      </>
+    )
+    expect(screen.getByRole('link', { name: 'A' })).toHaveAttribute('aria-current', 'page')
+    expect(screen.getByRole('link', { name: 'B' })).not.toHaveAttribute('aria-current')
+  })
+
+  it.each([undefined, 'vertical'] as const)(
+    'should let the consumer aria-current win over isActive (orientation %s)',
+    (orientation) => {
+      // Valeur calculée qui vaut undefined, comme `actif ? 'location' : undefined`.
+      const notCurrent: 'location' | undefined = undefined
+      renderItems(
+        <>
+          <NavigationItem href="#a" isActive aria-current="location">
+            A
+          </NavigationItem>
+          <NavigationItem href="#b" isActive aria-current="true">
+            B
+          </NavigationItem>
+          <NavigationItem href="#c" isActive aria-current={false}>
+            C
+          </NavigationItem>
+          <NavigationItem href="#d" isActive aria-current={notCurrent}>
+            D
+          </NavigationItem>
+          <NavigationItem href="#e" isActive={false} aria-current="page">
+            E
+          </NavigationItem>
+          <NavigationItem href="#f" aria-current="page">
+            F
+          </NavigationItem>
+        </>,
+        orientation
+      )
+      expect(screen.getByRole('link', { name: 'A' })).toHaveAttribute('aria-current', 'location')
+      expect(screen.getByRole('link', { name: 'B' })).toHaveAttribute('aria-current', 'true')
+      expect(screen.getByRole('link', { name: 'C' })).toHaveAttribute('aria-current', 'false')
+      // Clé écrite à undefined : elle l'emporte, aucun attribut.
+      expect(screen.getByRole('link', { name: 'D' })).not.toHaveAttribute('aria-current')
+      // isActive={false} n'efface pas la valeur passée.
+      expect(screen.getByRole('link', { name: 'E' })).toHaveAttribute('aria-current', 'page')
+      expect(screen.getByRole('link', { name: 'F' })).toHaveAttribute('aria-current', 'page')
+    }
+  )
 })

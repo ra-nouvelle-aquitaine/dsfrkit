@@ -698,7 +698,15 @@ NavigationSection.displayName = 'NavigationSection'
 // ─── NavigationItem (Link) ───────────────────────────────────────────
 
 export interface NavigationItemProps extends React.AnchorHTMLAttributes<HTMLAnchorElement> {
+  /** Lien de la page (ou de la section) courante : soulignement bleu et `aria-current`. */
   isActive?: boolean
+  /**
+   * `aria-current` passé par le consommateur : il l'emporte toujours sur la valeur
+   * posée par `isActive` (`"page"`), y compris `undefined` ou `false` s'il est écrit.
+   * Un menu d'ancres de la même page passe `"location"` sur l'élément actif :
+   * `aria-current={actif ? 'location' : undefined}`.
+   */
+  'aria-current'?: React.AriaAttributes['aria-current']
   /**
    * L'icône à afficher dans l'élément (ex: `<RemixIcon />`)
    */

@@ -20,6 +20,7 @@ import {
   NavigationSection,
 } from '@dsfrkit/react'
 import type { Meta, StoryObj } from '@storybook/react-vite'
+import { useState } from 'react'
 
 const meta = {
   title: 'Navigation/Navigation',
@@ -44,7 +45,7 @@ const meta = {
 - les liens du pied de page → \`Footer\` (\`FooterLinks\`, \`FooterLegalLinks\`).
 
 **Navigation principale** (\`orientation="horizontal"\`, par défaut) :
-- \`NavigationItem\` — lien direct ; \`isActive\` pose \`aria-current="page"\` et le soulignement bleu ;
+- \`NavigationItem\` — lien direct ; \`isActive\` pose \`aria-current="page"\` et le soulignement bleu. Un \`aria-current\` passé l'emporte toujours sur celui d'\`isActive\` : pour un menu d'ancres vers les sections d'une même page, passez \`aria-current={actif ? 'location' : undefined}\` avec \`isActive={actif}\` ;
 - \`NavigationMenu\` — bouton qui déroule une liste de liens (menu) ;
 - \`NavigationMegaMenu\` — bouton qui ouvre un panneau pleine largeur avec bouton « Fermer », accroche éditoriale facultative (\`leader\`) et colonnes \`NavigationMegaMenuCategory\`.
 
@@ -214,6 +215,44 @@ export const DropdownMenus: Story = {
       </div>
     </Box>
   ),
+}
+
+/**
+ * Menu d'ancres vers les sections d'une même page : l'élément actif suit la
+ * section affichée et porte `aria-current="location"` plutôt que `"page"`.
+ */
+export const SectionAnchors: Story = {
+  name: 'Ancres de sections (aria-current="location")',
+  render: function SectionAnchorsRender() {
+    const sections = [
+      { id: 'presentation', label: 'Présentation' },
+      { id: 'composants', label: 'Composants' },
+      { id: 'installation', label: 'Installation' },
+    ]
+    const [active, setActive] = useState('presentation')
+    return (
+      <Box className="pt-6">
+        <div className="fr-container">
+          <Navigation aria-label="Sections de la page">
+            {sections.map((section) => (
+              <NavigationItem
+                key={section.id}
+                href={`#${section.id}`}
+                isActive={active === section.id}
+                aria-current={active === section.id ? 'location' : undefined}
+                onClick={(event) => {
+                  event.preventDefault()
+                  setActive(section.id)
+                }}
+              >
+                {section.label}
+              </NavigationItem>
+            ))}
+          </Navigation>
+        </div>
+      </Box>
+    )
+  },
 }
 
 /**

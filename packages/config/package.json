@@ -50,7 +50,7 @@
     "dark-mode",
     "css"
   ],
-  "license": "ETALAB-2.0",
+  "license": "etalab-2.0",
   "publishConfig": {
     "access": "public"
   },

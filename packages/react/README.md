@@ -191,4 +191,4 @@ Depuis la 1.3.2, les cibles par défaut existent sans configuration : `Footer` p
 
 ## Licence
 
-ETALAB-2.0
+[Licence Ouverte 2.0](https://github.com/ra-nouvelle-aquitaine/dsfrkit/blob/main/LICENSE.md) (`etalab-2.0`).

@@ -226,3 +226,9 @@ Le versioning sémantique est automatisé via [semantic-release-gitmoji](https:/
 - [DSFR Officiel](https://www.systeme-de-design.gouv.fr/)
 - [Storybook](https://ra-nouvelle-aquitaine.github.io/dsfrkit/storybook/)
 - [GitHub](https://github.com/ra-nouvelle-aquitaine/dsfrkit)
+
+---
+
+## Licence
+
+[Licence Ouverte 2.0](./LICENSE.md) (`etalab-2.0`), à l'exception de la fonte Marianne.
