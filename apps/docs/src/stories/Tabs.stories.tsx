@@ -20,6 +20,8 @@ const meta: Meta<typeof Tabs> = {
     docs: {
       description: {
         component: `Système d'onglets pour alterner l'affichage de plusieurs vues ou catégories de contenu sur le même espace.
+
+Comme \`fr-tabs\`, la liste défile horizontalement quand les onglets ne tiennent pas (mobile) : une ombre signale le côté où il reste des onglets, et l'onglet actif, ou focalisé au clavier, est ramené dans la vue sans faire défiler la page. Le panneau et l'onglet actif partagent le fond par défaut (\`--background-default-grey\`), ce qui les raccorde aussi sur une section \`bg-background-alt\`.
 `,
       },
     },
@@ -306,6 +308,66 @@ export const ManyTabs: Story = {
       <TabsContent value="4">Statistiques d'avril</TabsContent>
       <TabsContent value="5">Statistiques de mai</TabsContent>
       <TabsContent value="6">Statistiques de juin</TabsContent>
+    </Tabs>
+  ),
+}
+
+// ── Débordement en mobile ─────────────────────────────────────────────────────
+/**
+ * À 375 px, trois onglets aux libellés longs ne tiennent pas sur une ligne :
+ * la liste défile horizontalement (comme `fr-tabs__list`), une ombre signale le
+ * côté où il reste des onglets, et l'onglet actif est ramené dans la vue au
+ * montage, au changement d'onglet et à la navigation au clavier.
+ */
+export const MobileOverflow: Story = {
+  args: { defaultValue: 'historique' },
+  parameters: { viewport: { defaultViewport: 'mobile1' } },
+  decorators: [
+    (Story) => (
+      <Box style={{ width: '100%', maxWidth: '343px' }}>
+        <Story />
+      </Box>
+    ),
+  ],
+  render: (args) => (
+    <Tabs {...args}>
+      <TabsList>
+        <TabsTrigger value="informations">Informations</TabsTrigger>
+        <TabsTrigger value="documents">Documents</TabsTrigger>
+        <TabsTrigger value="historique">Historique</TabsTrigger>
+      </TabsList>
+      <TabsContent value="informations">Informations générales du dossier.</TabsContent>
+      <TabsContent value="documents">Pièces justificatives déposées.</TabsContent>
+      <TabsContent value="historique">Historique des échanges.</TabsContent>
+    </Tabs>
+  ),
+}
+
+// ── Sur un fond alternatif ────────────────────────────────────────────────────
+/**
+ * Posés sur une section `bg-background-alt`, les onglets gardent l'aspect DSFR :
+ * le panneau et l'onglet actif partagent le fond par défaut (`--background-default-grey`)
+ * et se raccordent sans couture ; la liste reste transparente.
+ */
+export const OnAltBackground: Story = {
+  args: { defaultValue: 'informations' },
+  decorators: [
+    (Story) => (
+      <Box className="bg-background-alt p-6" style={{ width: '100%', maxWidth: '500px' }}>
+        <Story />
+      </Box>
+    ),
+  ],
+  render: (args) => (
+    <Tabs {...args}>
+      <TabsList>
+        <TabsTrigger value="informations">Informations</TabsTrigger>
+        <TabsTrigger value="documents">Documents</TabsTrigger>
+        <TabsTrigger value="historique">Historique</TabsTrigger>
+      </TabsList>
+      <TabsContent value="informations">Informations générales du dossier.</TabsContent>
+      <TabsContent value="documents">Pièces justificatives déposées.</TabsContent>
+      <TabsContent value="historique">Historique des échanges.</TabsContent>
     </Tabs>
   ),
 }

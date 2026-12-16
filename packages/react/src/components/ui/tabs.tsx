@@ -23,33 +23,164 @@ const Tabs = React.forwardRef<
 ))
 Tabs.displayName = TabsPrimitive.Root.displayName
 
+/**
+ * Marge (px) laissée entre l'onglet ramené dans la vue et le bord de la liste,
+ * reprise de `FOCALIZE_OFFSET` du JavaScript DSFR (`fr-tabs__list`).
+ */
+const FOCALIZE_OFFSET = 16
+/** Défilement (px) en deçà duquel l'ombre de bord est masquée (`SCROLL_OFFSET` DSFR). */
+const SCROLL_OFFSET = 16
+
+/**
+ * Fait défiler la liste (et elle seule, jamais la page) pour que `tab` soit
+ * entièrement visible, avec la marge DSFR. Équivalent de `TabsList.focalize`
+ * du DSFR ; `scrollIntoView` est écarté car il ferait aussi défiler la page
+ * verticalement au montage.
+ */
+function focalize(list: HTMLElement, tab: HTMLElement, behavior: ScrollBehavior) {
+  const listRect = list.getBoundingClientRect()
+  const tabRect = tab.getBoundingClientRect()
+  let delta = 0
+  if (tabRect.left < listRect.left) delta = tabRect.left - listRect.left - FOCALIZE_OFFSET
+  else if (tabRect.right > listRect.right) delta = tabRect.right - listRect.right + FOCALIZE_OFFSET
+  if (delta === 0) return
+  const left = list.scrollLeft + delta
+  if (typeof list.scrollTo === 'function') list.scrollTo({ left, behavior })
+  else list.scrollLeft = left
+}
+
+function prefersReducedMotion() {
+  return (
+    typeof window !== 'undefined' &&
+    typeof window.matchMedia === 'function' &&
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  )
+}
+
+/**
+ * Liste des onglets.
+ *
+ * En horizontal, la liste défile quand les onglets dépassent (comme `fr-tabs__list`) :
+ * - l'onglet actif est ramené dans la vue au montage et à chaque changement
+ *   d'onglet (contrôlé ou non), l'onglet focalisé au clavier aussi ;
+ * - une ombre apparaît du côté où il reste des onglets masqués
+ *   (`data-overflow-start` / `data-overflow-end`, équivalent de `fr-tabs__shadow--left/right`).
+ *
+ * La liste ne peint aucun fond : elle prend celui de son conteneur.
+ */
 const TabsList = React.forwardRef<
   React.ComponentRef<typeof TabsPrimitive.List>,
   React.ComponentPropsWithoutRef<typeof TabsPrimitive.List>
->(({ className, ...props }, ref) => (
-  <TabsPrimitive.List
-    ref={ref}
-    className={cn(
-      'flex gap-1 p-0',
-      // ── Horizontal (défaut) ──────────────────────────────────────────────
-      'data-[orientation=horizontal]:flex-row data-[orientation=horizontal]:flex-nowrap data-[orientation=horizontal]:items-end data-[orientation=horizontal]:justify-start',
-      'data-[orientation=horizontal]:w-full data-[orientation=horizontal]:overflow-x-auto',
-      'data-[orientation=horizontal]:px-3',
-      'data-[orientation=horizontal]:shadow-[inset_0_-1px_0_0_var(--border-default-grey)]',
-      // ── Vertical ────────────────────────────────────────────────────────
-      'data-[orientation=vertical]:flex-col data-[orientation=vertical]:items-stretch data-[orientation=vertical]:justify-start',
-      'data-[orientation=vertical]:py-4 data-[orientation=vertical]:border-r data-[orientation=vertical]:border-[var(--border-default-grey)]',
-      // Scrollbar fine et discrète : n'apparaît (via overflow-x-auto) que lorsque
-      // les onglets débordent, donnant une affordance visible pour atteindre ceux
-      // de droite (sans elle, les onglets en débordement semblaient inaccessibles).
-      '[scrollbar-width:thin] [scrollbar-color:var(--border-default-grey)_transparent]',
-      '[&::-webkit-scrollbar]:h-1.5 [&::-webkit-scrollbar-track]:bg-transparent',
-      '[&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb]:bg-[var(--border-default-grey)]',
-      className
-    )}
-    {...props}
-  />
-))
+>(({ className, onFocus, ...props }, forwardedRef) => {
+  const listRef = React.useRef<HTMLDivElement | null>(null)
+  const [overflow, setOverflow] = React.useState({ start: false, end: false })
+
+  const setRefs = React.useCallback(
+    (node: HTMLDivElement | null) => {
+      listRef.current = node
+      if (typeof forwardedRef === 'function') forwardedRef(node)
+      else if (forwardedRef) forwardedRef.current = node
+    },
+    [forwardedRef]
+  )
+
+  // Ombres de bord : recalculées au défilement et au redimensionnement.
+  React.useEffect(() => {
+    const list = listRef.current
+    if (!list) return
+    const update = () => {
+      const max = list.scrollWidth - list.clientWidth
+      const scrolled = Math.abs(list.scrollLeft)
+      const isRtl = getComputedStyle(list).direction === 'rtl'
+      const before = max > SCROLL_OFFSET && scrolled > SCROLL_OFFSET
+      const after = max > SCROLL_OFFSET && scrolled < max - SCROLL_OFFSET
+      const next = isRtl ? { start: after, end: before } : { start: before, end: after }
+      setOverflow((prev) => (prev.start === next.start && prev.end === next.end ? prev : next))
+    }
+    update()
+    list.addEventListener('scroll', update, { passive: true })
+    const observer = typeof ResizeObserver === 'function' ? new ResizeObserver(update) : null
+    observer?.observe(list)
+    return () => {
+      list.removeEventListener('scroll', update)
+      observer?.disconnect()
+    }
+  }, [])
+
+  // Onglet actif ramené dans la vue : au montage (sans animation), puis à chaque
+  // changement d'onglet. L'observation du DOM couvre les modes contrôlé et non contrôlé.
+  React.useEffect(() => {
+    const list = listRef.current
+    if (!list || list.getAttribute('data-orientation') === 'vertical') return
+    const active = () => list.querySelector<HTMLElement>('[role="tab"][data-state="active"]')
+    const initial = active()
+    if (initial) focalize(list, initial, 'auto')
+    if (typeof MutationObserver !== 'function') return
+    const observer = new MutationObserver((records) => {
+      const tab = records.some(
+        (r) => (r.target as HTMLElement).getAttribute?.('data-state') === 'active'
+      )
+        ? active()
+        : null
+      if (tab) focalize(list, tab, prefersReducedMotion() ? 'auto' : 'smooth')
+    })
+    observer.observe(list, { subtree: true, attributes: true, attributeFilter: ['data-state'] })
+    return () => observer.disconnect()
+  }, [])
+
+  const handleFocus = (event: React.FocusEvent<HTMLDivElement>) => {
+    onFocus?.(event)
+    const list = listRef.current
+    const target = event.target as HTMLElement
+    // Navigation au clavier (flèches, Début, Fin) : l'onglet focalisé reste visible,
+    // y compris en activation manuelle où le focus précède la sélection. Aucun
+    // gestionnaire de touches ici : celui de Radix (RovingFocusGroup) ignore déjà
+    // les combinaisons avec Alt, Ctrl, Meta et Maj, comme le correctif DSFR 1.15.4 (#1545).
+    if (list && target !== list && list.getAttribute('data-orientation') !== 'vertical') {
+      focalize(list, target, prefersReducedMotion() ? 'auto' : 'smooth')
+    }
+  }
+
+  return (
+    <TabsPrimitive.List
+      ref={setRefs}
+      onFocus={handleFocus}
+      data-overflow-start={overflow.start ? '' : undefined}
+      data-overflow-end={overflow.end ? '' : undefined}
+      className={cn(
+        'flex gap-1 p-0',
+        // ── Horizontal (défaut) ──────────────────────────────────────────────
+        'data-[orientation=horizontal]:flex-row data-[orientation=horizontal]:flex-nowrap data-[orientation=horizontal]:items-end data-[orientation=horizontal]:justify-start',
+        'data-[orientation=horizontal]:w-full data-[orientation=horizontal]:overflow-x-auto data-[orientation=horizontal]:overscroll-x-contain',
+        'data-[orientation=horizontal]:px-3',
+        'data-[orientation=horizontal]:shadow-[inset_0_-1px_0_0_var(--border-default-grey)]',
+        // Ombres de bord (fr-tabs__shadow) : pseudo-éléments collants aux deux
+        // extrémités de la zone défilante, décalés de `px-3` pour coller aux bords
+        // visibles (le collage respecte le padding). Leur marge négative compense leur
+        // largeur et l'espacement `gap-1`, ils n'occupent donc aucune place.
+        'data-[orientation=horizontal]:before:sticky data-[orientation=horizontal]:before:-left-3 data-[orientation=horizontal]:before:z-[2]',
+        'data-[orientation=horizontal]:before:w-6 data-[orientation=horizontal]:before:-mr-7 data-[orientation=horizontal]:before:shrink-0 data-[orientation=horizontal]:before:self-stretch',
+        'data-[orientation=horizontal]:after:sticky data-[orientation=horizontal]:after:-right-3 data-[orientation=horizontal]:after:z-[2]',
+        'data-[orientation=horizontal]:after:w-6 data-[orientation=horizontal]:after:-ml-7 data-[orientation=horizontal]:after:shrink-0 data-[orientation=horizontal]:after:self-stretch',
+        'data-[orientation=horizontal]:before:pointer-events-none data-[orientation=horizontal]:after:pointer-events-none data-[orientation=horizontal]:before:opacity-0 data-[orientation=horizontal]:after:opacity-0',
+        'data-[orientation=horizontal]:before:transition-opacity data-[orientation=horizontal]:after:transition-opacity motion-reduce:before:transition-none motion-reduce:after:transition-none',
+        'data-[orientation=horizontal]:before:bg-[linear-gradient(to_right,rgb(22_22_22/0.32),transparent)] data-[orientation=horizontal]:after:bg-[linear-gradient(to_left,rgb(22_22_22/0.32),transparent)]',
+        // Thème sombre : ombre plus dense, comme `:root[data-fr-theme=dark] .fr-tabs__shadow`.
+        '[:is(.dark,[data-theme=dark],[data-fr-theme=dark])_&]:before:bg-[linear-gradient(to_right,rgb(0_0_0/0.85),transparent)] [:is(.dark,[data-theme=dark],[data-fr-theme=dark])_&]:after:bg-[linear-gradient(to_left,rgb(0_0_0/0.85),transparent)]',
+        'data-[overflow-start]:before:opacity-100 data-[overflow-end]:after:opacity-100',
+        // ── Vertical ────────────────────────────────────────────────────────
+        'data-[orientation=vertical]:flex-col data-[orientation=vertical]:items-stretch data-[orientation=vertical]:justify-start',
+        'data-[orientation=vertical]:py-4 data-[orientation=vertical]:border-r data-[orientation=vertical]:border-[var(--border-default-grey)]',
+        // Scrollbar fine et discrète, en complément des ombres de bord.
+        '[scrollbar-width:thin] [scrollbar-color:var(--border-default-grey)_transparent]',
+        '[&::-webkit-scrollbar]:h-1.5 [&::-webkit-scrollbar-track]:bg-transparent',
+        '[&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb]:bg-[var(--border-default-grey)]',
+        className
+      )}
+      {...props}
+    />
+  )
+})
 TabsList.displayName = TabsPrimitive.List.displayName
 
 const TabsTrigger = React.forwardRef<
@@ -108,6 +239,9 @@ const TabsContent = React.forwardRef<
     className={cn(
       'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2',
       'border-x border-b border-border p-4',
+      // Fond du panneau = fond de l'onglet actif (comme `.fr-tabs::before` du DSFR) :
+      // posés sur un fond alternatif, onglet actif et panneau forment un bloc continu.
+      'bg-background',
       'data-[orientation=vertical]:border data-[orientation=vertical]:border-l-0 data-[orientation=vertical]:border-[var(--border-default-grey)]',
       className
     )}
