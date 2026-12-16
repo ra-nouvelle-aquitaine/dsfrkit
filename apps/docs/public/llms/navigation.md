@@ -1,6 +1,6 @@
 # Composant Navigation
 
-> Navigation principale (fr-nav) et menu latéral (fr-sidemenu).
+> Navigation principale du site (fr-nav : liens, menus déroulants, méga-menus) et menu latéral (fr-sidemenu), avec gestion du clavier et de l'affichage mobile.
 
 ## Import
 ```tsx
@@ -9,7 +9,20 @@ import type { NavigationItemProps, NavigationMegaMenuCategoryProps, NavigationMe
 ```
 
 ## Usage recommandé
-Navigation principale (`fr-nav`) et menu latéral (`fr-sidemenu`).
+Navigation principale du site (`fr-nav` : liens, menus déroulants, méga-menus) et menu latéral (`fr-sidemenu`), avec gestion du clavier et de l'affichage mobile.
+
+**Aussi appelé :** navbar, menu principal, main navigation, mega menu, sidebar, side menu, menu latéral, `MainNavigation` et `SideMenu` (react-dsfr).
+
+**Quand l'utiliser ?**
+- Menu principal du site, dans `HeaderNav` (`orientation="horizontal"`, par défaut).
+- Menu latéral d'une rubrique ou d'un espace de gestion : `orientation="vertical"` + `NavigationSection`.
+
+**Ne pas l'utiliser pour :**
+- les actions sur un élément → `DropdownMenu` (jamais pour la navigation) ;
+- le menu burger mobile → déjà géré par `Header` (aucun `Sheet` à ajouter) ;
+- un fil d'Ariane → `Breadcrumb` ; le sommaire d'une page longue → `Summary` ;
+- des vues d'un même objet sur une seule page → `Tabs` ;
+- les liens du pied de page → `Footer` (`FooterLinks`, `FooterLegalLinks`).
 
 **Navigation principale** (`orientation="horizontal"`, par défaut) :
 - `NavigationItem` — lien direct ; `isActive` pose `aria-current="page"` et le soulignement bleu ;
@@ -19,6 +32,14 @@ Navigation principale (`fr-nav`) et menu latéral (`fr-sidemenu`).
 Un seul menu est ouvert à la fois. Il se referme avec **Échap** (le focus revient sur son bouton), au clic en dehors, quand le focus quitte la navigation ou quand un lien est activé. Sous le point de rupture `lg` (992px), les entrées s'empilent et les menus se déroulent sous leur bouton ; dans un `Header`, c'est le bouton burger de l'en-tête qui ouvre la navigation.
 
 **Menu latéral** (`orientation="vertical"`) : `NavigationSection` regroupe des liens dans une section repliable.
+
+**Bonnes pratiques :**
+- `isActive` se calcule depuis la route courante : sur le `NavigationItem` de la page, et sur le `NavigationMenu`, `NavigationMegaMenu` ou `NavigationSection` qui la contient.
+- Liens internes par `href="/…"` : avec `RouterProvider`, ils passent par le routeur.
+- `aria-label` vaut « Menu principal » ou « Menu latéral » par défaut ; le changer si la page compte plusieurs navigations du même type.
+- Dans `Header`, la navigation reçoit `id="main-navigation"`, cible de « Aller à la navigation » dans `SkipLinks`, et n'affiche pas de bouton mobile à elle. Hors `Header`, une navigation horizontale affiche sous `lg` un bouton « Menu » (ou `title`).
+- Menu latéral : `title` titre le menu et devient, sous `md`, un bouton qui le replie. `NavigationSection` prend `title` (obligatoire), `defaultOpen` (à poser sur la section de la page courante), `isActive` et `collapsible={false}` pour une section toujours ouverte.
+- Méga-menu : `leader={{ title, description, link }}`, `closeLabel` ; `NavigationMegaMenuCategory` prend `title`, `href` facultatif et `titleAs`.
 
 ## Documentation et exemples
 Entrée de navigation qui déroule une liste de liens (`fr-menu`).

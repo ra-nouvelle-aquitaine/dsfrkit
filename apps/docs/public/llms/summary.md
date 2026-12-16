@@ -11,9 +11,18 @@ import type { SummaryItem, SummaryProps } from '@dsfrkit/react'
 ## Usage recommandé
 Sommaire (`fr-summary`) : liste numérotée des sections d'une page longue, placée en haut du contenu pour y accéder directement.
 
-**Quand l'utiliser ?** Sur une page de contenu dense (fiche pratique, article, mentions légales) comportant plusieurs sections titrées. Les liens pointent vers les ancres des titres (`id`) ; une adresse interne (`/…`) passe par le routeur configuré avec `RouterProvider`.
+**Aussi appelé :** table des matières, table of contents, TOC (react-dsfr `Summary`).
+
+**Quand l'utiliser ?** Sur une page de contenu dense (fiche pratique, article, mentions légales) comportant plusieurs sections titrées qu'on lit toutes. Les liens pointent vers les ancres des titres (`id`) ; une adresse interne (`/…`) passe par le routeur configuré avec `RouterProvider`.
+
+**Ne pas l'utiliser pour :**
+- la navigation entre les pages du site : `Navigation` (menu latéral avec `orientation="vertical"`) ;
+- des vues parallèles qu'on consulte une à une : `Tabs` ;
+- des contenus facultatifs à déplier : `Accordion`.
 
 **Structure :** `items` décrit les entrées ; chaque entrée peut porter des `items` numérotés à sa suite (1.1, 1.2…). Le titre est un `h2` par défaut (`titleAs` pour l'adapter à la hiérarchie de la page).
+
+**Bonnes pratiques :** chaque titre de section visé porte un `id` égal à l'ancre de son `href`, sans le `#`. Les libellés reprennent les titres des sections.
 
 ## Documentation et exemples
 Composant Summary (Sommaire) DSFR — `fr-summary`

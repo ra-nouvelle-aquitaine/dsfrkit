@@ -1,6 +1,6 @@
 # Composant Box
 
-> Composant conteneur générique servant de brique de base pour la mise en page.
+> Conteneur générique (une div) sans style propre, à mettre en forme avec des classes utilitaires.
 
 ## Import
 ```tsx
@@ -9,7 +9,11 @@ import type { BoxProps } from '@dsfrkit/react'
 ```
 
 ## Usage recommandé
-Composant conteneur générique servant de brique de base pour la mise en page. Permet d'appliquer rapidement des espacements ou des couleurs.
+Conteneur générique (une `div`) sans style propre, à mettre en forme avec des classes utilitaires.
+
+**Quand l'utiliser ?** Comme enveloppe neutre pour appliquer des classes (espacements, couleurs de fond) ; `asChild` applique ces classes à l'élément enfant au lieu d'ajouter une `div`.
+
+**Ne pas l'utiliser pour :** limiter la largeur (`Container`), créer des colonnes (`Grid`), aligner des éléments (`Flex`), créer une bande de page (`Section`) ni recréer un encadré qui existe (`Callout`, `Alert`, `Card`).
 
 ## Props et types
 ```ts

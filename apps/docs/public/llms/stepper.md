@@ -1,6 +1,6 @@
 # Composant Stepper
 
-> Indicateur d'étapes indiquant la progression au travers d'un formulaire fractionné (wizard).
+> Indicateur d'étapes DSFR qui affiche, au-dessus d'un formulaire découpé, le titre de l'étape en cours, « Étape 2 sur 4 » et une barre segmentée.
 
 ## Import
 ```tsx
@@ -9,11 +9,26 @@ import type { StepperProps, StepperStep } from '@dsfrkit/react'
 ```
 
 ## Usage recommandé
-Indicateur d'étapes indiquant la progression au travers d'un formulaire fractionné (wizard).
+Indicateur d'étapes DSFR qui affiche, au-dessus d'un formulaire découpé, le titre de l'étape en cours, « Étape 2 sur 4 » et une barre segmentée.
+
+**Aussi appelé :** stepper, wizard, assistant, formulaire multi-étapes, indicateur d'étapes (react-dsfr `Stepper`, MUI `Stepper`, DSFR `fr-stepper`).
+
+**Quand l'utiliser ?** Une démarche découpée en étapes successives : dépôt de dossier, inscription, demande en ligne.
+
+**Ne pas l'utiliser pour :**
+- l'avancement chiffré d'un traitement (téléversement, import) : `Progress` ;
+- des vues parallèles qu'on consulte dans n'importe quel ordre : `Tabs` ;
+- naviguer entre les étapes : le `Stepper` n'est pas cliquable, on passe d'une étape à l'autre avec les boutons « Précédent » et « Suivant ».
+
+**Composition :** `Stepper` (indicateur seul) + un formulaire par étape, une étape par écran, un bouton « Précédent » et un récapitulatif final avant l'envoi.
 
 **Bonnes pratiques :**
-- `titleAs` pour respecter la hiérarchie : le titre de l'étape courante est un `h2` par défaut ; passez `h3` (ou plus bas) quand l'indicateur se trouve sous un titre de section de niveau 2, ou `p` s'il ne doit pas créer de titre. Le style visuel ne change pas.
-- Une couleur d'étape (`variant`, `currentStepVariant`) ne porte jamais l'information à elle seule : dites aussi l'état dans le texte.
+- `steps` : tableau de `{ title, description?, variant?, id? }` ; `currentStep` commence à 1. Le titre et la `description` de l'étape en cours s'affichent.
+- `titleAs` règle le niveau du titre de l'étape en cours : `h2` par défaut, `h3` (ou plus bas) sous un titre de section de niveau 2, `p` s'il ne doit pas créer de titre. Le style visuel ne change pas. Ne pas répéter ce titre au-dessus du formulaire ; le `h1` de la page porte le nom de la démarche.
+- `stepLabel` remplace « Étape n sur N » ; `orientation="vertical"` pour une barre verticale ; le `variant` d'une étape (`success`, `error`, `warning`, `info`) colore son segment une fois l'étape passée.
+- `currentStepVariant` colore le segment de l'étape en cours (par exemple `error` quand elle a échoué) ; `animated` y fait passer un reflet pour signaler un traitement en cours (désactivé avec `prefers-reduced-motion`, fourni par le preset `@dsfrkit/config`).
+- Une couleur d'étape (`variant`, `currentStepVariant`) ne porte jamais l'information à elle seule : dire aussi l'état dans le texte.
+- Au changement d'étape, ramener le défilement et le focus en haut du formulaire.
 
 ## Documentation et exemples
 Composant Stepper (Indicateur d'étapes) DSFR — fr-stepper

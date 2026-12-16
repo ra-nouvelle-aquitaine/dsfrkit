@@ -1,6 +1,6 @@
 # Composant Heading
 
-> Titrage sémantique et visuel pour définir la structure logique de la page (de h1 à h6).
+> Titre de page ou de section (h1 à h6) aux tailles typographiques DSFR, dont le niveau sémantique (as) et la taille visuelle (size) se règlent séparément.
 
 ## Import
 ```tsx
@@ -9,9 +9,23 @@ import type { HeadingProps } from '@dsfrkit/react'
 ```
 
 ## Usage recommandé
-Titrage sémantique et visuel pour définir la structure logique de la page (de `h1` à `h6`).
+Titre de page ou de section (`h1` à `h6`) aux tailles typographiques DSFR, dont le niveau sémantique (`as`) et la taille visuelle (`size`) se règlent séparément.
 
-**Quand l'utiliser ?** Dès lors que le texte introduit ou sert de titre à une nouvelle section de contenu. Indispensable pour l'accessibilité (notamment selon les règles RGAA) : les lecteurs d'écran se basent sur les Headings ("as") pour comprendre l'arborescence. Attention, les niveaux de titre doivent toujours se suivre de manière logique et sans saut (ex: un `h3` doit toujours suivre un `h2`).
+**Aussi appelé :** titre, title, `Typography variant="h2"` (MUI), classes DSFR `fr-h1` à `fr-h6`.
+
+**Quand l'utiliser ?** Pour tout texte qui introduit une page ou une section de contenu. Les lecteurs d'écran naviguent par titres (RGAA, thème 9) : la structure de la page repose sur eux.
+
+**Ne pas l'utiliser pour :**
+- un texte simplement mis en gras ou en grand, sans valeur de titre → `Text` ;
+- le titre d'une superposition → `ModalTitle`, `SheetTitle` (ils donnent son nom accessible à la fenêtre) ;
+- le titre d'une carte → `CardTitle`.
+
+**Bonnes pratiques :**
+- Un seul `h1` par page, en général le titre de la page.
+- Les niveaux se suivent sans saut : un `h3` vient après un `h2`, jamais directement après le `h1`.
+- `as` vaut `h1` par défaut : toujours le préciser.
+- `size` suit le niveau par défaut (`h1` → `6`, `h2` → `5`, … `h6` → `1`). Pour un titre plus discret sans toucher à la hiérarchie : `<Heading as="h2" size="4">`. Ne jamais choisir le niveau pour sa taille.
+- `weight` vaut `bold` par défaut ; le composant inclut une marge basse (`mb-6`).
 
 ## Props et types
 ```ts
