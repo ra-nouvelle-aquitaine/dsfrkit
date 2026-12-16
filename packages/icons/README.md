@@ -1,6 +1,11 @@
 # @dsfrkit/icons
 
-Icônes React pour le Système de Design de l'État français (DSFR). Le paquet expose la bibliothèque [Remix Icon](https://remixicon.com/), celle qu'utilise le DSFR, sous forme de composants React typés.
+[![npm](https://img.shields.io/npm/v/@dsfrkit/icons.svg)](https://www.npmjs.com/package/@dsfrkit/icons)
+[![Licence](https://img.shields.io/npm/l/@dsfrkit/icons.svg)](https://github.com/ra-nouvelle-aquitaine/dsfrkit/blob/main/LICENSE.md)
+
+**@dsfrkit/icons** fournit les icônes du [Système de Design de l'État français (DSFR)](https://www.systeme-de-design.gouv.fr/) pour dsfrkit. Le paquet expose la bibliothèque [Remix Icon](https://remixicon.com/), celle qu'utilise le DSFR, sous forme de composants React typés.
+
+[Documentation](https://ra-nouvelle-aquitaine.github.io/dsfrkit/) · [Storybook](https://ra-nouvelle-aquitaine.github.io/dsfrkit/storybook/) · [Exemple en ligne](https://ra-nouvelle-aquitaine.github.io/dsfrkit/example/) · [llms.txt](https://ra-nouvelle-aquitaine.github.io/dsfrkit/llms.txt) · [GitHub](https://github.com/ra-nouvelle-aquitaine/dsfrkit)
 
 ## Installation
 

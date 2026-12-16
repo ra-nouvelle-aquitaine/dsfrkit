@@ -1,6 +1,11 @@
 # @dsfrkit/cli
 
-CLI pour configurer un projet React avec DSFRKit et copier des composants DSFR dans votre code, à la manière de shadcn/ui.
+[![npm](https://img.shields.io/npm/v/@dsfrkit/cli.svg)](https://www.npmjs.com/package/@dsfrkit/cli)
+[![Licence](https://img.shields.io/npm/l/@dsfrkit/cli.svg)](https://github.com/ra-nouvelle-aquitaine/dsfrkit/blob/main/LICENSE.md)
+
+**@dsfrkit/cli** est l'outil en ligne de commande de DSFRKit : il configure un projet React (Tailwind CSS, thème du [Système de Design de l'État français (DSFR)](https://www.systeme-de-design.gouv.fr/), instructions pour assistants IA) et copie le code source des composants DSFR dans votre projet, à la manière de shadcn/ui.
+
+[Documentation](https://ra-nouvelle-aquitaine.github.io/dsfrkit/) · [Storybook](https://ra-nouvelle-aquitaine.github.io/dsfrkit/storybook/) · [Exemple en ligne](https://ra-nouvelle-aquitaine.github.io/dsfrkit/example/) · [llms.txt](https://ra-nouvelle-aquitaine.github.io/dsfrkit/llms.txt) · [GitHub](https://github.com/ra-nouvelle-aquitaine/dsfrkit)
 
 ## Utilisation
 

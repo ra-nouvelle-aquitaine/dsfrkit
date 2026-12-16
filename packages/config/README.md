@@ -1,6 +1,11 @@
 # @dsfrkit/config
 
-Preset Tailwind CSS pour le Système de Design de l'État français (DSFR).
+[![npm](https://img.shields.io/npm/v/@dsfrkit/config.svg)](https://www.npmjs.com/package/@dsfrkit/config)
+[![Licence](https://img.shields.io/npm/l/@dsfrkit/config.svg)](https://github.com/ra-nouvelle-aquitaine/dsfrkit/blob/main/LICENSE.md)
+
+**@dsfrkit/config** est le preset Tailwind CSS du [Système de Design de l'État français (DSFR)](https://www.systeme-de-design.gouv.fr/) pour DSFRKit : couleurs sémantiques (thèmes clair et sombre), typographie Marianne et Spectral, espacements, points de rupture et ombres du DSFR, utilisables en classes Tailwind (`bg-primary`, `text-foreground`…).
+
+[Documentation](https://ra-nouvelle-aquitaine.github.io/dsfrkit/) · [Storybook](https://ra-nouvelle-aquitaine.github.io/dsfrkit/storybook/) · [Exemple en ligne](https://ra-nouvelle-aquitaine.github.io/dsfrkit/example/) · [llms.txt](https://ra-nouvelle-aquitaine.github.io/dsfrkit/llms.txt) · [GitHub](https://github.com/ra-nouvelle-aquitaine/dsfrkit)
 
 ## Installation
 
