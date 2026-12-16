@@ -593,11 +593,12 @@ function StatutsSection() {
           </div>
         </Demo>
         <Demo title="Indicateur" usage="Nombre de notifications ou élément non lu.">
-          <Button variant="tertiary" aria-label="Messages, 4 non lus">
-            <Indicator count={4} aria-hidden="true">
-              <span className="px-1">Messages</span>
-            </Indicator>
-          </Button>
+          {/* La pastille se pose sur le coin du bouton, pas sur son libellé */}
+          <Indicator count={4} aria-hidden="true">
+            <Button variant="tertiary" aria-label="Messages, 4 non lus">
+              Messages
+            </Button>
+          </Indicator>
         </Demo>
       </Grid>
     </DemoSection>

@@ -22,7 +22,8 @@ Pastille posée sur le coin d'un élément (icône, avatar, bouton) pour signale
 - une catégorie ou un filtre → `Tag`.
 
 **Bonnes pratiques :**
-- `Indicator` enveloppe l'élément : `<Indicator count={3}><Button … /></Indicator>`.
+- `Indicator` enveloppe l'élément : `<Indicator count={3}><Button … /></Indicator>`. Sur un bouton à libellé, envelopper le bouton entier, jamais son texte : la pastille recouvrirait les lettres.
+- La pastille chiffrée est centrée sur le coin haut droit et en déborde de moitié : laisser un peu d'espace autour. Le point (`size="dot"`) reste rentré dans le coin, pour toucher le cercle d'un avatar.
 - La pastille n'a pas de texte accessible : porter l'information dans le nom de l'élément (`aria-label="Notifications, 3 non lues"`).
 - `show={count > 0}` masque la pastille sans retirer l'élément ; `max` (99 par défaut) tronque l'affichage en « 99+ ».
 - `variant` : `default` (rouge), `success`, `warning`, `info` ou une couleur d'accentuation ; `size` : `default`, `sm`, `dot`.
@@ -30,6 +31,10 @@ Pastille posée sur le coin d'un élément (icône, avatar, bouton) pour signale
 ## Documentation et exemples
 Composant générique permettant d'ajouter une pastille (notification, badge numérique)
 sur n'importe quel élément (souvent une icône).
+
+La pastille chiffrée est centrée sur le coin haut droit de l'élément enveloppé et en
+déborde de moitié : prévoir un peu d'espace autour. Sur un bouton à libellé, envelopper
+le bouton entier, pas son texte, pour que le nombre ne recouvre pas les lettres.
 
 @example
 ```tsx
