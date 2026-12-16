@@ -1,3 +1,11 @@
+# [v1.9.0](https://github.com/ra-nouvelle-aquitaine/dsfrkit/compare/@dsfrkit/react@1.8.0...@dsfrkit/react@1.9.0) (2026-12-16)
+
+## ✨ Nouvelles fonctionnalités
+- [`d69918d`](https://github.com/ra-nouvelle-aquitaine/dsfrkit/commit/d69918d)  sheet, modal : prop container pour ouvrir dans un conteneur 
+
+## 🐛 Corrections de bugs
+- [`9b3ab74`](https://github.com/ra-nouvelle-aquitaine/dsfrkit/commit/9b3ab74)  sheet, modal : hauteur plafonnée à l&#x27;écran dans un conteneur
+
 # [v1.8.0](https://github.com/ra-nouvelle-aquitaine/dsfrkit/compare/@dsfrkit/react@1.7.1...@dsfrkit/react@1.8.0) (2026-12-16)
 
 ## ✨ Nouvelles fonctionnalités
