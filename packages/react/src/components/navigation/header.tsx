@@ -24,18 +24,75 @@ const HeaderContext = React.createContext<HeaderContextValue>({
 // ─── Header ──────────────────────────────────────────────────────────
 
 export interface HeaderProps extends React.HTMLAttributes<HTMLElement> {
+  /**
+   * @deprecated Sans effet sur `Header` : passer le logo à `HeaderBrand`
+   * (`<HeaderBrand logo={…} />`, dans `HeaderBody`). Conservée pour ne pas casser
+   * le typage existant ; elle n'est plus transmise au DOM et sera retirée à la
+   * prochaine version majeure.
+   */
   logo?: React.ReactNode
+  /**
+   * @deprecated Sans effet sur `Header` : utiliser `HeaderBrand serviceTitle`.
+   * Sera retirée à la prochaine version majeure.
+   */
   serviceTitle?: string
+  /**
+   * @deprecated Sans effet sur `Header` : utiliser `HeaderBrand serviceTagline`.
+   * Sera retirée à la prochaine version majeure.
+   */
   serviceTagline?: string
+  /** Largeur du conteneur, transmise aux `HeaderBody` enfants qui n'en précisent pas. */
   size?: 'sm' | 'md' | 'lg' | 'xl' | '2xl' | 'full'
 }
+
+// `process.env.NODE_ENV` est remplacé à la compilation par le bundler de l'application
+// (Vite, webpack, Next.js…) : l'avertissement disparaît des builds de production.
+// Sans bundler (module chargé tel quel), `process` n'existe pas : pas d'avertissement.
+declare const process: { env: { NODE_ENV?: string } }
+function isDevelopment(): boolean {
+  try {
+    return process.env.NODE_ENV !== 'production'
+  } catch {
+    return false
+  }
+}
+
+/** Props dépréciées de `Header`, déjà signalées une fois (avertissement unique par prop). */
+const warnedDeprecatedProps = new Set<string>()
 
 /**
  * Conteneur principal du Header DSFR.
  * Gère automatiquement le menu burger responsive.
+ *
+ * La marque (logo, nom et devise du service) se compose avec `HeaderBrand`
+ * dans `HeaderBody` ; les props `logo`, `serviceTitle` et `serviceTagline` de
+ * `Header` sont dépréciées et ignorées.
+ *
+ * @example
+ * <Header>
+ *   <HeaderBody>
+ *     <HeaderBrand logo={<Logo />} serviceTitle="Nom du service" serviceTagline="Devise" />
+ *     <HeaderNav>…</HeaderNav>
+ *   </HeaderBody>
+ * </Header>
  */
 const Header = React.forwardRef<HTMLElement, HeaderProps>(
-  ({ className, children, size, ...props }, ref) => {
+  ({ className, children, size, logo, serviceTitle, serviceTagline, ...props }, ref) => {
+    // Props dépréciées : retirées de `props` pour ne pas finir en attributs
+    // invalides sur `<header>`, et signalées en développement.
+    if (isDevelopment()) {
+      const deprecated = { logo, serviceTitle, serviceTagline }
+      for (const [name, value] of Object.entries(deprecated)) {
+        if (value !== undefined && !warnedDeprecatedProps.has(name)) {
+          warnedDeprecatedProps.add(name)
+          console.warn(
+            `[DSFRKit] Header : la prop \`${name}\` est dépréciée et sans effet. ` +
+              `Passez-la à <HeaderBrand ${name}={…} /> dans <HeaderBody>.`
+          )
+        }
+      }
+    }
+
     const [mobileOpen, setMobileOpen] = React.useState(false)
     const mobileMenuId = React.useId()
     const mobileButtonRef = React.useRef<HTMLButtonElement | null>(null)
