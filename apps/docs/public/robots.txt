@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://ra-nouvelle-aquitaine.github.io/dsfrkit/sitemap.xml

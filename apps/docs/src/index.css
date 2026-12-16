@@ -55,3 +55,353 @@
 .docs-story > div:has(> .innerZoomElementWrapper) {
   height: auto !important;
 }
+
+/*
+ * Mouvement du site de présentation (racine `.docs-site`, pour ne rien changer
+ * aux aperçus Storybook qui importent aussi ce fichier).
+ * Seulement transform et opacity, décélération marquée, 150 à 400 ms.
+ * Tout est coupé avec « réduire les animations » : les règles de mouvement
+ * vivent dans `prefers-reduced-motion: no-preference`.
+ */
+.docs-site {
+  --motion-ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Apparition au défilement : l'état masqué n'est posé que par le script. */
+  .docs-site [data-reveal],
+  .docs-site [data-reveal-item] {
+    transition:
+      opacity 400ms var(--motion-ease-out),
+      transform 400ms var(--motion-ease-out);
+  }
+  .docs-site [data-reveal='pending'] {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  .docs-site [data-reveal-item='pending'] {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  /* Bandeau d'accueil : titre, chapô, actions en cascade, puis le pictogramme. */
+  .docs-site .hero-in {
+    animation: docs-rise 400ms var(--motion-ease-out) both;
+  }
+  .docs-site .hero-in:nth-child(2) {
+    animation-delay: 60ms;
+  }
+  .docs-site .hero-in:nth-child(3) {
+    animation-delay: 120ms;
+  }
+  .docs-site .hero-in:nth-child(4) {
+    animation-delay: 170ms;
+  }
+  .docs-site .hero-in:nth-child(5) {
+    animation-delay: 210ms;
+  }
+  .docs-site .hero-art {
+    animation: docs-settle 400ms var(--motion-ease-out) 200ms both;
+  }
+
+  /* Contenu d'un onglet qui s'affiche : léger glissé, sans retarder la lecture. */
+  .docs-site [role='tabpanel'][data-state='active'],
+  .docs-site .swap-in {
+    animation: docs-rise-sm 200ms var(--motion-ease-out);
+  }
+
+  /* Coche du bouton « Copier ». */
+  .docs-site .icon-pop {
+    animation: docs-pop 200ms var(--motion-ease-out);
+  }
+
+  /* Pression des boutons : retour immédiat. */
+  .docs-site button,
+  .docs-site .press {
+    transition-property: color, background-color, box-shadow, transform;
+    transition-duration: 160ms;
+    transition-timing-function: var(--motion-ease-out);
+  }
+  .docs-site button:active:not(:disabled),
+  .docs-site .press:active {
+    transform: scale(0.97);
+  }
+}
+
+/* Survol des tuiles cliquables : élévation et translation de 2px, pointeur fin seulement. */
+@media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
+  .docs-site .lift {
+    transition:
+      transform 200ms var(--motion-ease-out),
+      box-shadow 200ms var(--motion-ease-out);
+  }
+  .docs-site .lift:hover,
+  .docs-site .lift:focus-within {
+    transform: translateY(-2px);
+  }
+}
+
+@keyframes docs-rise {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
+@keyframes docs-rise-sm {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+}
+
+@keyframes docs-settle {
+  from {
+    opacity: 0;
+    transform: scale(0.96) translateY(8px);
+  }
+}
+
+@keyframes docs-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+}
+
+/* Ancres des sections : sous l'en-tête collant, pas dessous. */
+.docs-site section[id] {
+  scroll-margin-top: calc(var(--docs-header-h, 0px) + 1rem);
+}
+
+/*
+ * Logo DSFRKit animé : entrée unique (~800 ms) puis micro-animation au survol
+ * du bloc-marque. Le point rouge se pose avec un rebond maîtrisé.
+ */
+.logo-anim .logo-d,
+.logo-anim .logo-k,
+.logo-anim .logo-dot {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .logo-anim .logo-d {
+    animation: logo-d-in 400ms cubic-bezier(0.23, 1, 0.32, 1) backwards;
+  }
+  .logo-anim .logo-k {
+    stroke-dasharray: 1 1;
+    animation: logo-k-draw 450ms cubic-bezier(0.23, 1, 0.32, 1) 150ms backwards;
+  }
+  .logo-anim .logo-dot {
+    animation: logo-dot-land 350ms cubic-bezier(0.34, 1.56, 0.64, 1) 480ms backwards;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .brand .logo-anim .logo-k,
+    .brand .logo-anim .logo-dot {
+      transition: transform 200ms cubic-bezier(0.23, 1, 0.32, 1);
+    }
+    .brand:hover .logo-anim .logo-k {
+      transform: translateX(-3px);
+    }
+    .brand:hover .logo-anim .logo-dot {
+      transform: translateX(4px) scale(1.15);
+    }
+  }
+}
+
+@keyframes logo-d-in {
+  from {
+    opacity: 0;
+    transform: translateX(-12%);
+  }
+}
+
+@keyframes logo-k-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes logo-dot-land {
+  from {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+}
+
+/* Logo réduit de l'en-tête compact : place réservée, apparition en fondu et échelle. */
+.docs-site .docs-mini-logo {
+  opacity: 0;
+  transform: scale(0.85);
+  visibility: hidden;
+  transition:
+    opacity 250ms cubic-bezier(0.23, 1, 0.32, 1),
+    transform 250ms cubic-bezier(0.23, 1, 0.32, 1),
+    visibility 0s linear 250ms;
+}
+.docs-site .docs-header[data-compact] .docs-mini-logo {
+  opacity: 1;
+  transform: none;
+  visibility: visible;
+  transition-delay: 0s;
+}
+@media (prefers-reduced-motion: reduce) {
+  .docs-site .docs-mini-logo {
+    transition: none;
+  }
+}
+
+/* Soulignement de la section active du menu : arrivée en douceur. */
+@media (prefers-reduced-motion: no-preference) {
+  .docs-site .docs-header a[data-active]::before {
+    animation: docs-underline-y 250ms cubic-bezier(0.23, 1, 0.32, 1);
+  }
+  @media (min-width: 62em) {
+    .docs-site .docs-header a[data-active]::before {
+      animation-name: docs-underline-x;
+    }
+  }
+}
+
+@keyframes docs-underline-x {
+  from {
+    opacity: 0;
+    transform: scaleX(0.3);
+  }
+}
+
+@keyframes docs-underline-y {
+  from {
+    opacity: 0;
+    transform: scaleY(0.3);
+  }
+}
+
+/*
+ * Scène en boucle de la vitrine du bandeau (HeroShowcase). Les éléments
+ * masqués gardent leur place (rien ne saute), sauf les lignes filtrées qui se
+ * replient dans une zone de hauteur fixe. Avec « réduire les animations », la
+ * scène est figée sur son état final et rien ne transite.
+ */
+.docs-site .hero-scene .scene-fade:not([data-on]),
+.docs-site .hero-scene .scene-toast:not([data-on]) {
+  opacity: 0;
+  transform: translateY(-4px);
+}
+.docs-site .hero-scene .scene-row {
+  grid-template-rows: 1fr;
+}
+.docs-site .hero-scene .scene-row:not([data-on]) {
+  grid-template-rows: 0fr;
+  opacity: 0;
+}
+.docs-site .hero-scene .scene-row-inner[data-choisi] {
+  background-color: var(--background-alt-blue-france);
+}
+.docs-site .hero-scene .hero-layer-front:not([data-on]) {
+  opacity: 0;
+  transform: translate(12px, 16px);
+}
+.docs-site .hero-scene .scene-press[data-on] {
+  transform: scale(0.96);
+}
+.docs-site .hero-scene[data-sortie] .scene-body,
+.docs-site .hero-scene[data-sortie] .hero-layer-front,
+.docs-site .hero-scene[data-sortie] .scene-toast {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .docs-site .hero-scene .scene-fade,
+  .docs-site .hero-scene .scene-toast {
+    transition:
+      opacity 300ms var(--motion-ease-out),
+      transform 300ms var(--motion-ease-out);
+  }
+  .docs-site .hero-scene .scene-row {
+    transition:
+      grid-template-rows 350ms var(--motion-ease-out),
+      opacity 250ms ease;
+  }
+  .docs-site .hero-scene .scene-row-inner {
+    transition: background-color 250ms ease;
+  }
+  .docs-site .hero-scene .scene-press {
+    transition: transform 150ms var(--motion-ease-out);
+  }
+  .docs-site .hero-scene .scene-body {
+    transition: opacity 600ms ease;
+  }
+  .docs-site .hero-scene .scene-swap {
+    display: inline-flex;
+    animation: docs-pop 300ms var(--motion-ease-out);
+  }
+
+  /* Flottement qui suit la souris : quelques pixels, en sens opposés. */
+  .docs-site .hero-scene .hero-layer-back,
+  .docs-site .hero-scene .hero-layer-front {
+    transition:
+      transform 500ms var(--motion-ease-out),
+      opacity 400ms var(--motion-ease-out);
+  }
+  .docs-site .hero-scene .hero-layer-back {
+    transform: translate(calc(var(--px, 0) * -4px), calc(var(--py, 0) * -3px));
+  }
+  .docs-site .hero-scene .hero-layer-front[data-on] {
+    transform: translate(calc(var(--px, 0) * 8px), calc(var(--py, 0) * 6px));
+  }
+}
+
+/* Icônes : la flèche avance de 2 px au survol, coupé par « réduire les animations ». */
+@media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
+  .docs-site .nudge-x svg,
+  .docs-site .icon-link .icon-link-end,
+  .docs-site .icon-link .icon-link-start {
+    transition: transform 200ms var(--motion-ease-out);
+  }
+  .docs-site .nudge-x:hover svg,
+  .docs-site .icon-link:hover .icon-link-end {
+    transform: translateX(2px);
+  }
+  .docs-site .icon-link:hover .icon-link-start {
+    transform: translateY(-1px);
+  }
+}
+
+/* Démo « code → rendu » : étapes superposées, seule l'active est visible. */
+.docs-site .demo-layer:not([data-active]) {
+  opacity: 0;
+  visibility: hidden;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .docs-site .demo-layer {
+    transition:
+      opacity 250ms var(--motion-ease-out),
+      visibility 0s linear 250ms;
+  }
+  .docs-site .demo-layer[data-active] {
+    transition-delay: 0s;
+  }
+}
+
+/* Étapes de la démo : pas d'anneau de focus au clic, seulement au clavier. */
+.docs-site [aria-label='Étape de la démonstration'] button:focus:not(:focus-visible) {
+  outline: none;
+  box-shadow: none;
+}
+.docs-site [aria-label='Étape de la démonstration'] button[data-state='on']:focus:not(:focus-visible) {
+  box-shadow: inset 0 0 0 1px var(--border-active-blue-france);
+}
+
+/* Aperçu interactif : les lignes du tableau s'ouvrent au clic. */
+.docs-site .preview-row {
+  transition: background-color 150ms ease;
+}
+.docs-site .preview-row:hover {
+  background-color: var(--background-alt-grey-hover, var(--background-alt-grey));
+}
