@@ -1,6 +1,7 @@
 import { cva, type VariantProps } from 'class-variance-authority'
 import * as React from 'react'
 import { cn } from '../../lib/utils'
+import { FieldStateMessage, resolveFieldState } from './field-message'
 
 /**
  * Variants de l'input DSFR
@@ -64,50 +65,6 @@ export interface InputProps
   position?: 'start' | 'end'
   /** Élément décoratif absolu injecté dans la zone de saisie */
   inputOverlay?: React.ReactNode
-}
-
-function SuccessIcon(props: React.ComponentProps<'svg'>) {
-  return (
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" {...props}>
-      <path
-        fill="currentColor"
-        d="M12 22C6.47715 22 2 17.5228 2 12C2 6.47715 6.47715 2 12 2C17.5228 2 22 6.47715 22 12C22 17.5228 17.5228 22 12 22ZM11.0026 16L18.0737 8.92893L16.6595 7.51472L11.0026 13.1716L8.17421 10.3431L6.75999 11.7574L11.0026 16Z"
-      />
-    </svg>
-  )
-}
-
-function WarningIcon(props: React.ComponentProps<'svg'>) {
-  return (
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" {...props}>
-      <path
-        fill="currentColor"
-        d="M12.866 3L22.3923 19.5C22.6684 19.9782 22.5045 20.5901 22.0263 20.8661C21.8744 20.9539 21.7011 21 21.5263 21H2.47373C1.92144 21 1.47373 20.5523 1.47373 20C1.47373 19.8251 1.5198 19.6518 1.60769 19.5L11.134 3C11.41 2.52179 12.0219 2.35786 12.5001 2.63397C12.6513 2.72108 12.7788 2.84861 12.866 3ZM11 16V18H13V16H11ZM11 9V14H13V9H11Z"
-      />
-    </svg>
-  )
-}
-
-function SystemInfoIcon(props: React.ComponentProps<'svg'>) {
-  return (
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" {...props}>
-      <path
-        fill="currentColor"
-        d="M19.5,2.5h-15c-1.1,0-2,0.9-2,2v15c0,1.1,0.9,2,2,2h15c1.1,0,2-0.9,2-2v-15C21.5,3.4,20.6,2.5,19.5,2.5z M13,17h-2v-6h2V17z M13,9h-2V7h2V9z"
-      />
-    </svg>
-  )
-}
-
-function SystemErrorIcon(props: React.ComponentProps<'svg'>) {
-  return (
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" {...props}>
-      <path
-        fill="currentColor"
-        d="M17.5,2.5h-11L1,12l5.5,9.5h11L23,12L17.5,2.5z M16.2,14.8l-1.4,1.4L12,13.4l-2.8,2.8l-1.4-1.4l2.8-2.8L7.8,9.2l1.4-1.4l2.8,2.8l2.8-2.8l1.4,1.4L13.4,12L16.2,14.8z"
-      />
-    </svg>
-  )
 }
 
 /**
@@ -181,6 +138,7 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
           : isInfo
             ? 'info'
             : variant
+    const fieldState = resolveFieldState({ error, success, warning, info })
     const stateDescriptionId = isError
       ? errorId
       : isSuccess
@@ -277,40 +235,10 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
           )}
         </div>
 
-        {isError && (
-          <p
-            id={errorId}
-            className="text-xs leading-5 text-error flex items-center space-x-1"
-            role="alert"
-          >
-            <SystemErrorIcon className="w-4 h-4 shrink-0" aria-hidden="true" />
-            <span>{error}</span>
-          </p>
-        )}
-
-        {isSuccess && (
-          <p
-            id={successId}
-            className="text-xs leading-5 text-success flex items-center space-x-1"
-            role="status"
-          >
-            <SuccessIcon className="w-4 h-4 shrink-0" aria-hidden="true" />
-            <span>{success}</span>
-          </p>
-        )}
-
-        {isWarning && (
-          <p id={warningId} className="text-xs leading-5 text-warning flex items-center space-x-1">
-            <WarningIcon className="w-4 h-4 shrink-0" aria-hidden="true" />
-            <span>{warning}</span>
-          </p>
-        )}
-
-        {isInfo && (
-          <p id={infoId} className="text-xs leading-5 text-info flex items-center space-x-1">
-            <SystemInfoIcon className="w-4 h-4 shrink-0" aria-hidden="true" />
-            <span>{info}</span>
-          </p>
+        {fieldState && stateDescriptionId && (
+          <FieldStateMessage id={stateDescriptionId} state={fieldState}>
+            {error || success || warning || info}
+          </FieldStateMessage>
         )}
       </div>
     )
@@ -402,6 +330,7 @@ const Textarea = React.forwardRef<HTMLTextAreaElement, TextareaProps>(
           : isInfo
             ? 'info'
             : variant
+    const fieldState = resolveFieldState({ error, success, warning, info })
     const stateDescriptionId = isError
       ? errorId
       : isSuccess
@@ -458,40 +387,10 @@ const Textarea = React.forwardRef<HTMLTextAreaElement, TextareaProps>(
           {...props}
         />
 
-        {isError && (
-          <p
-            id={errorId}
-            className="text-xs leading-5 text-error flex items-center space-x-1"
-            role="alert"
-          >
-            <SystemErrorIcon className="w-4 h-4 shrink-0" aria-hidden="true" />
-            <span>{error}</span>
-          </p>
-        )}
-
-        {isSuccess && (
-          <p
-            id={successId}
-            className="text-xs leading-5 text-success flex items-center space-x-1"
-            role="status"
-          >
-            <SuccessIcon className="w-4 h-4 shrink-0" aria-hidden="true" />
-            <span>{success}</span>
-          </p>
-        )}
-
-        {isWarning && (
-          <p id={warningId} className="text-xs leading-5 text-warning flex items-center space-x-1">
-            <WarningIcon className="w-4 h-4 shrink-0" aria-hidden="true" />
-            <span>{warning}</span>
-          </p>
-        )}
-
-        {isInfo && (
-          <p id={infoId} className="text-xs leading-5 text-info flex items-center space-x-1">
-            <SystemInfoIcon className="w-4 h-4 shrink-0" aria-hidden="true" />
-            <span>{info}</span>
-          </p>
+        {fieldState && stateDescriptionId && (
+          <FieldStateMessage id={stateDescriptionId} state={fieldState}>
+            {error || success || warning || info}
+          </FieldStateMessage>
         )}
       </div>
     )
@@ -550,6 +449,7 @@ const PasswordInput = React.forwardRef<HTMLInputElement, PasswordInputProps>(
           : isInfo
             ? 'info'
             : variant
+    const fieldState = resolveFieldState({ error, success, warning, info })
     const stateDescriptionId = isError
       ? errorId
       : isSuccess
@@ -630,40 +530,10 @@ const PasswordInput = React.forwardRef<HTMLInputElement, PasswordInputProps>(
           />
         </div>
 
-        {isError && (
-          <p
-            id={errorId}
-            className="text-xs leading-5 text-error flex items-center space-x-1"
-            role="alert"
-          >
-            <SystemErrorIcon className="w-4 h-4 shrink-0" aria-hidden="true" />
-            <span>{error}</span>
-          </p>
-        )}
-
-        {isSuccess && (
-          <p
-            id={successId}
-            className="text-xs leading-5 text-success flex items-center space-x-1"
-            role="status"
-          >
-            <SuccessIcon className="w-4 h-4 shrink-0" aria-hidden="true" />
-            <span>{success}</span>
-          </p>
-        )}
-
-        {isWarning && (
-          <p id={warningId} className="text-xs leading-5 text-warning flex items-center space-x-1">
-            <WarningIcon className="w-4 h-4 shrink-0" aria-hidden="true" />
-            <span>{warning}</span>
-          </p>
-        )}
-
-        {isInfo && (
-          <p id={infoId} className="text-xs leading-5 text-info flex items-center space-x-1">
-            <SystemInfoIcon className="w-4 h-4 shrink-0" aria-hidden="true" />
-            <span>{info}</span>
-          </p>
+        {fieldState && stateDescriptionId && (
+          <FieldStateMessage id={stateDescriptionId} state={fieldState}>
+            {error || success || warning || info}
+          </FieldStateMessage>
         )}
       </div>
     )

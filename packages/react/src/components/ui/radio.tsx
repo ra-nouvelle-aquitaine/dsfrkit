@@ -2,6 +2,7 @@ import * as RadioGroupPrimitive from '@radix-ui/react-radio-group'
 import { cva, type VariantProps } from 'class-variance-authority'
 import * as React from 'react'
 import { cn } from '../../lib/utils'
+import { FieldStateMessage, fieldStateBarClassName } from './field-message'
 
 /**
  * Composant Radio DSFR
@@ -57,12 +58,138 @@ const radioVariants = cva(
 )
 
 /* RadioGroup */
+
+/**
+ * État de validation transmis par le groupe à ses options : sans `variant`
+ * explicite, chaque `RadioGroupItem` prend la couleur de l'état du groupe.
+ */
+const RadioGroupStateContext = React.createContext<'error' | 'success' | undefined>(undefined)
+
+export interface RadioGroupProps
+  extends React.ComponentPropsWithoutRef<typeof RadioGroupPrimitive.Root> {
+  /**
+   * Légende du groupe (`fr-fieldset`). Le groupe est alors rendu dans un
+   * `<fieldset>` qui porte le rôle `radiogroup`, nommé par cette `<legend>`
+   * via `aria-labelledby`. Sans `legend`, `hint`, `error` ni `success`, le
+   * rendu reste un simple conteneur : à vous de le nommer (`aria-label`,
+   * `aria-labelledby`).
+   */
+  legend?: React.ReactNode
+  /** Texte d'aide sous la légende, relié au groupe par `aria-describedby`. */
+  hint?: React.ReactNode
+  /**
+   * Message d'erreur : affiché sous les options avec l'icône DSFR, annoncé
+   * (`role="alert"`), relié par `aria-describedby`. Passe le groupe en
+   * `aria-invalid` et ses options en rouge.
+   */
+  error?: React.ReactNode
+  /** Message de succès (ignoré si `error` est renseigné). Passe les options en vert. */
+  success?: React.ReactNode
+}
+
+/**
+ * Groupe de boutons radio.
+ *
+ * Avec `legend`, `hint`, `error` ou `success`, il rend un groupe DSFR complet
+ * (`fr-fieldset`) : `<fieldset role="radiogroup">`, légende, aide et message
+ * d'état reliés. `required` ajoute l'astérisque à la légende. `className`
+ * s'applique toujours au conteneur des options (disposition), et la `ref`
+ * pointe alors sur le `<fieldset>`.
+ */
 const RadioGroup = React.forwardRef<
   React.ComponentRef<typeof RadioGroupPrimitive.Root>,
-  React.ComponentPropsWithoutRef<typeof RadioGroupPrimitive.Root>
->(({ className, ...props }, ref) => (
-  <RadioGroupPrimitive.Root ref={ref} className={cn('grid gap-3', className)} {...props} />
-))
+  RadioGroupProps
+>(
+  (
+    {
+      className,
+      legend,
+      hint,
+      error,
+      success,
+      children,
+      id,
+      'aria-labelledby': ariaLabelledBy,
+      'aria-describedby': ariaDescribedBy,
+      ...props
+    },
+    ref
+  ) => {
+    const generatedId = React.useId()
+    const groupId = id || generatedId
+    const isFieldset = Boolean(legend || hint || error || success)
+
+    if (!isFieldset) {
+      return (
+        <RadioGroupPrimitive.Root
+          ref={ref}
+          id={id}
+          className={cn('grid gap-3', className)}
+          aria-labelledby={ariaLabelledBy}
+          aria-describedby={ariaDescribedBy}
+          {...props}
+        >
+          {children}
+        </RadioGroupPrimitive.Root>
+      )
+    }
+
+    const legendId = `${groupId}-legend`
+    const hintId = `${groupId}-hint`
+    const fieldState = error ? 'error' : success ? 'success' : undefined
+    const messageId = fieldState ? `${groupId}-${fieldState}` : undefined
+    const describedBy = [ariaDescribedBy, hint ? hintId : undefined, messageId]
+      .filter(Boolean)
+      .join(' ')
+
+    return (
+      <RadioGroupStateContext.Provider value={fieldState}>
+        <RadioGroupPrimitive.Root
+          ref={ref}
+          asChild
+          id={groupId}
+          aria-labelledby={ariaLabelledBy ?? (legend ? legendId : undefined)}
+          aria-describedby={describedBy || undefined}
+          aria-invalid={fieldState === 'error' ? true : undefined}
+          {...props}
+        >
+          <fieldset
+            className={cn(
+              'relative m-0 min-w-0 border-0 p-0 transition-colors',
+              fieldStateBarClassName(fieldState)
+            )}
+          >
+            {legend && (
+              <legend
+                id={legendId}
+                // Flottante, la légende rejoint le flux du fieldset : la barre d'état la couvre aussi.
+                className="float-left w-full p-0 text-base leading-6 text-foreground"
+              >
+                {legend}
+                {props.required && (
+                  <span className="text-error ml-1" aria-hidden="true">
+                    *
+                  </span>
+                )}
+              </legend>
+            )}
+            {hint && (
+              <p id={hintId} className="clear-left pt-1 text-xs leading-5 text-muted-foreground">
+                {hint}
+              </p>
+            )}
+            <div className={cn('clear-left grid gap-3 pt-4', className)}>{children}</div>
+            {fieldState && messageId && (
+              <FieldStateMessage id={messageId} state={fieldState} className="mt-3">
+                {error || success}
+              </FieldStateMessage>
+            )}
+          </fieldset>
+        </RadioGroupPrimitive.Root>
+      </RadioGroupStateContext.Provider>
+    )
+  }
+)
 RadioGroup.displayName = RadioGroupPrimitive.Root.displayName
 
 /* RadioGroupItem */
@@ -86,6 +213,7 @@ const RadioGroupItem = React.forwardRef<
   React.ComponentRef<typeof RadioGroupPrimitive.Item>,
   RadioGroupItemProps
 >(({ className, variant, size, label, hint, pictogram, id, ...props }, ref) => {
+  const groupState = React.useContext(RadioGroupStateContext)
   const generatedId = React.useId()
   const radioId = id || generatedId
   const inputOrGeneratedId = radioId
@@ -98,7 +226,7 @@ const RadioGroupItem = React.forwardRef<
     <RadioGroupPrimitive.Item
       ref={ref}
       id={radioId}
-      className={cn(radioVariants({ variant, size: radioSize, className }))}
+      className={cn(radioVariants({ variant: variant ?? groupState, size: radioSize, className }))}
       // En présentation riche, l'aide est dans le libellé : la décrire en plus la ferait lire deux fois.
       aria-describedby={hint && !isRich ? hintId : undefined}
       {...props}

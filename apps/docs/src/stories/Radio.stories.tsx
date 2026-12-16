@@ -1,4 +1,4 @@
-import { Artwork, Box, Heading, RadioGroup, RadioGroupItem, Text } from '@dsfrkit/react'
+import { Artwork, Box, Button, RadioGroup, RadioGroupItem } from '@dsfrkit/react'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import * as React from 'react'
 
@@ -13,12 +13,41 @@ const meta: Meta = {
 **Quand l'utiliser ?** Pour des choix mutuellement exclusifs ayant peu d'options (ex: "Oui / Non", "Particulier / Professionnel").
 
 **Alternatives :** Pour de très nombreuses options exclusives, préférez une liste déroulante (\`Select\`). Pour permettre des choix multiples, utilisez \`Checkbox\`.
+
+**Bonnes pratiques :**
+- Donnez une \`legend\` au groupe : \`RadioGroup\` rend alors un groupe DSFR complet (\`fr-fieldset\`), un \`<fieldset role="radiogroup">\` nommé par sa légende.
+- Passez l'aide et la validation au groupe avec \`hint\`, \`error\` et \`success\` : le message porte l'icône DSFR, il est relié par \`aria-describedby\`, \`error\` passe le groupe en \`aria-invalid\` et colore les options. N'écrivez pas de \`<p>\` d'erreur à la main.
+- \`required\` ajoute l'astérisque à la légende, \`aria-required\` et la validation native.
+- \`className\` règle la disposition des options (ex. \`flex flex-row gap-6\` pour un groupe en ligne).
 `,
       },
     },
     layout: 'centered',
   },
   argTypes: {
+    legend: {
+      control: 'text',
+      description:
+        'Légende du groupe : rend un `<fieldset role="radiogroup">` nommé par cette `<legend>` (`fr-fieldset`).',
+    },
+    hint: {
+      control: 'text',
+      description: "Texte d'aide sous la légende, relié par `aria-describedby`.",
+    },
+    error: {
+      control: 'text',
+      description:
+        'Message d\'erreur relié au groupe : `aria-invalid`, annonce `role="alert"`, options en rouge.',
+    },
+    success: {
+      control: 'text',
+      description: 'Message de succès (ignoré si `error` est renseigné) : options en vert.',
+    },
+    required: {
+      control: 'boolean',
+      description:
+        'Champ obligatoire : astérisque dans la légende, `aria-required` et validation native.',
+    },
     disabled: {
       control: 'boolean',
       description: "Désactive l'ensemble du groupe de boutons radio.",
@@ -93,21 +122,24 @@ export const Disabled: Story = {
 
 export const WithError: Story = {
   render: () => (
-    <Box className="space-y-2">
-      <Text as="label" size="2" weight="medium" className="block text-grey-850">
-        Civilité{' '}
-        <Text as="span" className="text-error-main">
-          *
-        </Text>
-      </Text>
-      <RadioGroup>
-        <RadioGroupItem value="mme" label="Madame" variant="error" />
-        <RadioGroupItem value="m" label="Monsieur" variant="error" />
-      </RadioGroup>
-      <Text as="p" size="2" weight="medium" className="text-error-main">
-        Veuillez sélectionner une civilité
-      </Text>
-    </Box>
+    <RadioGroup legend="Civilité" error="Veuillez sélectionner une civilité" required>
+      <RadioGroupItem value="mme" label="Madame" />
+      <RadioGroupItem value="m" label="Monsieur" />
+    </RadioGroup>
+  ),
+}
+
+export const WithSuccess: Story = {
+  render: () => (
+    <RadioGroup
+      legend="Mode de contact"
+      hint="Nous ne l'utiliserons que pour le suivi de votre demande"
+      success="Votre choix a bien été enregistré"
+      defaultValue="courriel"
+    >
+      <RadioGroupItem value="courriel" label="Courriel" />
+      <RadioGroupItem value="telephone" label="Téléphone" />
+    </RadioGroup>
   ),
 }
 
@@ -115,47 +147,58 @@ export const FormExample: Story = {
   render: function FormExampleRender() {
     const [deliveryMethod, setDeliveryMethod] = React.useState('')
     const [paymentMethod, setPaymentMethod] = React.useState('card')
+    const [submitted, setSubmitted] = React.useState(false)
 
     return (
-      <Box className="max-w-md space-y-8">
-        <Box className="space-y-3">
-          <Text as="label" size="2" weight="medium" className="block text-grey-850">
-            Mode de livraison
-          </Text>
-          <RadioGroup value={deliveryMethod} onValueChange={setDeliveryMethod}>
-            <RadioGroupItem
-              value="standard"
-              label="Livraison standard"
-              hint="5-7 jours ouvrés - Gratuit"
-            />
-            <RadioGroupItem
-              value="express"
-              label="Livraison express"
-              hint="2-3 jours ouvrés - 9,90€"
-            />
-            <RadioGroupItem value="relay" label="Point relais" hint="3-5 jours ouvrés - 4,90€" />
-          </RadioGroup>
-        </Box>
+      <form
+        className="max-w-md space-y-8"
+        noValidate
+        onSubmit={(event) => {
+          event.preventDefault()
+          setSubmitted(true)
+        }}
+      >
+        <RadioGroup
+          legend="Mode de livraison"
+          hint="Les délais courent à partir de la validation de la commande"
+          error={submitted && !deliveryMethod ? 'Veuillez choisir un mode de livraison' : undefined}
+          required
+          value={deliveryMethod}
+          onValueChange={setDeliveryMethod}
+        >
+          <RadioGroupItem
+            value="standard"
+            label="Livraison standard"
+            hint="5-7 jours ouvrés - Gratuit"
+          />
+          <RadioGroupItem
+            value="express"
+            label="Livraison express"
+            hint="2-3 jours ouvrés - 9,90€"
+          />
+          <RadioGroupItem value="relay" label="Point relais" hint="3-5 jours ouvrés - 4,90€" />
+        </RadioGroup>
 
-        <Box className="space-y-3">
-          <Text as="label" size="2" weight="medium" className="block text-grey-850">
-            Mode de paiement
-          </Text>
-          <RadioGroup value={paymentMethod} onValueChange={setPaymentMethod}>
-            <RadioGroupItem value="card" label="Carte bancaire" hint="Visa, Mastercard, CB" />
-            <RadioGroupItem value="paypal" label="PayPal" hint="Paiement sécurisé" />
-            <RadioGroupItem
-              value="transfer"
-              label="Virement bancaire"
-              hint="Délai de traitement supplémentaire"
-            />
-          </RadioGroup>
-        </Box>
+        <RadioGroup
+          legend="Mode de paiement"
+          value={paymentMethod}
+          onValueChange={setPaymentMethod}
+        >
+          <RadioGroupItem value="card" label="Carte bancaire" hint="Visa, Mastercard, CB" />
+          <RadioGroupItem value="paypal" label="PayPal" hint="Paiement sécurisé" />
+          <RadioGroupItem
+            value="transfer"
+            label="Virement bancaire"
+            hint="Délai de traitement supplémentaire"
+          />
+        </RadioGroup>
+
+        <Button type="submit">Valider la commande</Button>
 
         <Box className="text-sm text-grey-500">
           Sélection : Livraison = {deliveryMethod || 'non sélectionnée'}, Paiement = {paymentMethod}
         </Box>
-      </Box>
+      </form>
     )
   },
 }
@@ -173,27 +216,21 @@ export const SurveyExample: Story = {
     ]
 
     return (
-      <Box className="max-w-md space-y-4">
-        <Heading as="h3" size="4" weight="medium" className="text-grey-850">
-          Comment évaluez-vous notre service ?
-        </Heading>
-
-        <RadioGroup value={satisfaction} onValueChange={setSatisfaction} className="space-y-2">
-          {options.map((option) => (
-            <RadioGroupItem
-              key={option.value}
-              value={option.value}
-              label={`${option.emoji} ${option.label}`}
-            />
-          ))}
-        </RadioGroup>
-
-        {satisfaction && (
-          <Text as="p" size="2" className="text-grey-500">
-            Merci pour votre retour !
-          </Text>
-        )}
-      </Box>
+      <RadioGroup
+        legend="Comment évaluez-vous notre service ?"
+        success={satisfaction ? 'Merci pour votre retour !' : undefined}
+        value={satisfaction}
+        onValueChange={setSatisfaction}
+        className="max-w-md"
+      >
+        {options.map((option) => (
+          <RadioGroupItem
+            key={option.value}
+            value={option.value}
+            label={`${option.emoji} ${option.label}`}
+          />
+        ))}
+      </RadioGroup>
     )
   },
 }
@@ -212,32 +249,32 @@ export const RichWithPictogram: Story = {
     const [value, setValue] = React.useState('mairie')
 
     return (
-      <fieldset className="m-0 w-full max-w-md border-0 p-0">
-        <legend className="mb-4 text-base leading-6 text-foreground">
-          Où souhaitez-vous récupérer votre titre d’identité ?
-        </legend>
-        <RadioGroup value={value} onValueChange={setValue} className="gap-4">
-          <RadioGroupItem
-            value="mairie"
-            label="En mairie"
-            hint="Sur rendez-vous, sous 3 semaines"
-            pictogram={<Artwork name="buildings/city-hall" size={56} />}
-          />
-          <RadioGroupItem
-            value="domicile"
-            label="À domicile"
-            hint="Envoi sécurisé en lettre recommandée"
-            pictogram={<Artwork name="buildings/house" size={56} />}
-          />
-          <RadioGroupItem
-            value="prefecture"
-            label="En préfecture"
-            hint="Service momentanément indisponible"
-            pictogram={<Artwork name="institutions/justice" size={56} />}
-            disabled
-          />
-        </RadioGroup>
-      </fieldset>
+      <RadioGroup
+        legend="Où souhaitez-vous récupérer votre titre d’identité ?"
+        value={value}
+        onValueChange={setValue}
+        className="w-full max-w-md gap-4"
+      >
+        <RadioGroupItem
+          value="mairie"
+          label="En mairie"
+          hint="Sur rendez-vous, sous 3 semaines"
+          pictogram={<Artwork name="buildings/city-hall" size={56} />}
+        />
+        <RadioGroupItem
+          value="domicile"
+          label="À domicile"
+          hint="Envoi sécurisé en lettre recommandée"
+          pictogram={<Artwork name="buildings/house" size={56} />}
+        />
+        <RadioGroupItem
+          value="prefecture"
+          label="En préfecture"
+          hint="Service momentanément indisponible"
+          pictogram={<Artwork name="institutions/justice" size={56} />}
+          disabled
+        />
+      </RadioGroup>
     )
   },
 }
@@ -245,25 +282,26 @@ export const RichWithPictogram: Story = {
 export const RichHorizontal: Story = {
   name: 'Radio riche en ligne',
   render: () => (
-    <fieldset className="m-0 border-0 p-0">
-      <legend className="mb-4 text-base leading-6 text-foreground">Mode de contact préféré</legend>
-      <RadioGroup defaultValue="courriel" className="flex flex-col gap-4 sm:flex-row">
-        <RadioGroupItem
-          value="courriel"
-          label="Courriel"
-          pictogram={<Artwork name="digital/mail-send" size={56} />}
-        />
-        <RadioGroupItem
-          value="application"
-          label="Application"
-          pictogram={<Artwork name="digital/application" size={56} />}
-        />
-        <RadioGroupItem
-          value="calendrier"
-          label="Rendez-vous"
-          pictogram={<Artwork name="digital/calendar" size={56} />}
-        />
-      </RadioGroup>
-    </fieldset>
+    <RadioGroup
+      legend="Mode de contact préféré"
+      defaultValue="courriel"
+      className="flex flex-col gap-4 sm:flex-row"
+    >
+      <RadioGroupItem
+        value="courriel"
+        label="Courriel"
+        pictogram={<Artwork name="digital/mail-send" size={56} />}
+      />
+      <RadioGroupItem
+        value="application"
+        label="Application"
+        pictogram={<Artwork name="digital/application" size={56} />}
+      />
+      <RadioGroupItem
+        value="calendrier"
+        label="Rendez-vous"
+        pictogram={<Artwork name="digital/calendar" size={56} />}
+      />
+    </RadioGroup>
   ),
 }

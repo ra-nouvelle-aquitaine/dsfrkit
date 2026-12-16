@@ -1,5 +1,6 @@
 import {
   Box,
+  Button,
   Select,
   SelectContent,
   SelectGroup,
@@ -8,9 +9,9 @@ import {
   SelectSeparator,
   SelectTrigger,
   SelectValue,
-  Text,
 } from '@dsfrkit/react'
 import type { Meta, StoryObj } from '@storybook/react-vite'
+import * as React from 'react'
 
 const meta: Meta = {
   title: 'Inputs/Select',
@@ -23,6 +24,11 @@ const meta: Meta = {
 **Quand l'utiliser ?** Typiquement au sein des formulaires HTML ou applicatifs standards où une valeur précise doit être sélectionnée par l'utilisateur parmi une liste d'états (ex: Civilite, Département).
 
 **Alternatives :** Pour déclencher des *actions* applicatives (Dupliquer, Supprimer, Mettre en veille) depuis un bouton menu, utilisez plutôt \`DropdownMenu\`.
+
+**Bonnes pratiques :**
+- Passez le libellé, l'aide et la validation à \`SelectTrigger\` avec \`label\`, \`hint\`, \`error\` et \`success\`, comme sur \`Input\` : le libellé est relié au déclencheur, l'aide et le message par \`aria-describedby\`, et \`error\` passe le champ en \`aria-invalid\`. N'écrivez pas de \`<label>\` ni de \`<p>\` d'erreur à la main.
+- \`required\` se pose sur \`Select\` : validation native, \`aria-required\` et astérisque du libellé.
+- Sans ces props, \`SelectTrigger\` reste un simple déclencheur, à nommer vous-même (\`<label htmlFor>\` + \`id\`).
 `,
       },
     },
@@ -44,6 +50,32 @@ const meta: Meta = {
       options: ['ltr', 'rtl'],
     },
     name: { description: "Nom de l'input caché généré", control: 'text' },
+    required: {
+      description:
+        'Champ obligatoire : validation native, `aria-required` et astérisque du libellé de `SelectTrigger`',
+      control: 'boolean',
+    },
+    label: {
+      description: '(`SelectTrigger`) Libellé relié au déclencheur',
+      control: 'text',
+      table: { category: 'SelectTrigger' },
+    },
+    hint: {
+      description: "(`SelectTrigger`) Texte d'aide relié par `aria-describedby`",
+      control: 'text',
+      table: { category: 'SelectTrigger' },
+    },
+    error: {
+      description:
+        '(`SelectTrigger`) Message d\'erreur : `aria-invalid`, annonce `role="alert"`, bordure rouge',
+      control: 'text',
+      table: { category: 'SelectTrigger' },
+    },
+    success: {
+      description: '(`SelectTrigger`) Message de succès (ignoré si `error` est renseigné)',
+      control: 'text',
+      table: { category: 'SelectTrigger' },
+    },
   },
   decorators: [
     (Story) => (
@@ -74,20 +106,15 @@ export const Default: Story = {
 
 export const WithLabel: Story = {
   render: () => (
-    <Box className="space-y-2">
-      <Text as="label" size="2" weight="medium" className="block text-grey-850">
-        Civilité
-      </Text>
-      <Select>
-        <SelectTrigger>
-          <SelectValue placeholder="Sélectionnez votre civilité" />
-        </SelectTrigger>
-        <SelectContent>
-          <SelectItem value="mme">Madame</SelectItem>
-          <SelectItem value="m">Monsieur</SelectItem>
-        </SelectContent>
-      </Select>
-    </Box>
+    <Select>
+      <SelectTrigger label="Civilité" hint="Telle qu'indiquée sur votre pièce d'identité">
+        <SelectValue placeholder="Sélectionnez votre civilité" />
+      </SelectTrigger>
+      <SelectContent>
+        <SelectItem value="mme">Madame</SelectItem>
+        <SelectItem value="m">Monsieur</SelectItem>
+      </SelectContent>
+    </Select>
   ),
 }
 
@@ -119,28 +146,66 @@ export const WithGroups: Story = {
 
 export const WithError: Story = {
   render: () => (
-    <Box className="space-y-2">
-      <Text as="label" size="2" weight="medium" className="block text-grey-850">
-        Région{' '}
-        <Text as="span" className="text-error-main">
-          *
-        </Text>
-      </Text>
-      <Select>
-        <SelectTrigger variant="error">
-          <SelectValue placeholder="Sélectionnez une région" />
-        </SelectTrigger>
-        <SelectContent>
-          <SelectItem value="idf">Île-de-France</SelectItem>
-          <SelectItem value="paca">Provence-Alpes-Côte d'Azur</SelectItem>
-          <SelectItem value="ara">Auvergne-Rhône-Alpes</SelectItem>
-        </SelectContent>
-      </Select>
-      <Text as="p" size="2" weight="medium" className="text-error-main">
-        Veuillez sélectionner une région
-      </Text>
-    </Box>
+    <Select required>
+      <SelectTrigger label="Région" error="Veuillez sélectionner une région">
+        <SelectValue placeholder="Sélectionnez une région" />
+      </SelectTrigger>
+      <SelectContent>
+        <SelectItem value="idf">Île-de-France</SelectItem>
+        <SelectItem value="paca">Provence-Alpes-Côte d'Azur</SelectItem>
+        <SelectItem value="ara">Auvergne-Rhône-Alpes</SelectItem>
+      </SelectContent>
+    </Select>
   ),
+}
+
+export const WithSuccess: Story = {
+  render: () => (
+    <Select defaultValue="na">
+      <SelectTrigger label="Région" success="Région enregistrée">
+        <SelectValue />
+      </SelectTrigger>
+      <SelectContent>
+        <SelectItem value="idf">Île-de-France</SelectItem>
+        <SelectItem value="na">Nouvelle-Aquitaine</SelectItem>
+        <SelectItem value="ara">Auvergne-Rhône-Alpes</SelectItem>
+      </SelectContent>
+    </Select>
+  ),
+}
+
+export const FormExample: Story = {
+  render: function FormExampleRender() {
+    const [departement, setDepartement] = React.useState('')
+    const [submitted, setSubmitted] = React.useState(false)
+
+    return (
+      <form
+        className="space-y-6"
+        noValidate
+        onSubmit={(event) => {
+          event.preventDefault()
+          setSubmitted(true)
+        }}
+      >
+        <Select required value={departement} onValueChange={setDepartement}>
+          <SelectTrigger
+            label="Département"
+            hint="Département de votre établissement"
+            error={submitted && !departement ? 'Veuillez sélectionner un département' : undefined}
+          >
+            <SelectValue placeholder="Sélectionnez un département" />
+          </SelectTrigger>
+          <SelectContent>
+            <SelectItem value="33">Gironde (33)</SelectItem>
+            <SelectItem value="64">Pyrénées-Atlantiques (64)</SelectItem>
+            <SelectItem value="87">Haute-Vienne (87)</SelectItem>
+          </SelectContent>
+        </Select>
+        <Button type="submit">Valider</Button>
+      </form>
+    )
+  },
 }
 
 export const Disabled: Story = {
