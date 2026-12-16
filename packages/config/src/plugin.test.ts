@@ -124,3 +124,21 @@ describe('DSFR Tailwind Preset', () => {
     expect(dsfrPreset.plugins?.length).toBeGreaterThan(0)
   })
 })
+
+describe('Mode sombre', () => {
+  it('applique les variantes dark: aux descendants de l’élément qui porte le thème', async () => {
+    const result = await postcss([
+      tailwindcss({
+        presets: [dsfrPreset as Config],
+        content: [{ raw: '<div class="dark:hidden"></div>', extension: 'html' }],
+        corePlugins: { preflight: false },
+      }),
+    ]).process('@tailwind utilities;', { from: undefined })
+
+    // Le sélecteur doit couvrir `.dark *` (thème posé sur <html>), pas seulement `.dark` lui-même.
+    expect(result.css).toMatch(
+      /:where\(:is\(\.dark, \[data-theme="dark"\], \[data-fr-theme="dark"\]\), :is\(\.dark, \[data-theme="dark"\], \[data-fr-theme="dark"\]\) \*\)/
+    )
+    expect(result.css).not.toMatch(/\.dark\\:hidden:is\(\.dark/)
+  })
+})
