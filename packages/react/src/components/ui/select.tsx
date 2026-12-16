@@ -2,6 +2,7 @@ import * as SelectPrimitive from '@radix-ui/react-select'
 import { cva, type VariantProps } from 'class-variance-authority'
 import * as React from 'react'
 import { cn } from '../../lib/utils'
+import { FieldStateMessage, fieldStateBarClassName } from './field-message'
 
 /**
  * Composant Select DSFR
@@ -9,7 +10,24 @@ import { cn } from '../../lib/utils'
  * Conforme au design system : https://www.systeme-de-design.gouv.fr/elements-d-interface/composants/liste-deroulante
  */
 
-const Select = SelectPrimitive.Root
+/** Transmet `required` du `Select` au `SelectTrigger`, qui affiche l'astérisque du libellé. */
+const SelectRequiredContext = React.createContext(false)
+
+export type SelectProps = React.ComponentProps<typeof SelectPrimitive.Root>
+
+/**
+ * Racine du Select (Radix `Select.Root`). `required` active la validation
+ * native, `aria-required` sur le déclencheur et l'astérisque du libellé de
+ * `SelectTrigger`.
+ */
+function Select(props: SelectProps) {
+  return (
+    <SelectRequiredContext.Provider value={Boolean(props.required)}>
+      <SelectPrimitive.Root {...props} />
+    </SelectRequiredContext.Provider>
+  )
+}
+Select.displayName = 'Select'
 
 const SelectGroup = SelectPrimitive.Group
 
@@ -27,6 +45,9 @@ const selectTriggerVariants = cva(
         // Error : bordure inférieure rouge
         error:
           'shadow-[inset_0_-2px_0_0_theme(colors.destructive.DEFAULT)] focus:shadow-[inset_0_-2px_0_0_theme(colors.destructive.DEFAULT)]',
+        // Success : bordure inférieure verte
+        success:
+          'shadow-[inset_0_-2px_0_0_theme(colors.success.DEFAULT)] focus:shadow-[inset_0_-2px_0_0_theme(colors.success.DEFAULT)]',
       },
     },
     defaultVariants: {
@@ -37,18 +58,26 @@ const selectTriggerVariants = cva(
 
 export interface SelectTriggerProps
   extends React.ComponentPropsWithoutRef<typeof SelectPrimitive.Trigger>,
-    VariantProps<typeof selectTriggerVariants> {}
+    VariantProps<typeof selectTriggerVariants> {
+  /**
+   * Libellé du champ, rendu en `<label>` relié au déclencheur (nom accessible
+   * de la liste). L'astérisque s'affiche quand `Select` reçoit `required`.
+   */
+  label?: React.ReactNode
+  /** Texte d'aide sous le libellé, relié par `aria-describedby`. */
+  hint?: React.ReactNode
+  /**
+   * Message d'erreur : affiché sous la liste avec l'icône DSFR, annoncé
+   * (`role="alert"`), relié par `aria-describedby`. Passe le déclencheur en
+   * `aria-invalid` et en variante `error`.
+   */
+  error?: React.ReactNode
+  /** Message de succès (ignoré si `error` est renseigné). Passe le déclencheur en variante `success`. */
+  success?: React.ReactNode
+}
 
-const SelectTrigger = React.forwardRef<
-  React.ComponentRef<typeof SelectPrimitive.Trigger>,
-  SelectTriggerProps
->(({ className, children, variant, ...props }, ref) => (
-  <SelectPrimitive.Trigger
-    ref={ref}
-    className={cn(selectTriggerVariants({ variant, className }))}
-    {...props}
-  >
-    {children}
+function SelectChevronIcon() {
+  return (
     <SelectPrimitive.Icon asChild>
       <svg
         xmlns="http://www.w3.org/2000/svg"
@@ -66,8 +95,121 @@ const SelectTrigger = React.forwardRef<
         <path d="m6 9 6 6 6-6" />
       </svg>
     </SelectPrimitive.Icon>
-  </SelectPrimitive.Trigger>
-))
+  )
+}
+
+/**
+ * Déclencheur de la liste déroulante.
+ *
+ * Avec `label`, `hint`, `error` ou `success`, il rend le champ DSFR complet
+ * (`fr-select-group`) : libellé relié, aide et message d'état, comme `Input`.
+ * La `ref` et `className` visent toujours le bouton déclencheur.
+ */
+const SelectTrigger = React.forwardRef<
+  React.ComponentRef<typeof SelectPrimitive.Trigger>,
+  SelectTriggerProps
+>(
+  (
+    {
+      className,
+      children,
+      variant,
+      label,
+      hint,
+      error,
+      success,
+      id,
+      'aria-describedby': ariaDescribedBy,
+      ...props
+    },
+    ref
+  ) => {
+    const required = React.useContext(SelectRequiredContext)
+    const generatedId = React.useId()
+    const triggerRef = React.useRef<HTMLButtonElement | null>(null)
+    const setRefs = React.useCallback(
+      (node: HTMLButtonElement | null) => {
+        triggerRef.current = node
+        if (typeof ref === 'function') ref(node)
+        else if (ref) ref.current = node
+      },
+      [ref]
+    )
+
+    if (!label && !hint && !error && !success) {
+      return (
+        <SelectPrimitive.Trigger
+          ref={ref}
+          id={id}
+          aria-describedby={ariaDescribedBy}
+          className={cn(selectTriggerVariants({ variant, className }))}
+          {...props}
+        >
+          {children}
+          <SelectChevronIcon />
+        </SelectPrimitive.Trigger>
+      )
+    }
+
+    const triggerId = id || generatedId
+    const hintId = `${triggerId}-hint`
+    const fieldState = error ? 'error' : success ? 'success' : undefined
+    const messageId = fieldState ? `${triggerId}-${fieldState}` : undefined
+    const describedBy = [ariaDescribedBy, hint ? hintId : undefined, messageId]
+      .filter(Boolean)
+      .join(' ')
+
+    return (
+      <div
+        className={cn(
+          'w-full space-y-2 relative transition-colors',
+          fieldStateBarClassName(fieldState)
+        )}
+      >
+        {label && (
+          // biome-ignore lint/a11y/useKeyWithClickEvents: un libellé ne reçoit pas le focus clavier, le déclencheur garde ses propres touches.
+          <label
+            htmlFor={triggerId}
+            className="block text-base leading-6 text-foreground"
+            // Comme pour un <select> natif, le libellé donne le focus sans ouvrir la liste.
+            onClick={(event) => {
+              event.preventDefault()
+              triggerRef.current?.focus()
+            }}
+          >
+            {label}
+            {required && (
+              <span className="text-error ml-1" aria-hidden="true">
+                *
+              </span>
+            )}
+          </label>
+        )}
+        {hint && (
+          <p id={hintId} className="text-xs leading-5 text-muted-foreground">
+            {hint}
+          </p>
+        )}
+        <SelectPrimitive.Trigger
+          ref={setRefs}
+          id={triggerId}
+          aria-invalid={fieldState === 'error' ? true : undefined}
+          aria-describedby={describedBy || undefined}
+          className={cn(selectTriggerVariants({ variant: fieldState ?? variant, className }))}
+          {...props}
+        >
+          {children}
+          <SelectChevronIcon />
+        </SelectPrimitive.Trigger>
+        {fieldState && messageId && (
+          <FieldStateMessage id={messageId} state={fieldState}>
+            {error || success}
+          </FieldStateMessage>
+        )}
+      </div>
+    )
+  }
+)
 SelectTrigger.displayName = SelectPrimitive.Trigger.displayName
 
 const SelectScrollUpButton = React.forwardRef<
