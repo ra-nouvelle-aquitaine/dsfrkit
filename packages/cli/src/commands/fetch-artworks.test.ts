@@ -1,7 +1,7 @@
 import { execa } from 'execa'
 import fs from 'fs-extra'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
-import { fetchArtworks } from './fetch-artworks'
+import { DSFR_ARTWORK_VERSION, fetchArtworks } from './fetch-artworks'
 
 vi.mock('fs-extra', () => ({
   default: {
@@ -44,6 +44,10 @@ describe('CLI Command: fetch-artworks', () => {
     // Confirm the clone targeted the right repo
     expect(vi.mocked(execa).mock.calls[0][1]).toContain(
       'https://github.com/GouvernementFR/dsfr.git'
+    )
+    // Le clonage vise le tag de la version épinglée, pas la branche par défaut
+    expect(vi.mocked(execa).mock.calls[0][1]).toEqual(
+      expect.arrayContaining(['--branch', `v${DSFR_ARTWORK_VERSION}`])
     )
     // Ensure files were supposedly copied
     expect(fs.copy).toHaveBeenCalled()
