@@ -23,7 +23,7 @@ Pastille posée sur le coin d'un élément (icône, avatar, bouton) pour signale
 
 **Bonnes pratiques :**
 - `Indicator` enveloppe l'élément : `<Indicator count={3}><Button … /></Indicator>`. Sur un bouton à libellé, envelopper le bouton entier, jamais son texte : la pastille recouvrirait les lettres.
-- La pastille chiffrée est centrée sur le coin haut droit et en déborde de moitié : laisser un peu d'espace autour. Le point (`size="dot"`) reste rentré dans le coin, pour toucher le cercle d'un avatar.
+- Par défaut, la pastille est rentrée dans le coin de l'élément. `placement="corner"` la centre sur le coin haut droit : elle ne couvre plus qu'un quart d'une icône ou d'un bouton, mais déborde de moitié (laisser de l'espace, pas de parent `overflow-hidden` trop proche). Garder le défaut pour le point d'un avatar rond.
 - La pastille n'a pas de texte accessible : porter l'information dans le nom de l'élément (`aria-label="Notifications, 3 non lues"`).
 - `show={count > 0}` masque la pastille sans retirer l'élément ; `max` (99 par défaut) tronque l'affichage en « 99+ ».
 - `variant` : `default` (rouge), `success`, `warning`, `info` ou une couleur d'accentuation ; `size` : `default`, `sm`, `dot`.
@@ -32,9 +32,10 @@ Pastille posée sur le coin d'un élément (icône, avatar, bouton) pour signale
 Composant générique permettant d'ajouter une pastille (notification, badge numérique)
 sur n'importe quel élément (souvent une icône).
 
-La pastille chiffrée est centrée sur le coin haut droit de l'élément enveloppé et en
-déborde de moitié : prévoir un peu d'espace autour. Sur un bouton à libellé, envelopper
-le bouton entier, pas son texte, pour que le nombre ne recouvre pas les lettres.
+Par défaut, la pastille est posée sur le coin, rentrée dans l'élément. `placement="corner"`
+la centre sur le coin haut droit : elle ne couvre plus qu'un quart de l'icône, mais déborde
+de moitié (prévoir de l'espace, et pas de parent `overflow-hidden` trop proche). Sur un
+bouton à libellé, envelopper le bouton entier, pas son texte.
 
 @example
 ```tsx

@@ -19,18 +19,45 @@ describe('Component: Indicator', () => {
     expect(screen.getByTestId('pastille')).toHaveTextContent('99+')
   })
 
-  it("centre la pastille chiffrée sur le coin de l'élément, sans le recouvrir", () => {
+  it('garde par défaut la pastille rentrée dans le coin, comme avant', () => {
     render(
-      <Indicator count={3} data-testid="pastille">
+      <>
+        <Indicator count={3} data-testid="defaut">
+          <span>Icône</span>
+        </Indicator>
+        <Indicator count={3} size="sm" data-testid="petite">
+          <span>Icône</span>
+        </Indicator>
+      </>
+    )
+    const defaut = screen.getByTestId('defaut')
+    expect(defaut).toHaveClass('-top-1', '-right-1')
+    expect(defaut).not.toHaveClass('translate-x-1/2')
+    const petite = screen.getByTestId('petite')
+    expect(petite).toHaveClass('-top-0.5', '-right-0.5')
+    expect(petite).not.toHaveClass('translate-x-1/2')
+  })
+
+  it('centre la pastille sur le coin avec placement="corner"', () => {
+    render(
+      <Indicator count={3} placement="corner" data-testid="pastille">
         <span>Icône</span>
       </Indicator>
     )
-    expect(screen.getByTestId('pastille')).toHaveClass(
-      'top-0',
-      'right-0',
-      'translate-x-1/2',
-      '-translate-y-1/2'
+    const pastille = screen.getByTestId('pastille')
+    expect(pastille).toHaveClass('top-0', 'right-0', 'translate-x-1/2', '-translate-y-1/2')
+    expect(pastille).not.toHaveClass('-top-1', '-right-1')
+  })
+
+  it('laisse la classe du consommateur positionner la pastille', () => {
+    render(
+      <Indicator count={3} className="bottom-0 top-auto" data-testid="pastille">
+        <span>Icône</span>
+      </Indicator>
     )
+    const pastille = screen.getByTestId('pastille')
+    expect(pastille).toHaveClass('bottom-0', 'top-auto')
+    expect(pastille).not.toHaveClass('translate-x-1/2')
   })
 
   it('garde le point rentré dans le coin (avatar rond)', () => {
