@@ -2,13 +2,16 @@
   <img src=".github/assets/logo.svg" width="400" alt="DSFRKit Logo" style="border-radius: 24px;" />
 </div>
 
-Composants React accessibles et conformes au [Système de Design de l'État français (DSFR)](https://www.systeme-de-design.gouv.fr/), construits avec [Radix UI](https://www.radix-ui.com/) et [Tailwind CSS](https://tailwindcss.com/).
+**DSFRKit** est une bibliothèque de composants React accessibles et conformes au [Système de Design de l'État français (DSFR)](https://www.systeme-de-design.gouv.fr/), construite avec [Radix UI](https://www.radix-ui.com/) et [Tailwind CSS](https://tailwindcss.com/) : en-tête et pied de page officiels, menus et méga-menus, formulaires, modales, tableaux, notifications… pour créer des services publics numériques en React et TypeScript, avec thème sombre et accessibilité RGAA / WCAG prise en compte dès la conception. Elle est éditée par la DSI de la Région académique Nouvelle-Aquitaine.
+
+[Documentation](https://ra-nouvelle-aquitaine.github.io/dsfrkit/) · [Storybook](https://ra-nouvelle-aquitaine.github.io/dsfrkit/storybook/) · [Exemple en ligne](https://ra-nouvelle-aquitaine.github.io/dsfrkit/example/) · [llms.txt](https://ra-nouvelle-aquitaine.github.io/dsfrkit/llms.txt)
 
 [![npm @dsfrkit/react](https://img.shields.io/npm/v/@dsfrkit/react.svg?label=%40dsfrkit%2Freact)](https://www.npmjs.com/package/@dsfrkit/react)
 [![npm @dsfrkit/tokens](https://img.shields.io/npm/v/@dsfrkit/tokens.svg?label=%40dsfrkit%2Ftokens)](https://www.npmjs.com/package/@dsfrkit/tokens)
 [![npm @dsfrkit/config](https://img.shields.io/npm/v/@dsfrkit/config.svg?label=%40dsfrkit%2Fconfig)](https://www.npmjs.com/package/@dsfrkit/config)
 [![npm @dsfrkit/icons](https://img.shields.io/npm/v/@dsfrkit/icons.svg?label=%40dsfrkit%2Ficons)](https://www.npmjs.com/package/@dsfrkit/icons)
 [![npm @dsfrkit/cli](https://img.shields.io/npm/v/@dsfrkit/cli.svg?label=%40dsfrkit%2Fcli)](https://www.npmjs.com/package/@dsfrkit/cli)
+[![Licence](https://img.shields.io/npm/l/@dsfrkit/react.svg)](./LICENSE.md)
 
 ---
 
@@ -195,9 +198,11 @@ Voir le [guide d'installation et de routage](https://ra-nouvelle-aquitaine.githu
 
 ---
 
-## Documentation pour les assistants IA
+## Utiliser DSFRKit avec un assistant IA
 
-[`llms.txt`](https://ra-nouvelle-aquitaine.github.io/dsfrkit/llms.txt) recense tous les exports publics de `@dsfrkit/react`, avec une fiche par composant : import exact, recommandations d'usage, exemples et interface des props. `dsfrkit init` peut y renvoyer les assistants (Copilot, Claude Code, Cursor, Windsurf, Codex).
+[`llms.txt`](https://ra-nouvelle-aquitaine.github.io/dsfrkit/llms.txt) recense tous les exports publics de `@dsfrkit/react`, avec une fiche par module (`llms/<module>.md`, par exemple [`llms/modal.md`](https://ra-nouvelle-aquitaine.github.io/dsfrkit/llms/modal.md)) : import exact, recommandations d'usage, exemples et interface des props.
+
+- Ajoutez le lien vers `llms.txt` dans l'`AGENTS.md` (ou le fichier d'instructions équivalent) de votre projet, pour que l'assistant le consulte avant d'écrire une interface. `dsfrkit init` peut écrire ces fichiers pour vous (Copilot, Claude Code, Cursor, Windsurf, Codex).
 
 Ces fiches sont générées depuis le code et les stories : relancez `pnpm generate:llms` après avoir modifié l'API d'un composant.
 

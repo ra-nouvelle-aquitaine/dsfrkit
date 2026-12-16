@@ -1,6 +1,11 @@
 # @dsfrkit/react
 
-Composants React accessibles et conformes au Système de Design de l'État français (DSFR), construits sur [Radix UI](https://www.radix-ui.com/) et stylés avec [Tailwind CSS](https://tailwindcss.com/) via le preset `@dsfrkit/config`.
+[![npm](https://img.shields.io/npm/v/@dsfrkit/react.svg)](https://www.npmjs.com/package/@dsfrkit/react)
+[![Licence](https://img.shields.io/npm/l/@dsfrkit/react.svg)](https://github.com/ra-nouvelle-aquitaine/dsfrkit/blob/main/LICENSE.md)
+
+**@dsfrkit/react** est la bibliothèque de composants React de DSFRKit : plus de 60 composants accessibles et conformes au [Système de Design de l'État français (DSFR)](https://www.systeme-de-design.gouv.fr/) — en-tête, pied de page, menus et méga-menus, formulaires validés, sélecteur de date, modales, tiroirs, tableaux, notifications — construits sur [Radix UI](https://www.radix-ui.com/) et stylés avec [Tailwind CSS](https://tailwindcss.com/) via le preset `@dsfrkit/config`, en TypeScript, avec thème sombre et accessibilité RGAA / WCAG prise en compte.
+
+[Documentation](https://ra-nouvelle-aquitaine.github.io/dsfrkit/) · [Storybook](https://ra-nouvelle-aquitaine.github.io/dsfrkit/storybook/) · [Exemple en ligne](https://ra-nouvelle-aquitaine.github.io/dsfrkit/example/) · [llms.txt](https://ra-nouvelle-aquitaine.github.io/dsfrkit/llms.txt) · [GitHub](https://github.com/ra-nouvelle-aquitaine/dsfrkit)
 
 Le paquet publie des composants compilés (ESM et CommonJS) et typés. Pour copier le code source d'un composant dans votre projet et le modifier, voir [`@dsfrkit/cli`](../cli).
 
@@ -132,6 +137,12 @@ Chaque composant est présenté avec ses variantes et ses props dans le [Storybo
 ## Accessibilité
 
 Les composants reposent sur des primitives Radix (clavier, focus, attributs ARIA) et appliquent les règles du DSFR : libellés visibles, messages d'erreur liés par `aria-describedby`, focus visible, `aria-current` sur la page courante. Ils facilitent la conformité RGAA 4.1 sans la garantir : elle dépend aussi du contenu et de l'assemblage de vos pages.
+
+## Utiliser DSFRKit avec un assistant IA
+
+[`llms.txt`](https://ra-nouvelle-aquitaine.github.io/dsfrkit/llms.txt) décrit chaque export public du paquet, avec une fiche par module (`llms/<module>.md`, par exemple [`llms/modal.md`](https://ra-nouvelle-aquitaine.github.io/dsfrkit/llms/modal.md)) : import exact, recommandations d'usage, exemples et props.
+
+- Ajoutez le lien vers `llms.txt` dans l'`AGENTS.md` (ou le fichier d'instructions équivalent) de votre projet ; `dsfrkit init` peut le faire pour vous.
 
 ## Migration depuis la 1.2
 

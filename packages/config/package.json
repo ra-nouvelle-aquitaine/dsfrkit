@@ -1,7 +1,17 @@
 {
   "name": "@dsfrkit/config",
   "version": "1.2.0",
-  "description": "Preset Tailwind CSS pour le Système de Design de l'État français (DSFR)",
+  "description": "Preset Tailwind CSS pour le Système de Design de l'État français (DSFR) : couleurs, typographie Marianne, espacements et points de rupture",
+  "homepage": "https://ra-nouvelle-aquitaine.github.io/dsfrkit/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ra-nouvelle-aquitaine/dsfrkit.git",
+    "directory": "packages/config"
+  },
+  "bugs": {
+    "url": "https://github.com/ra-nouvelle-aquitaine/dsfrkit/issues"
+  },
+  "author": "DSI de la Région académique Nouvelle-Aquitaine",
   "main": "./dist/index.js",
   "module": "./dist/index.mjs",
   "types": "./dist/index.d.ts",
@@ -29,7 +39,16 @@
     "tailwindcss",
     "preset",
     "design-system",
-    "france"
+    "france",
+    "systeme-de-design-de-l-etat",
+    "gouvernement",
+    "etat",
+    "service-public",
+    "tailwind-preset",
+    "design-tokens",
+    "theme",
+    "dark-mode",
+    "css"
   ],
   "license": "ETALAB-2.0",
   "publishConfig": {

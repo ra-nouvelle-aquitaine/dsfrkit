@@ -1,7 +1,17 @@
 {
   "name": "@dsfrkit/cli",
   "version": "1.2.0",
-  "description": "CLI pour installer et copier les composants DSFR",
+  "description": "CLI pour initialiser un projet React avec DSFRKit (Tailwind CSS, thème DSFR, instructions pour assistants IA) et copier le code des composants du Système de Design de l'État, à la manière de shadcn/ui",
+  "homepage": "https://ra-nouvelle-aquitaine.github.io/dsfrkit/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ra-nouvelle-aquitaine/dsfrkit.git",
+    "directory": "packages/cli"
+  },
+  "bugs": {
+    "url": "https://github.com/ra-nouvelle-aquitaine/dsfrkit/issues"
+  },
+  "author": "DSI de la Région académique Nouvelle-Aquitaine",
   "bin": {
     "dsfrkit": "./dist/index.js"
   },
@@ -23,7 +33,17 @@
     "dsfr",
     "cli",
     "components",
-    "tailwindcss"
+    "tailwindcss",
+    "systeme-de-design-de-l-etat",
+    "design-system",
+    "gouvernement",
+    "france",
+    "etat",
+    "service-public",
+    "react",
+    "shadcn-ui",
+    "scaffolding",
+    "pictograms"
   ],
   "license": "ETALAB-2.0",
   "publishConfig": {

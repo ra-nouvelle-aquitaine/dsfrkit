@@ -1,6 +1,11 @@
 # @dsfrkit/tokens
 
-Design tokens du Système de Design de l'État français (DSFR) : valeurs TypeScript pour la configuration, et feuille de styles `theme.css` avec les variables de couleur et les polices.
+[![npm](https://img.shields.io/npm/v/@dsfrkit/tokens.svg)](https://www.npmjs.com/package/@dsfrkit/tokens)
+[![Licence](https://img.shields.io/npm/l/@dsfrkit/tokens.svg)](https://github.com/ra-nouvelle-aquitaine/dsfrkit/blob/main/LICENSE.md)
+
+**@dsfrkit/tokens** rassemble les design tokens du [Système de Design de l'État français (DSFR)](https://www.systeme-de-design.gouv.fr/) pour DSFRKit : valeurs TypeScript pour la configuration, et feuille de styles `theme.css` avec les variables de couleur et les polices.
+
+[Documentation](https://ra-nouvelle-aquitaine.github.io/dsfrkit/) · [Storybook](https://ra-nouvelle-aquitaine.github.io/dsfrkit/storybook/) · [Exemple en ligne](https://ra-nouvelle-aquitaine.github.io/dsfrkit/example/) · [llms.txt](https://ra-nouvelle-aquitaine.github.io/dsfrkit/llms.txt) · [GitHub](https://github.com/ra-nouvelle-aquitaine/dsfrkit)
 
 ## Installation
 

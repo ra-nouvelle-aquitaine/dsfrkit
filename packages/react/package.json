@@ -1,7 +1,17 @@
 {
   "name": "@dsfrkit/react",
   "version": "1.2.0",
-  "description": "Composants React source pour le Système de Design de l'État français (DSFR)",
+  "description": "Bibliothèque de composants React accessibles et conformes au Système de Design de l'État français (DSFR 1.15.4), sur Radix UI et Tailwind CSS : en-tête, pied de page, formulaires, modales, tableaux, navigation",
+  "homepage": "https://ra-nouvelle-aquitaine.github.io/dsfrkit/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ra-nouvelle-aquitaine/dsfrkit.git",
+    "directory": "packages/react"
+  },
+  "bugs": {
+    "url": "https://github.com/ra-nouvelle-aquitaine/dsfrkit/issues"
+  },
+  "author": "DSI de la Région académique Nouvelle-Aquitaine",
   "main": "./dist/index.js",
   "module": "./dist/index.mjs",
   "types": "./dist/index.d.ts",
@@ -71,7 +81,23 @@
     "react",
     "components",
     "design-system",
-    "tailwindcss"
+    "tailwindcss",
+    "systeme-de-design-de-l-etat",
+    "gouvernement",
+    "france",
+    "etat",
+    "service-public",
+    "react-components",
+    "ui-components",
+    "component-library",
+    "radix-ui",
+    "typescript",
+    "accessibility",
+    "a11y",
+    "rgaa",
+    "wcag",
+    "dark-mode",
+    "shadcn-ui"
   ],
   "license": "ETALAB-2.0",
   "publishConfig": {

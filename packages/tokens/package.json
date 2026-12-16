@@ -1,7 +1,17 @@
 {
   "name": "@dsfrkit/tokens",
   "version": "1.2.0",
-  "description": "Design tokens du Système de Design de l'État français (DSFR)",
+  "description": "Design tokens du Système de Design de l'État français (DSFR) : couleurs, typographie, espacements en TypeScript et variables CSS (thèmes clair et sombre, polices Marianne et Spectral)",
+  "homepage": "https://ra-nouvelle-aquitaine.github.io/dsfrkit/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ra-nouvelle-aquitaine/dsfrkit.git",
+    "directory": "packages/tokens"
+  },
+  "bugs": {
+    "url": "https://github.com/ra-nouvelle-aquitaine/dsfrkit/issues"
+  },
+  "author": "DSI de la Région académique Nouvelle-Aquitaine",
   "main": "./dist/index.js",
   "module": "./dist/index.mjs",
   "types": "./dist/index.d.ts",
@@ -45,7 +55,18 @@
     "dsfr",
     "design-tokens",
     "design-system",
-    "france"
+    "france",
+    "systeme-de-design-de-l-etat",
+    "gouvernement",
+    "etat",
+    "service-public",
+    "tokens",
+    "css-variables",
+    "theme",
+    "dark-mode",
+    "marianne",
+    "typescript",
+    "css"
   ],
   "license": "ETALAB-2.0",
   "publishConfig": {
