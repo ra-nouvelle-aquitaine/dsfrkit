@@ -9,6 +9,7 @@ import {
   NavigationMegaMenu,
   NavigationMegaMenuCategory,
   NavigationMenu,
+  NavigationSection,
 } from './navigation'
 
 const renderNavigation = () =>
@@ -277,4 +278,33 @@ describe('Component: NavigationItem (aria-current)', () => {
       expect(screen.getByRole('link', { name: 'F' })).toHaveAttribute('aria-current', 'page')
     }
   )
+})
+
+describe('Component: NavigationSection (menu latéral)', () => {
+  it('ne marque comme courant que le lien de la page, pas la section qui le contient', () => {
+    render(
+      <Navigation aria-label="Menu latéral" orientation="vertical">
+        <NavigationSection title="Demandes" defaultOpen isActive>
+          <NavigationItem href="#toutes" isActive>
+            Toutes les demandes
+          </NavigationItem>
+          <NavigationItem href="#nouvelle">Enregistrer une demande</NavigationItem>
+        </NavigationSection>
+      </Navigation>
+    )
+
+    const section = screen.getByRole('button', { name: 'Demandes' })
+    const courant = screen.getByRole('link', { name: 'Toutes les demandes' })
+
+    // La section reste ouverte et signale la rubrique par la couleur, sans trait ni fond.
+    expect(section).toHaveAttribute('aria-expanded', 'true')
+    expect(section).not.toHaveAttribute('aria-current')
+    expect(section).toHaveClass('text-primary', 'border-transparent')
+    expect(section).not.toHaveClass('border-primary')
+    expect(section).not.toHaveClass('bg-background-alt')
+
+    // Seul le lien courant porte le trait et aria-current.
+    expect(courant).toHaveAttribute('aria-current', 'page')
+    expect(courant).toHaveClass('border-primary')
+  })
 })

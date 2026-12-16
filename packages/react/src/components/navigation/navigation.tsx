@@ -596,6 +596,11 @@ NavigationMegaMenuCategory.displayName = 'NavigationMegaMenuCategory'
 export interface NavigationSectionProps extends React.HTMLAttributes<HTMLLIElement> {
   title: string
   defaultOpen?: boolean
+  /**
+   * La page courante est dans cette section. En vertical, le titre passe en bleu, sans
+   * trait ni fond : ceux-ci restent au seul `NavigationItem` courant (`isActive`).
+   * En horizontal, `aria-current="true"` sur le bouton du menu.
+   */
   isActive?: boolean
   /**
    * Si faux, la section est toujours ouverte et n'a pas de chevron de repli.
@@ -631,13 +636,15 @@ const NavigationSection = React.forwardRef<HTMLLIElement, NavigationSectionProps
       )
     }
 
+    // Comme fr-sidemenu : seul le lien de la page courante porte le trait, le fond et
+    // `aria-current`. La section qui le contient le signale plus discrètement, par la
+    // couleur de son titre ; deux traits superposés ne disaient plus où l'on est.
     const sectionClasses = cn(
       'py-3 text-base font-bold text-foreground-title',
       collapsible && 'hover:bg-background-alt',
       depth === 0 ? 'px-4' : 'pl-8 pr-4',
-      isActive
-        ? 'border-l-[3px] border-primary text-primary bg-background-alt'
-        : 'border-l-[3px] border-transparent'
+      'border-l-[3px] border-transparent',
+      isActive && 'text-primary'
     )
 
     const content = (
