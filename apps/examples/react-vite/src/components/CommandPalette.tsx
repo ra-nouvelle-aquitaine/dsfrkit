@@ -61,7 +61,8 @@ export function CommandPalette({
         </CommandGroup>
         <CommandSeparator />
         <CommandGroup heading="Demandes">
-          {demandes.slice(0, 20).map((demande) => (
+          {/* Toutes les demandes : cmdk ne filtre que les éléments rendus */}
+          {demandes.map((demande) => (
             <CommandItem
               key={demande.id}
               value={`${demande.reference} ${demande.eleve.prenom} ${demande.eleve.nom}`}

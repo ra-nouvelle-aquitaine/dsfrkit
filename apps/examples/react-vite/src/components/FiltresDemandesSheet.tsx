@@ -13,7 +13,7 @@ import {
   SheetTitle,
   SheetTrigger,
 } from '@dsfrkit/react'
-import { type FormEvent, useState } from 'react'
+import { type FormEvent, useRef, useState } from 'react'
 import { type AideId, aides } from '../lib/aides'
 import { type Statut, statuts } from '../lib/demandes'
 import { etablissementOptions } from '../lib/etablissements'
@@ -27,11 +27,16 @@ export type Filtres = {
 
 export const filtresVides: Filtres = { statuts: [], aides: [], etablissement: '' }
 
+/** Une période ne filtre la liste que si elle a une date de début et une date de fin. */
+export const hasPeriode = (
+  periode: DateRange | undefined
+): periode is DateRange & { from: Date; to: Date } => Boolean(periode?.from && periode.to)
+
 export const countFiltres = (filtres: Filtres) =>
   filtres.statuts.length +
   filtres.aides.length +
   (filtres.etablissement ? 1 : 0) +
-  (filtres.periode ? 1 : 0)
+  (hasPeriode(filtres.periode) ? 1 : 0)
 
 const toggle = <T,>(list: T[], value: T, checked: boolean) =>
   checked ? [...list, value] : list.filter((item) => item !== value)
@@ -53,19 +58,41 @@ export function FiltresDemandesSheet({
   const [draft, setDraft] = useState(value)
   // Nouvelle clé pour vider le texte du DatePicker à la réinitialisation
   const [resetKey, setResetKey] = useState(0)
+  // Saisie de période incomplète ou invalide (une seule date choisie, par exemple)
+  const [periodeInvalide, setPeriodeInvalide] = useState(false)
+  const [periodeErreur, setPeriodeErreur] = useState<string>()
+  const periodeRef = useRef<HTMLInputElement>(null)
   const active = countFiltres(value)
 
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
-    onApply(draft)
+    // Ne pas appliquer en silence une période qui ne filtrerait rien : le dire
+    // dans le tiroir et y ramener le focus
+    if (periodeInvalide) {
+      setPeriodeErreur(
+        'Choisissez la date de début et la date de fin de la période, ou videz le champ. Exemple\u00a0: 01/09/2026 – 15/09/2026'
+      )
+      periodeRef.current?.focus()
+      return
+    }
+    onApply({ ...draft, periode: hasPeriode(draft.periode) ? draft.periode : undefined })
     setOpen(false)
+  }
+
+  const resetPeriode = () => {
+    setPeriodeInvalide(false)
+    setPeriodeErreur(undefined)
   }
 
   return (
     <Sheet
       open={open}
       onOpenChange={(next) => {
-        if (next) setDraft(value)
+        if (next) {
+          setDraft(value)
+          resetPeriode()
+          setResetKey((key) => key + 1)
+        }
         setOpen(next)
       }}
     >
@@ -131,7 +158,13 @@ export function FiltresDemandesSheet({
               label="Période de dépôt"
               hint="Format attendu&nbsp;: JJ/MM/AAAA – JJ/MM/AAAA"
               value={draft.periode}
-              onValueChange={(periode) => setDraft((d) => ({ ...d, periode }))}
+              error={periodeErreur}
+              ref={periodeRef}
+              onValueChange={(periode, { error }) => {
+                setDraft((d) => ({ ...d, periode }))
+                setPeriodeInvalide(error !== undefined)
+                setPeriodeErreur(undefined)
+              }}
             />
           </div>
 
@@ -141,6 +174,7 @@ export function FiltresDemandesSheet({
               variant="secondary"
               onClick={() => {
                 setDraft(filtresVides)
+                resetPeriode()
                 setResetKey((key) => key + 1)
               }}
             >
