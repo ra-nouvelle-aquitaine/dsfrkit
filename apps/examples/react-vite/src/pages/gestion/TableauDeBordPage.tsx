@@ -63,18 +63,24 @@ export function TableauDeBordPage({ route }: { route: string }) {
       <ul className="m-0 grid list-none gap-6 p-0 sm:grid-cols-2 xl:grid-cols-4">
         {indicateurs.map((indicateur, index) => (
           <li key={indicateur.label} className="flex">
-            {/* Apparition en cascade ; carte non cliquable, donc pas d'effet de survol */}
+            {/*
+              Apparition en cascade. Tuile DSFR non cliquable : contour fin et trait bas de
+              4 px gris (le trait bleu est réservé aux tuiles qui sont des liens), dessinés
+              en ombres internes pour que le trait couvre le contour sans biseau aux coins.
+              Le chiffre est l'information principale, le libellé le précise dessous.
+            */}
             <Reveal delay={index * 80} className="flex w-full">
               <Card
                 size="sm"
-                className="w-full border-t-4 border-t-[var(--border-active-blue-france)]"
+                variant="ghost"
+                className="w-full shadow-[inset_0_-4px_0_0_var(--border-plain-grey),inset_0_0_0_1px_var(--border-default-grey)]"
               >
-                <CardHeader>
-                  <Text size="2" className="m-0 text-foreground-muted">
-                    {indicateur.label}
-                  </Text>
+                <CardHeader className="pb-7">
                   <Text size="7" weight="bold" className="m-0 text-foreground-title">
                     {indicateur.value}
+                  </Text>
+                  <Text size="2" className="m-0 text-foreground-muted">
+                    {indicateur.label}
                   </Text>
                 </CardHeader>
               </Card>

@@ -106,8 +106,11 @@ export function GestionLayout({
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
                 <Button variant="ghost" size="sm" aria-label={`Compte de ${currentAgent.name}`}>
+                  {/* Fond d'action bleu : le fond gris par défaut se confond avec l'en-tête en sombre */}
                   <Avatar className="h-7 w-7">
-                    <AvatarFallback className="text-xs">{currentAgent.initials}</AvatarFallback>
+                    <AvatarFallback className="bg-[var(--background-action-low-blue-france)] text-xs text-[var(--text-action-high-blue-france)]">
+                      {currentAgent.initials}
+                    </AvatarFallback>
                   </Avatar>
                   <span className="hidden lg:inline" aria-hidden="true">
                     {currentAgent.name}
