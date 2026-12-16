@@ -70,6 +70,7 @@ const links = {
   changelog:
     'https://github.com/ra-nouvelle-aquitaine/dsfrkit/blob/main/packages/react/CHANGELOG.md',
   dsfr: 'https://www.systeme-de-design.gouv.fr/',
+  licence: 'https://github.com/ra-nouvelle-aquitaine/dsfrkit/blob/main/LICENSE.md',
 }
 
 /**
@@ -601,7 +602,22 @@ function AppContent() {
             ]}
           />
         </FooterBody>
-        <FooterBottom copyright="Sauf mention explicite de propriété intellectuelle détenue par des tiers, les contenus de ce site sont proposés sous licence etalab-2.0">
+        <FooterBottom
+          copyright={
+            <p className="m-0">
+              Sauf mention explicite de propriété intellectuelle détenue par des tiers, les contenus
+              de ce site et le code de DSFRKit sont proposés sous{' '}
+              <a
+                href={links.licence}
+                target="_blank"
+                rel="noopener external"
+                title="Licence etalab-2.0 - nouvelle fenêtre"
+              >
+                licence etalab-2.0
+              </a>
+            </p>
+          }
+        >
           <FooterLegalLinks>
             <a href={`${links.github}/issues`}>Accessibilité&nbsp;: non conforme</a>
             <a href={links.changelog}>Notes de version</a>

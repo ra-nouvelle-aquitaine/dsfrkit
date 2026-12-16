@@ -53,4 +53,4 @@ Les icônes acceptent les attributs SVG standards, plus :
 
 ## Licence
 
-ETALAB-2.0. Les icônes proviennent de Remix Icon, distribuée sous sa propre licence (« Remix Icon License 1.0 »).
+[Licence Ouverte 2.0](https://github.com/ra-nouvelle-aquitaine/dsfrkit/blob/main/LICENSE.md) (`etalab-2.0`). Les icônes proviennent de Remix Icon, distribuée sous sa propre licence (« Remix Icon License 1.0 »).

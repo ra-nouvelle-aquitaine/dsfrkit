@@ -2,6 +2,7 @@
   "name": "dsfrkit",
   "version": "0.1.0",
   "private": true,
+  "license": "etalab-2.0",
   "description": "Système de Design DSFR pour Tailwind CSS - Monorepo",
   "scripts": {
     "build": "turbo build",
