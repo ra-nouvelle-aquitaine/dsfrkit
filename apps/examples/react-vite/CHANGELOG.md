@@ -1,3 +1,11 @@
+# [v1.6.1](https://github.com/ra-nouvelle-aquitaine/dsfrkit/compare/example-react-vite@1.6.0...example-react-vite@1.6.1) (2026-12-16)
+
+
+
+### Dependencies
+
+* **@dsfrkit/react:** upgraded to 1.9.0
+
 # [v1.6.0](https://github.com/ra-nouvelle-aquitaine/dsfrkit/compare/example-react-vite@1.5.8...example-react-vite@1.6.0) (2026-12-16)
 
 ## ✨ Nouvelles fonctionnalités
