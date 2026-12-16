@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import { extractScopedVariables } from './css-scope'
+import { DSFR_VERSION } from './dsfr-version'
 
 const css = readFileSync(join(__dirname, 'dsfr-variables.css'), 'utf8')
 const light = extractScopedVariables(css, ':root')
@@ -38,6 +39,16 @@ describe('dsfr-variables.css — portée des surcharges DSFR', () => {
     for (const name of ['hover', 'active', 'icon-size', 'collapse', 'collapser', 'brighten']) {
       expect(light).not.toHaveProperty(name)
     }
+  })
+})
+
+describe('dsfr-variables.css — provenance', () => {
+  it('indique la version du DSFR dont il est généré', () => {
+    expect(
+      css.startsWith(
+        `/* Généré par packages/tokens/scripts/sync-dsfr.ts depuis @gouvfr/dsfr@${DSFR_VERSION}.`
+      )
+    ).toBe(true)
   })
 })
 

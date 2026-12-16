@@ -39,6 +39,7 @@ Sous-chemins disponibles : `@dsfrkit/tokens/colors`, `@dsfrkit/tokens/typography
 ## Contenu
 
 - **colors** — sous-ensemble typé des couleurs DSFR les plus utilisées (valeurs hexadécimales)
+- **DSFR_VERSION** — version de `@gouvfr/dsfr` dont proviennent les jetons et les polices
 - **cssVariables** — correspondance entre les noms sémantiques Tailwind et les variables de `theme.css`
 - **theme.css** — variables de décision et palette CSS complète, synchronisées depuis le paquet officiel, et polices
 - **typography** — familles Marianne et Spectral, tailles (texte et titres mobile / desktop), graisses, interlignages
@@ -57,8 +58,16 @@ pnpm --filter @dsfrkit/tokens build
 
 ## Synchronisation avec le DSFR
 
-Les variables sont générées depuis le paquet officiel [`@gouvfr/dsfr`](https://www.systeme-de-design.gouv.fr/) :
+Les variables et les polices proviennent du paquet officiel [`@gouvfr/dsfr`](https://www.systeme-de-design.gouv.fr/), actuellement en version **1.15.4**. Cette version est inscrite en tête de `dsfr-variables.css` et exportée par le paquet :
+
+```ts
+import { DSFR_VERSION } from '@dsfrkit/tokens' // '1.15.4'
+```
+
+Pour régénérer les fichiers, épinglez la version visée (sans épinglage, le script prend la dernière version stable publiée sur npm) :
 
 ```bash
-pnpm --filter @dsfrkit/tokens sync:dsfr
+DSFR_VERSION=1.15.4 pnpm --filter @dsfrkit/tokens sync:dsfr
 ```
+
+Le script réécrit `src/dsfr-variables.css`, `src/dsfr-version.ts`, `src/theme.css` et les polices de `src/fonts`. Évitez les pré-versions (`-rc`) pour une publication.

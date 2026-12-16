@@ -2,9 +2,15 @@
 
 /**
  * Script de synchronisation des tokens DSFR
- * Récupère les dernières valeurs depuis le DSFR officiel
+ * Récupère les variables CSS et les polices depuis le DSFR officiel.
  *
- * Usage: pnpm sync:dsfr
+ * Usage :
+ *   pnpm sync:dsfr                     # dernière version stable publiée (dist-tag « latest »)
+ *   pnpm sync:dsfr --version 1.15.4    # version épinglée
+ *   DSFR_VERSION=1.15.4 pnpm sync:dsfr # idem, par variable d'environnement
+ *
+ * La version synchronisée est inscrite en tête de src/dsfr-variables.css et
+ * exportée par src/dsfr-version.ts (constante DSFR_VERSION).
  */
 
 import fs from 'node:fs/promises'
@@ -15,31 +21,50 @@ import { extractScopedVariables } from '../src/css-scope'
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
 
-console.log('🔄 Synchronisation avec le DSFR officiel...')
-
 async function getLatestDSFRVersion(): Promise<string> {
-  return new Promise((resolve, reject) => {
-    https
-      .get('https://registry.npmjs.org/@gouvfr/dsfr/latest', (res) => {
-        let data = ''
-        res.on('data', (chunk: string) => (data += chunk))
-        res.on('end', () => {
-          try {
-            const json = JSON.parse(data) as { version: string }
-            resolve(json.version)
-          } catch (error) {
-            reject(error)
-          }
-        })
-      })
-      .on('error', reject)
-  })
+  const data = (await fetchFile('https://registry.npmjs.org/@gouvfr/dsfr/latest', true)) as string
+  return (JSON.parse(data) as { version: string }).version
 }
 
-async function fetchFile(url: string, asText = false): Promise<string | Buffer> {
+/** Version demandée par `--version X`, `--version=X` ou la variable DSFR_VERSION. */
+export function getRequestedVersion(argv: string[] = process.argv.slice(2)): string | undefined {
+  const index = argv.findIndex((arg) => arg === '--version' || arg.startsWith('--version='))
+  const fromArgs =
+    index === -1
+      ? undefined
+      : argv[index].includes('=')
+        ? argv[index].split('=')[1]
+        : argv[index + 1]
+  const version = (fromArgs ?? process.env.DSFR_VERSION)?.trim().replace(/^v/, '')
+  if (version && !/^\d+\.\d+\.\d+(-[\w.]+)?$/.test(version)) {
+    throw new Error(`Version DSFR invalide : « ${version} » (attendu : 1.15.4)`)
+  }
+  return version || undefined
+}
+
+/**
+ * Télécharge un fichier, suit les redirections et échoue sur un statut HTTP
+ * d'erreur : sans ce contrôle, une page 404 serait écrite à la place d'une police.
+ */
+export async function fetchFile(
+  url: string,
+  asText = false,
+  redirects = 5
+): Promise<string | Buffer> {
   return new Promise((resolve, reject) => {
     https
       .get(url, (res) => {
+        const status = res.statusCode ?? 0
+        if (status >= 300 && status < 400 && res.headers.location && redirects > 0) {
+          res.resume()
+          resolve(fetchFile(new URL(res.headers.location, url).toString(), asText, redirects - 1))
+          return
+        }
+        if (status !== 200) {
+          res.resume()
+          reject(new Error(`HTTP ${status} pour ${url}`))
+          return
+        }
         const chunks: Buffer[] = []
         res.on('data', (chunk: Buffer) => chunks.push(chunk))
         res.on('end', () => {
@@ -88,11 +113,12 @@ const FONT_FILES = [
   'Spectral-ExtraBold.woff',
 ]
 
-async function downloadFonts(dsfrVersion: string): Promise<void> {
+async function downloadFonts(dsfrVersion: string): Promise<number> {
   const fontsDir = path.join(__dirname, '../src/fonts')
   await fs.mkdir(fontsDir, { recursive: true })
 
   console.log('📥 Téléchargement des polices DSFR...')
+  let downloaded = 0
   for (const fontFile of FONT_FILES) {
     const url = `https://raw.githubusercontent.com/GouvernementFR/dsfr/v${dsfrVersion}/src/dsfr/core/asset/fonts/${fontFile}`
 
@@ -100,15 +126,21 @@ async function downloadFonts(dsfrVersion: string): Promise<void> {
     try {
       const data = (await fetchFile(url, false)) as Buffer
       await fs.writeFile(targetPath, data)
+      downloaded++
       console.log(`   ✅ ${fontFile}`)
     } catch (error) {
       console.error(`   ❌ Erreur pour ${fontFile}:`, error)
     }
   }
-  console.log(`   ${FONT_FILES.length} polices téléchargées\n`)
+  console.log(`   ${downloaded}/${FONT_FILES.length} polices téléchargées\n`)
+  if (downloaded !== FONT_FILES.length) {
+    throw new Error('Certaines polices n’ont pas pu être téléchargées')
+  }
+  return downloaded
 }
 
 async function generateCSSVariablesFile(
+  dsfrVersion: string,
   lightVariables: Record<string, string>,
   darkVariables: Record<string, string>
 ): Promise<void> {
@@ -126,11 +158,19 @@ async function generateCSSVariablesFile(
 
   const darkBlock = `\n/* Dark mode — DSFR scheme.css */\n.dark,\n[data-theme="dark"],\n[data-fr-theme="dark"] {\n${darkVarsStr}\n}\n\n@media (prefers-color-scheme: dark) {\n  :root:not(.light):not([data-theme="light"]):not([data-fr-theme="light"]) {\n${darkVarsStr}\n  }\n}\n`
 
-  const finalContent = `${lightBlock}${darkBlock}`
+  const header = `/* Généré par packages/tokens/scripts/sync-dsfr.ts depuis @gouvfr/dsfr@${dsfrVersion}.\n   Ne pas modifier à la main : relancer \`pnpm --filter @dsfrkit/tokens sync:dsfr\`. */\n`
+  const finalContent = `${header}${lightBlock}${darkBlock}`
   await fs.writeFile(cssPath, finalContent)
   console.log(
     '📝 Fichier CSS des variables généré: packages/tokens/src/dsfr-variables.css (light + dark)\n'
   )
+}
+
+async function generateVersionFile(dsfrVersion: string): Promise<void> {
+  const versionPath = path.join(__dirname, '../src/dsfr-version.ts')
+  const content = `/** Version de @gouvfr/dsfr dont proviennent les jetons et les polices (générée par sync-dsfr). */\nexport const DSFR_VERSION = '${dsfrVersion}'\n`
+  await fs.writeFile(versionPath, content)
+  console.log('📝 Fichier de version généré: packages/tokens/src/dsfr-version.ts')
 }
 
 async function generateThemeCssFile(): Promise<void> {
@@ -143,12 +183,22 @@ async function generateThemeCssFile(): Promise<void> {
 }
 
 async function main(): Promise<void> {
+  console.log('🔄 Synchronisation avec le DSFR officiel...')
   try {
+    const requestedVersion = getRequestedVersion()
     console.log('📦 Vérification de la dernière version DSFR...')
-    const latestVersion = await getLatestDSFRVersion()
+    const latestVersion = await getLatestDSFRVersion().catch((error) => {
+      // Sans accès au registre, une version épinglée suffit à synchroniser.
+      if (!requestedVersion) throw error
+      console.warn(`   ⚠️ Registre npm injoignable (${error}), version épinglée utilisée`)
+      return requestedVersion
+    })
     console.log(`   Latest version: ${latestVersion}`)
 
-    const DSFR_VERSION = latestVersion
+    const DSFR_VERSION = requestedVersion ?? latestVersion
+    if (DSFR_VERSION.includes('-')) {
+      console.warn(`   ⚠️ ${DSFR_VERSION} est une pré-version : à ne pas publier telle quelle`)
+    }
     const DSFR_CORE_CSS_URL = `https://unpkg.com/@gouvfr/dsfr@${DSFR_VERSION}/dist/core/core.css`
     const DSFR_SCHEME_CSS_URL = `https://unpkg.com/@gouvfr/dsfr@${DSFR_VERSION}/dist/scheme/scheme.css`
 
@@ -174,7 +224,8 @@ async function main(): Promise<void> {
     console.log(`   ${Object.keys(darkVariables).length} variables dark trouvées\n`)
 
     console.log('📝 Génération du fichier CSS des variables (light + dark)...')
-    await generateCSSVariablesFile(lightVariables, darkVariables)
+    await generateCSSVariablesFile(DSFR_VERSION, lightVariables, darkVariables)
+    await generateVersionFile(DSFR_VERSION)
 
     console.log('🎨 Extraction des couleurs...')
     const colors = extractColors(lightVariables)
@@ -187,7 +238,7 @@ async function main(): Promise<void> {
         console.log(`   --${name}: ${value}`)
       })
 
-    await downloadFonts(DSFR_VERSION)
+    const fontsCount = await downloadFonts(DSFR_VERSION)
 
     // Générer le fichier theme.css dans tokens qui importe les variables + déclare les @font-face
     await generateThemeCssFile()
@@ -200,11 +251,11 @@ async function main(): Promise<void> {
       variablesCount: Object.keys(lightVariables).length,
       darkVariablesCount: Object.keys(darkVariables).length,
       colorsCount: Object.keys(colors).length,
-      fontsCount: 16,
+      fontsCount,
       needsUpdate: latestVersion !== DSFR_VERSION,
     }
 
-    await fs.writeFile(reportPath, JSON.stringify(report, null, 2))
+    await fs.writeFile(reportPath, `${JSON.stringify(report, null, 2)}\n`)
     console.log('\n✅ Rapport créé: .sync-report.json')
   } catch (error) {
     console.error('\n❌ Erreur:', error)

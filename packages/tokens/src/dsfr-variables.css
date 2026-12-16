@@ -1,3 +1,5 @@
+/* Généré par packages/tokens/scripts/sync-dsfr.ts depuis @gouvfr/dsfr@1.15.4.
+   Ne pas modifier à la main : relancer `pnpm --filter @dsfrkit/tokens sync:dsfr`. */
 :root {
   --underline-max-width: 100%;
   --underline-hover-width: 0;
