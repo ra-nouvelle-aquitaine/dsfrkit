@@ -45,7 +45,7 @@ const meta = {
 - les liens du pied de page → \`Footer\` (\`FooterLinks\`, \`FooterLegalLinks\`).
 
 **Navigation principale** (\`orientation="horizontal"\`, par défaut) :
-- \`NavigationItem\` — lien direct ; \`isActive\` pose \`aria-current="page"\` et le soulignement bleu. La prop \`aria-current\` change la valeur posée sur l'élément actif : \`"location"\` pour un menu d'ancres vers les sections d'une même page, \`false\` pour n'en poser aucun. Passez alors \`isActive\` à chaque lien (\`true\` ou \`false\`) : sans \`isActive\`, \`aria-current\` est transmis tel quel ;
+- \`NavigationItem\` — lien direct ; \`isActive\` pose \`aria-current="page"\` et le soulignement bleu. Un \`aria-current\` passé l'emporte toujours sur celui d'\`isActive\` : pour un menu d'ancres vers les sections d'une même page, passez \`aria-current={actif ? 'location' : undefined}\` avec \`isActive={actif}\` ;
 - \`NavigationMenu\` — bouton qui déroule une liste de liens (menu) ;
 - \`NavigationMegaMenu\` — bouton qui ouvre un panneau pleine largeur avec bouton « Fermer », accroche éditoriale facultative (\`leader\`) et colonnes \`NavigationMegaMenuCategory\`.
 
@@ -239,7 +239,7 @@ export const SectionAnchors: Story = {
                 key={section.id}
                 href={`#${section.id}`}
                 isActive={active === section.id}
-                aria-current="location"
+                aria-current={active === section.id ? 'location' : undefined}
                 onClick={(event) => {
                   event.preventDefault()
                   setActive(section.id)

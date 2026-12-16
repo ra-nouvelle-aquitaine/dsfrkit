@@ -25,7 +25,7 @@ Navigation principale du site (`fr-nav` : liens, menus déroulants, méga-menus)
 - les liens du pied de page → `Footer` (`FooterLinks`, `FooterLegalLinks`).
 
 **Navigation principale** (`orientation="horizontal"`, par défaut) :
-- `NavigationItem` — lien direct ; `isActive` pose `aria-current="page"` et le soulignement bleu. La prop `aria-current` change la valeur posée sur l'élément actif : `"location"` pour un menu d'ancres vers les sections d'une même page, `false` pour n'en poser aucun. Passez alors `isActive` à chaque lien (`true` ou `false`) : sans `isActive`, `aria-current` est transmis tel quel ;
+- `NavigationItem` — lien direct ; `isActive` pose `aria-current="page"` et le soulignement bleu. Un `aria-current` passé l'emporte toujours sur celui d'`isActive` : pour un menu d'ancres vers les sections d'une même page, passez `aria-current={actif ? 'location' : undefined}` avec `isActive={actif}` ;
 - `NavigationMenu` — bouton qui déroule une liste de liens (menu) ;
 - `NavigationMegaMenu` — bouton qui ouvre un panneau pleine largeur avec bouton « Fermer », accroche éditoriale facultative (`leader`) et colonnes `NavigationMegaMenuCategory`.
 
@@ -59,9 +59,10 @@ export interface NavigationItemProps extends React.AnchorHTMLAttributes<HTMLAnch
   /** Lien de la page (ou de la section) courante : soulignement bleu et `aria-current`. */
   isActive?: boolean
   /**
-   * Valeur d'`aria-current` posée quand `isActive` est vrai. Par défaut `"page"`.
-   * Un menu d'ancres de la même page prend `"location"` ; `false` n'en pose aucun.
-   * `isActive={false}` n'en pose aucun ; sans `isActive`, la valeur passée est transmise telle quelle.
+   * `aria-current` passé par le consommateur : il l'emporte toujours sur la valeur
+   * posée par `isActive` (`"page"`), y compris `undefined` ou `false` s'il est écrit.
+   * Un menu d'ancres de la même page passe `"location"` sur l'élément actif :
+   * `aria-current={actif ? 'location' : undefined}`.
    */
   'aria-current'?: React.AriaAttributes['aria-current']
   /**

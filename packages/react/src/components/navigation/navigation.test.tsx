@@ -240,42 +240,41 @@ describe('Component: NavigationItem (aria-current)', () => {
   })
 
   it.each([undefined, 'vertical'] as const)(
-    'should respect the provided aria-current value (orientation %s)',
+    'should let the consumer aria-current win over isActive (orientation %s)',
     (orientation) => {
+      // Valeur calculée qui vaut undefined, comme `actif ? 'location' : undefined`.
+      const notCurrent: 'location' | undefined = undefined
       renderItems(
         <>
           <NavigationItem href="#a" isActive aria-current="location">
             A
           </NavigationItem>
-          <NavigationItem href="#b" isActive={false} aria-current="location">
+          <NavigationItem href="#b" isActive aria-current="true">
             B
           </NavigationItem>
-          <NavigationItem href="#c" isActive aria-current="true">
+          <NavigationItem href="#c" isActive aria-current={false}>
             C
           </NavigationItem>
-          <NavigationItem href="#d" isActive aria-current={false}>
+          <NavigationItem href="#d" isActive aria-current={notCurrent}>
             D
+          </NavigationItem>
+          <NavigationItem href="#e" isActive={false} aria-current="page">
+            E
+          </NavigationItem>
+          <NavigationItem href="#f" aria-current="page">
+            F
           </NavigationItem>
         </>,
         orientation
       )
       expect(screen.getByRole('link', { name: 'A' })).toHaveAttribute('aria-current', 'location')
-      expect(screen.getByRole('link', { name: 'B' })).not.toHaveAttribute('aria-current')
-      expect(screen.getByRole('link', { name: 'C' })).toHaveAttribute('aria-current', 'true')
+      expect(screen.getByRole('link', { name: 'B' })).toHaveAttribute('aria-current', 'true')
+      expect(screen.getByRole('link', { name: 'C' })).toHaveAttribute('aria-current', 'false')
+      // Clé écrite à undefined : elle l'emporte, aucun attribut.
       expect(screen.getByRole('link', { name: 'D' })).not.toHaveAttribute('aria-current')
+      // isActive={false} n'efface pas la valeur passée.
+      expect(screen.getByRole('link', { name: 'E' })).toHaveAttribute('aria-current', 'page')
+      expect(screen.getByRole('link', { name: 'F' })).toHaveAttribute('aria-current', 'page')
     }
   )
-
-  it('should pass aria-current through as before when isActive is not provided', () => {
-    renderItems(
-      <>
-        <NavigationItem href="#a" aria-current="page">
-          A
-        </NavigationItem>
-        <NavigationItem href="#b">B</NavigationItem>
-      </>
-    )
-    expect(screen.getByRole('link', { name: 'A' })).toHaveAttribute('aria-current', 'page')
-    expect(screen.getByRole('link', { name: 'B' })).not.toHaveAttribute('aria-current')
-  })
 })

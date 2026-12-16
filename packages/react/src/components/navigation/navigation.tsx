@@ -701,9 +701,10 @@ export interface NavigationItemProps extends React.AnchorHTMLAttributes<HTMLAnch
   /** Lien de la page (ou de la section) courante : soulignement bleu et `aria-current`. */
   isActive?: boolean
   /**
-   * Valeur d'`aria-current` posée quand `isActive` est vrai. Par défaut `"page"`.
-   * Un menu d'ancres de la même page prend `"location"` ; `false` n'en pose aucun.
-   * `isActive={false}` n'en pose aucun ; sans `isActive`, la valeur passée est transmise telle quelle.
+   * `aria-current` passé par le consommateur : il l'emporte toujours sur la valeur
+   * posée par `isActive` (`"page"`), y compris `undefined` ou `false` s'il est écrit.
+   * Un menu d'ancres de la même page passe `"location"` sur l'élément actif :
+   * `aria-current={actif ? 'location' : undefined}`.
    */
   'aria-current'?: React.AriaAttributes['aria-current']
   /**
@@ -718,28 +719,10 @@ export interface NavigationItemProps extends React.AnchorHTMLAttributes<HTMLAnch
 
 const NavigationItem = React.forwardRef<HTMLAnchorElement, NavigationItemProps>(
   (
-    {
-      className,
-      isActive,
-      href,
-      children,
-      icon,
-      iconPosition = 'start',
-      onClick,
-      'aria-current': ariaCurrentProp,
-      ...props
-    },
+    { className, isActive, href, children, icon, iconPosition = 'start', onClick, ...props },
     ref
   ) => {
     const { orientation, depth, panel, setOpenMenu } = React.useContext(NavigationContext)
-    // isActive absent : la valeur passée est transmise telle quelle (comportement historique).
-    // isActive vrai : valeur passée, « page » par défaut, rien si false. isActive faux : rien.
-    const ariaCurrent =
-      isActive === undefined
-        ? ariaCurrentProp
-        : isActive && ariaCurrentProp !== false && ariaCurrentProp !== 'false'
-          ? (ariaCurrentProp ?? 'page')
-          : undefined
     const isVertical = orientation === 'vertical'
 
     const content = (
@@ -764,7 +747,7 @@ const NavigationItem = React.forwardRef<HTMLAnchorElement, NavigationItemProps>(
           <RouterAnchor
             ref={ref}
             href={href}
-            aria-current={ariaCurrent}
+            aria-current={isActive ? 'page' : undefined}
             onClick={onClick}
             className={cn(
               'flex items-center gap-2 w-full h-full transition-colors no-underline',
@@ -794,7 +777,7 @@ const NavigationItem = React.forwardRef<HTMLAnchorElement, NavigationItemProps>(
         <RouterAnchor
           ref={ref}
           href={href}
-          aria-current={ariaCurrent}
+          aria-current={isActive ? 'page' : undefined}
           data-active={isActive || undefined}
           onClick={(event) => {
             onClick?.(event)
