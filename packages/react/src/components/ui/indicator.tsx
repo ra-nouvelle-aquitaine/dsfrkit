@@ -48,18 +48,23 @@ const indicatorVariants = cva(
         'beige-gris-galet':
           'bg-[var(--background-contrast-beige-gris-galet)] text-[var(--text-label-beige-gris-galet)]',
       },
-      // Pastilles chiffrées : centrées sur le coin haut droit de l'élément, qui ne reste
-      // couvert que d'un quart de pastille (un nombre ne masque plus l'icône ni le texte).
-      // Le point reste rentré dans le coin : sur un avatar rond, il touche le cercle.
       size: {
-        default: 'h-5 min-w-[1.25rem] px-1 text-xs top-0 right-0 translate-x-1/2 -translate-y-1/2',
-        sm: 'h-4 min-w-4 px-0.5 text-xs leading-4 top-0 right-0 translate-x-1/2 -translate-y-1/2',
+        default: 'h-5 min-w-[1.25rem] px-1 text-xs -top-1 -right-1',
+        sm: 'h-4 min-w-4 px-0.5 text-xs leading-4 -top-0.5 -right-0.5',
         dot: 'h-2.5 w-2.5 p-0 -top-0.5 -right-0.5',
+      },
+      // `inset` (défaut) : pastille posée sur le coin, rentrée dans l'élément.
+      // `corner` : pastille centrée sur le coin haut droit, dont elle déborde de moitié ;
+      // l'élément n'en est couvert que d'un quart (icône ou bouton à libellé).
+      placement: {
+        inset: '',
+        corner: 'top-0 right-0 translate-x-1/2 -translate-y-1/2',
       },
     },
     defaultVariants: {
       variant: 'default',
       size: 'default',
+      placement: 'inset',
     },
   }
 )
@@ -81,9 +86,10 @@ export interface IndicatorProps
  * Composant générique permettant d'ajouter une pastille (notification, badge numérique)
  * sur n'importe quel élément (souvent une icône).
  *
- * La pastille chiffrée est centrée sur le coin haut droit de l'élément enveloppé et en
- * déborde de moitié : prévoir un peu d'espace autour. Sur un bouton à libellé, envelopper
- * le bouton entier, pas son texte, pour que le nombre ne recouvre pas les lettres.
+ * Par défaut, la pastille est posée sur le coin, rentrée dans l'élément. `placement="corner"`
+ * la centre sur le coin haut droit : elle ne couvre plus qu'un quart de l'icône, mais déborde
+ * de moitié (prévoir de l'espace, et pas de parent `overflow-hidden` trop proche). Sur un
+ * bouton à libellé, envelopper le bouton entier, pas son texte.
  *
  * @example
  * ```tsx
@@ -93,7 +99,10 @@ export interface IndicatorProps
  * ```
  */
 const Indicator = React.forwardRef<HTMLSpanElement, IndicatorProps>(
-  ({ className, variant, size, count, max = 99, show = true, children, ...props }, ref) => {
+  (
+    { className, variant, size, placement, count, max = 99, show = true, children, ...props },
+    ref
+  ) => {
     if (!show) {
       return <>{children}</>
     }
@@ -103,7 +112,11 @@ const Indicator = React.forwardRef<HTMLSpanElement, IndicatorProps>(
     return (
       <span className="relative inline-flex">
         {children}
-        <span ref={ref} className={cn(indicatorVariants({ variant, size, className }))} {...props}>
+        <span
+          ref={ref}
+          className={cn(indicatorVariants({ variant, size, placement, className }))}
+          {...props}
+        >
           {size !== 'dot' && displayCount !== undefined ? displayCount : null}
         </span>
       </span>

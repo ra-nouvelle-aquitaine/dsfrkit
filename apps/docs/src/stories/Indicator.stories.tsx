@@ -32,7 +32,7 @@ const meta = {
 
 **Bonnes pratiques :**
 - \`Indicator\` enveloppe l'élément : \`<Indicator count={3}><Button … /></Indicator>\`. Sur un bouton à libellé, envelopper le bouton entier, jamais son texte : la pastille recouvrirait les lettres.
-- La pastille chiffrée est centrée sur le coin haut droit et en déborde de moitié : laisser un peu d'espace autour. Le point (\`size="dot"\`) reste rentré dans le coin, pour toucher le cercle d'un avatar.
+- Par défaut, la pastille est rentrée dans le coin de l'élément. \`placement="corner"\` la centre sur le coin haut droit : elle ne couvre plus qu'un quart d'une icône ou d'un bouton, mais déborde de moitié (laisser de l'espace, pas de parent \`overflow-hidden\` trop proche). Garder le défaut pour le point d'un avatar rond.
 - La pastille n'a pas de texte accessible : porter l'information dans le nom de l'élément (\`aria-label="Notifications, 3 non lues"\`).
 - \`show={count > 0}\` masque la pastille sans retirer l'élément ; \`max\` (99 par défaut) tronque l'affichage en « 99+ ».
 - \`variant\` : \`default\` (rouge), \`success\`, \`warning\`, \`info\` ou une couleur d'accentuation ; \`size\` : \`default\`, \`sm\`, \`dot\`.
@@ -56,6 +56,13 @@ const meta = {
       description: 'Permet de masquer ou afficher la pastille.',
       control: { type: 'boolean' },
       table: { type: { summary: 'boolean' }, defaultValue: { summary: 'true' } },
+    },
+    placement: {
+      description:
+        "Position de la pastille : 'inset' (rentrée dans le coin) ou 'corner' (centrée sur le coin, déborde de moitié).",
+      control: { type: 'select' },
+      options: ['inset', 'corner'],
+      table: { type: { summary: 'string' }, defaultValue: { summary: "'inset'" } },
     },
     size: {
       description: 'Taille de la pastille (default, sm, dot).',
@@ -207,10 +214,11 @@ export const OnAvatar: Story = {
   },
 }
 
-/** Sur un bouton à libellé : la pastille enveloppe le bouton, pas son texte. */
+/** Sur un bouton à libellé : la pastille enveloppe le bouton, pas son texte, centrée sur son coin. */
 export const OnButton: Story = {
   args: {
     count: 4,
+    placement: 'corner',
     'aria-hidden': true,
     children: (
       <Button variant="tertiary" aria-label="Messages, 4 non lus">

@@ -35,7 +35,7 @@ export function NotificationsPopover() {
         <TooltipTrigger asChild>
           <PopoverTrigger asChild>
             <Button variant="ghost" size="sm" aria-label={label}>
-              <Indicator count={notifications.length} aria-hidden="true">
+              <Indicator count={notifications.length} placement="corner" aria-hidden="true">
                 <RiNotification3LineIcon size={20} aria-hidden="true" />
               </Indicator>
             </Button>
