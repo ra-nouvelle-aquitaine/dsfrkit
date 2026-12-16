@@ -1,13 +1,98 @@
 <!doctype html>
-<html lang="fr">
+<html lang="fr" dir="ltr">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>DSFRKit - Documentation</title>
+    <title>DSFRKit – Composants React conformes au DSFR, accessibles RGAA</title>
+    <meta
+      name="description"
+      content="DSFRKit : composants React libres, accessibles (RGAA, WCAG 2.1 AA) et conformes au Système de Design de l'État (DSFR %DSFR_VERSION%). À la manière de shadcn/ui, la CLI copie leur code dans votre projet, personnalisable avec Tailwind CSS. Paquet npm également disponible."
+    />
+    <meta name="author" content="DSI de la Région académique Nouvelle-Aquitaine" />
+    <meta
+      name="keywords"
+      content="DSFR, React, Système de Design de l'État, composants accessibles, RGAA, WCAG, shadcn/ui, Tailwind CSS, Radix UI, TypeScript, CLI, design system, service public"
+    />
+    <link rel="canonical" href="https://ra-nouvelle-aquitaine.github.io/dsfrkit/" />
+
+    <link rel="icon" type="image/svg+xml" href="%BASE_URL%favicon.svg" />
+    <meta name="theme-color" content="#000091" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#161616" media="(prefers-color-scheme: dark)" />
+    <meta name="color-scheme" content="light dark" />
+
+    <!-- Documentation lisible par les assistants IA (https://llmstxt.org/) -->
+    <link rel="alternate" type="text/markdown" href="%BASE_URL%llms.txt" title="llms.txt" />
+
+    <!-- Open Graph et cartes de partage -->
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="fr_FR" />
+    <meta property="og:site_name" content="DSFRKit" />
+    <meta property="og:title" content="DSFRKit – Composants React conformes au DSFR" />
+    <meta
+      property="og:description"
+      content="Composants React accessibles et conformes au DSFR %DSFR_VERSION%, à la manière de shadcn/ui : votre code, personnalisable avec Tailwind CSS."
+    />
+    <meta property="og:url" content="https://ra-nouvelle-aquitaine.github.io/dsfrkit/" />
+    <meta
+      property="og:image"
+      content="https://ra-nouvelle-aquitaine.github.io/dsfrkit/og-image.png"
+    />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="DSFRKit, composants React conformes au Système de Design de l'État"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="DSFRKit – Composants React conformes au DSFR" />
+    <meta
+      name="twitter:description"
+      content="Composants React accessibles et conformes au DSFR %DSFR_VERSION%, à la manière de shadcn/ui : votre code, personnalisable avec Tailwind CSS."
+    />
+    <meta
+      name="twitter:image"
+      content="https://ra-nouvelle-aquitaine.github.io/dsfrkit/og-image.png"
+    />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "SoftwareSourceCode",
+        "name": "DSFRKit",
+        "alternateName": "@dsfrkit/react",
+        "description": "Bibliothèque de composants React accessibles et conformes au Système de Design de l'État (DSFR %DSFR_VERSION%), construite sur Radix UI et Tailwind CSS, à la manière de shadcn/ui.",
+        "url": "https://ra-nouvelle-aquitaine.github.io/dsfrkit/",
+        "codeRepository": "https://github.com/ra-nouvelle-aquitaine/dsfrkit",
+        "programmingLanguage": ["TypeScript", "React"],
+        "runtimePlatform": "Navigateur web",
+        "license": "https://spdx.org/licenses/etalab-2.0.html",
+        "inLanguage": "fr",
+        "keywords": "DSFR, React, Système de Design de l'État, composants accessibles, RGAA, shadcn/ui, Tailwind CSS, Radix UI",
+        "author": {
+          "@type": "GovernmentOrganization",
+          "name": "DSI de la Région académique Nouvelle-Aquitaine"
+        },
+        "image": "https://ra-nouvelle-aquitaine.github.io/dsfrkit/og-image.png"
+      }
+    </script>
   </head>
   <body>
     <div id="root"></div>
+    <noscript>
+      <h1>DSFRKit – Composants React conformes au Système de Design de l'État</h1>
+      <p>
+        DSFRKit est une bibliothèque libre de composants React accessibles (RGAA, WCAG 2.1 AA)
+        et conformes au DSFR %DSFR_VERSION%, construite sur Radix UI et Tailwind CSS, éditée par la DSI de
+        la Région académique Nouvelle-Aquitaine. Ce site a besoin de JavaScript pour s'afficher.
+      </p>
+      <ul>
+        <li><a href="https://github.com/ra-nouvelle-aquitaine/dsfrkit">Code source sur GitHub</a></li>
+        <li><a href="https://www.npmjs.com/package/@dsfrkit/react">Paquet @dsfrkit/react sur npm</a></li>
+        <li><a href="%BASE_URL%storybook/">Catalogue Storybook des composants</a></li>
+        <li><a href="%BASE_URL%llms.txt">Documentation pour les assistants IA (llms.txt)</a></li>
+      </ul>
+    </noscript>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

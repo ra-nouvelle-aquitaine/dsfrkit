@@ -1,217 +1,180 @@
-import { Box, ButtonGroup, ButtonGroupItem, Code, Heading, Text } from '@dsfrkit/react'
-import { Highlight, type Language, themes } from 'prism-react-renderer'
+import { Artwork, Box, ButtonGroup, ButtonGroupItem, Code, Heading, Text } from '@dsfrkit/react'
 import { useState } from 'react'
+import { CodeBlock } from './components/CodeBlock'
 
-const CodeBlock = ({ code, language = 'tsx' }: { code: string; language?: Language }) => (
-  <Box className="bg-background-contrast border border-border p-4 rounded-lg overflow-x-auto my-4 text-sm font-mono leading-relaxed">
-    <Highlight theme={themes.vsDark} code={code} language={language}>
-      {({ className, style, tokens, getLineProps, getTokenProps }: any) => (
-        <pre
-          className={className}
-          style={{ ...style, backgroundColor: 'transparent', margin: 0, padding: 0 }}
-        >
-          {tokens.map((line: any[], i: number) => (
-            <div key={i} {...getLineProps({ line })}>
-              {line.map((token: any, key: number) => (
-                <span key={key} {...getTokenProps({ token })} />
-              ))}
-            </div>
-          ))}
-        </pre>
-      )}
-    </Highlight>
-  </Box>
-)
+type PackageManager = 'npm' | 'pnpm' | 'yarn' | 'bun'
+
+const runner: Record<PackageManager, string> = {
+  npm: 'npx',
+  pnpm: 'pnpm dlx',
+  yarn: 'yarn dlx',
+  bun: 'bunx',
+}
+
+const globalCss = `/* src/index.css */
+@import '@dsfrkit/tokens/theme.css';
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground font-marianne antialiased;
+  }
+}`
+
+const usageExample = `import { Button } from "@/components/ui/button"
+
+export default function Page() {
+  return (
+    <Button variant="primary">
+      Soumettre
+    </Button>
+  )
+}`
+
+const providersExample = `// src/main.tsx ou src/App.tsx
+import { ThemeProvider, Toaster } from '@dsfrkit/react'
+
+function App() {
+  return (
+    <ThemeProvider defaultTheme="system">
+      <MyApp />
+      <Toaster />
+    </ThemeProvider>
+  )
+}`
+
+const principes = [
+  {
+    title: 'La CLI ou le paquet npm',
+    picto: 'document/document-download',
+    text: (
+      <>
+        La CLI copie le code des composants dans votre projet (
+        <Code variant="outline">src/components/ui</Code>)&nbsp;: vous en êtes propriétaire. Le
+        paquet <Code variant="outline">@dsfrkit/react</Code> reste idéal pour prototyper.
+      </>
+    ),
+  },
+  {
+    title: 'L’accessibilité avec Radix UI',
+    picto: 'accessibility/accessibility',
+    text: (
+      <>
+        Les composants complexes reposent sur les primitives Radix&nbsp;: motifs WAI-ARIA,
+        navigation au clavier native et gestion du focus, sans toucher au rendu.
+      </>
+    ),
+  },
+  {
+    title: 'Le style Tailwind et DSFR',
+    picto: 'digital/coding',
+    text: (
+      <>
+        Le preset <Code variant="outline">@dsfrkit/config</Code> traduit les tokens officiels du
+        DSFR en classes utilitaires qui suivent le thème clair ou sombre.
+      </>
+    ),
+  },
+]
+
+/** Étape numérotée de la mise en route : titre h4 et contenu. */
+function Step({
+  number,
+  title,
+  children,
+}: {
+  number: number
+  title: string
+  children: React.ReactNode
+}) {
+  return (
+    <li className="border-l-2 border-primary pl-6">
+      <Heading as="h4" className="mb-2">
+        <span className="text-primary">{number}.</span> {title}
+      </Heading>
+      {children}
+    </li>
+  )
+}
 
 export function InstallationGuide() {
-  const [pkgManager, setPkgManager] = useState<'npm' | 'pnpm' | 'yarn' | 'bun'>('npm')
+  const [pkgManager, setPkgManager] = useState<PackageManager>('npm')
+  const run = runner[pkgManager]
 
   return (
-    <Box className="space-y-12 mt-4">
-      {/* SECTION HAUTE : Architecture & Terminal interactif */}
-      <Box className="grid md:grid-cols-2 gap-8 items-start">
-        <Box className="space-y-6">
-          <Box>
-            <Heading as="h3" size="4" className="mb-2 flex items-center gap-2">
-              <Text as="span" className="text-primary font-bold">
-                1.
-              </Text>{' '}
-              Le choix de l'adoption (NPM ou CLI)
-            </Heading>
-            <Text className="text-foreground-muted mb-3">
-              <Text as="strong" className="font-bold text-foreground">
-                L'approche CLI (Recommandée façon Shadcn UI)
-              </Text>{' '}
-              : DSFRKit copie le code source des composants directement dans votre projet (ex:{' '}
-              <Code variant="outline">src/components/ui</Code>).{' '}
-              <Text as="strong" className="font-bold text-foreground">
-                Vous êtes propriétaire du code
-              </Text>{' '}
-              et pouvez le modifier librement selon vos besoins spécifiques métiers.
-            </Text>
-            <Text className="text-foreground-muted">
-              <Text as="strong" className="font-bold text-foreground">
-                L'approche Classique (Package NPM)
-              </Text>{' '}
-              : L'approche CLI{' '}
-              <Text as="strong" className="font-bold text-foreground">
-                n'est absolument pas obligatoire
-              </Text>{' '}
-              ! Vous pouvez très bien utiliser DSFRKit comme une dépendance traditionnelle et
-              importer directement les primitives depuis{' '}
-              <Code variant="outline">@dsfrkit/react</Code> pour prototyper extrêmement vite
-              (recommandé pour des tests ou des POCs courts).
-            </Text>
-          </Box>
-          <Box>
-            <Heading as="h3" size="4" className="mb-2 flex items-center gap-2">
-              <Text as="span" className="text-primary font-bold">
-                2.
-              </Text>{' '}
-              L'accessibilité avec Radix UI
-            </Heading>
-            <Text className="text-foreground-muted">
-              Tous nos composants complexes reposent sur les primitives Radix. Cela garantit une
-              conformité parfaite aux standards WAI-ARIA, une navigation au clavier native et une
-              excellente gestion du focus, sans perturber le rendu visuel.
-            </Text>
-          </Box>
-          <Box>
-            <Heading as="h3" size="4" className="mb-2 flex items-center gap-2">
-              <Text as="span" className="text-primary font-bold">
-                3.
-              </Text>{' '}
-              Le style Tailwind & DSFR
-            </Heading>
-            <Text className="text-foreground-muted">
-              Le design graphique est appliqué avec Tailwind CSS via notre plugin de configuration
-              dédié <Code variant="outline">@dsfrkit/config</Code>. Les classes utilitaires mappent
-              parfaitement avec les variables CSS et les tokens de design officiels du Système de
-              Design de l'État.
-            </Text>
-          </Box>
-        </Box>
+    <Box className="space-y-12">
+      {/* Les principes : trois cartes de même hauteur, textes de longueur comparable */}
+      <ul className="m-0 grid list-none gap-6 p-0 lg:grid-cols-3">
+        {principes.map((principe) => (
+          <li key={principe.title} className="flex">
+            <Box className="flex w-full flex-col border border-border bg-background-alt p-6">
+              <Artwork name={principe.picto} size={56} className="mb-4" />
+              <Heading as="h3" size="3" className="mb-2">
+                {principe.title}
+              </Heading>
+              <Text className="mb-0 text-foreground-muted">{principe.text}</Text>
+            </Box>
+          </li>
+        ))}
+      </ul>
 
-        {/* Le beau panel Terminal */}
-        <Box className="bg-background-contrast border border-border p-6 font-mono text-sm overflow-x-auto h-full rounded-lg shadow-sm">
-          <Box className="mb-6 flex justify-end">
-            <ButtonGroup
-              type="single"
-              value={pkgManager}
-              onValueChange={(v) => v && setPkgManager(v as 'npm' | 'pnpm' | 'yarn' | 'bun')}
-            >
-              <ButtonGroupItem value="npm">npm</ButtonGroupItem>
-              <ButtonGroupItem value="pnpm">pnpm</ButtonGroupItem>
-              <ButtonGroupItem value="yarn">yarn</ButtonGroupItem>
-              <ButtonGroupItem value="bun">bun</ButtonGroupItem>
-            </ButtonGroup>
-          </Box>
-          <Box className="mb-6 pb-6 border-b border-border">
-            <Heading as="h3" size="3" className="font-sans mb-4 text-foreground">
-              1. Initialisez votre projet (Tailwind/Tokens)
-            </Heading>
-            <Box className="flex items-center gap-2 text-foreground font-semibold">
-              <Text as="span" className="text-primary">
-                $
-              </Text>
-              {pkgManager === 'npm' && 'npx @dsfrkit/cli init'}
-              {pkgManager === 'pnpm' && 'pnpm dlx @dsfrkit/cli init'}
-              {pkgManager === 'yarn' && 'yarn dlx @dsfrkit/cli init'}
-              {pkgManager === 'bun' && 'bunx @dsfrkit/cli init'}
-            </Box>
-          </Box>
-          <Box className="mb-6 py-6 border-b border-border">
-            <Heading as="h3" size="3" className="font-sans mb-4 mt-8 text-foreground">
-              2. Ajoutez le composant de votre choix
-            </Heading>
-            <Box className="flex items-center gap-2 text-foreground font-semibold">
-              <Text as="span" className="text-primary">
-                $
-              </Text>
-              {pkgManager === 'npm' && 'npx @dsfrkit/cli add button alert'}
-              {pkgManager === 'pnpm' && 'pnpm dlx @dsfrkit/cli add button alert'}
-              {pkgManager === 'yarn' && 'yarn dlx @dsfrkit/cli add button alert'}
-              {pkgManager === 'bun' && 'bunx @dsfrkit/cli add button alert'}
-            </Box>
-          </Box>
-          <Box className="mb-6 py-6 border-b border-border">
-            <Heading as="h3" size="3" className="font-sans mb-4 text-foreground">
-              3. Configurez votre CSS global
-            </Heading>
-            <Box className="text-sm font-mono leading-relaxed overflow-x-auto">
-              <Highlight
-                theme={themes.vsDark}
-                language="css"
-                code={`/* src/index.css */\n@import '@dsfrkit/tokens/theme.css';\n@tailwind base;\n@tailwind components;\n@tailwind utilities;\n\n@layer base {\n  * {\n    @apply border-border;\n  }\n  body {\n    @apply bg-background text-foreground font-marianne antialiased;\n  }\n}`}
-              >
-                {({ className, style, tokens, getLineProps, getTokenProps }: any) => (
-                  <pre
-                    className={className}
-                    style={{ ...style, backgroundColor: 'transparent', margin: 0, padding: 0 }}
-                  >
-                    {tokens.map((line: any[], i: number) => (
-                      <div key={i} {...getLineProps({ line })}>
-                        {line.map((token: any, key: number) => (
-                          <span key={key} {...getTokenProps({ token })} />
-                        ))}
-                      </div>
-                    ))}
-                  </pre>
-                )}
-              </Highlight>
-            </Box>
-          </Box>
-
-          <Box className="pt-4">
-            <Heading as="h3" size="3" className="font-sans mb-4 text-foreground">
-              4. Importez et utilisez depuis votre propre dossier
-            </Heading>
-            <Box className="text-sm font-mono leading-relaxed overflow-x-auto">
-              <Highlight
-                theme={themes.vsDark}
-                language="tsx"
-                code={
-                  'import { Button } from "@/components/ui/button"\n\nexport default function Page() {\n  return (\n    <Button variant="primary">\n      Soumettre\n    </Button>\n  )\n}'
-                }
-              >
-                {({ className, style, tokens, getLineProps, getTokenProps }: any) => (
-                  <pre
-                    className={className}
-                    style={{ ...style, backgroundColor: 'transparent', margin: 0, padding: 0 }}
-                  >
-                    {tokens.map((line: any[], i: number) => (
-                      <div key={i} {...getLineProps({ line })}>
-                        {line.map((token: any, key: number) => (
-                          <span key={key} {...getTokenProps({ token })} />
-                        ))}
-                      </div>
-                    ))}
-                  </pre>
-                )}
-              </Highlight>
-            </Box>
-          </Box>
+      {/* Mise en route avec la CLI */}
+      <Box>
+        <Box className="mb-6 flex flex-wrap items-center justify-between gap-4">
+          <Heading as="h3" className="mb-0">
+            Mise en route avec la CLI
+          </Heading>
+          <ButtonGroup
+            type="single"
+            value={pkgManager}
+            onValueChange={(v) => v && setPkgManager(v as PackageManager)}
+            aria-label="Gestionnaire de paquets"
+          >
+            <ButtonGroupItem value="npm">npm</ButtonGroupItem>
+            <ButtonGroupItem value="pnpm">pnpm</ButtonGroupItem>
+            <ButtonGroupItem value="yarn">yarn</ButtonGroupItem>
+            <ButtonGroupItem value="bun">bun</ButtonGroupItem>
+          </ButtonGroup>
         </Box>
+        <ol className="m-0 list-none space-y-8 p-0">
+          <Step number={1} title="Initialisez votre projet (Tailwind et tokens)">
+            <CodeBlock language="bash" title="Terminal" code={`${run} @dsfrkit/cli init`} />
+          </Step>
+          <Step number={2} title="Ajoutez le composant de votre choix">
+            <CodeBlock
+              language="bash"
+              title="Terminal"
+              code={`${run} @dsfrkit/cli add button alert`}
+            />
+          </Step>
+          <Step number={3} title="Configurez votre CSS global">
+            <CodeBlock language="css" title="src/index.css" code={globalCss} />
+          </Step>
+          <Step number={4} title="Importez et utilisez depuis votre propre dossier">
+            <CodeBlock language="tsx" title="src/pages/Page.tsx" code={usageExample} />
+          </Step>
+        </ol>
       </Box>
 
-      {/* SECTION BASSE : Fichiers manquants (Provider) */}
-      <Box className="space-y-6 pt-8 border-t border-border">
-        <Heading as="h3" size="4">
-          Dernière étape : Ajouter les fournisseurs
-        </Heading>
-        <Text className="text-foreground-muted">
+      {/* Fournisseurs */}
+      <Box className="border-t border-border pt-8">
+        <Heading as="h3">Dernière étape&nbsp;: ajouter les fournisseurs</Heading>
+        <Text className="mb-4 text-foreground-muted">
           Puisque DSFRKit délègue l'exécution à Tailwind et Radix, un seul point d'entrée contextuel
-          est nécessaire au sommet de votre arbre React pour synchroniser les thèmes (Clair/Sombre)
-          du DSFR.
+          est nécessaire au sommet de votre arbre React pour synchroniser les thèmes (clair et
+          sombre) du DSFR.
         </Text>
         <Text className="text-foreground-muted">
           Si l'application affiche des notifications éphémères, montez aussi <Code>Toaster</Code>{' '}
-          une seule fois à cet endroit : <Code>toast()</Code> et <Code>useToast()</Code> ne font
-          qu'ajouter la notification à une file, et rien ne s'affiche sans lui.
+          une seule fois à cet endroit&nbsp;: <Code>toast()</Code> et <Code>useToast()</Code> ne
+          font qu'ajouter la notification à une file, et rien ne s'affiche sans lui.
         </Text>
-        <CodeBlock
-          code={`// src/main.tsx ou src/App.tsx\nimport { ThemeProvider, Toaster } from '@dsfrkit/react'\n\nfunction App() {\n  return (\n    <ThemeProvider defaultTheme="system">\n      <MyApp />\n      <Toaster />\n    </ThemeProvider>\n  )\n}`}
-        />
+        <CodeBlock title="src/main.tsx" code={providersExample} />
       </Box>
     </Box>
   )
@@ -219,69 +182,168 @@ export function InstallationGuide() {
 
 export function RoutingGuide() {
   return (
-    <Box className="space-y-6 mt-4">
-      <Heading as="h3" size="4">
-        RouterProvider (Recommandé)
-      </Heading>
-      <Text className="text-foreground-muted mb-4 block">
+    <Box className="space-y-4">
+      <Heading as="h3">RouterProvider (recommandé)</Heading>
+      <Text className="text-foreground-muted">
         Pour un confort de développement maximal et éviter de répéter des balises, enregistrez votre
-        librairie de routage de façon globale directement dans l'arbre React à la racine ! Tous les
-        composants DSFRKit qui portent une adresse interne s'y branchent alors seuls :{' '}
+        bibliothèque de routage de façon globale, directement à la racine de l'arbre React. Tous les
+        composants DSFRKit qui portent une adresse interne s'y branchent alors seuls&nbsp;:{' '}
         <Code>Link</Code>, <Code>NavLink</Code>, <Code>BreadcrumbLink</Code>,{' '}
         <Code>Pagination</Code>, <Code>Tag</Code>, <Code>Tile</Code>, <Code>HeaderBrand</Code>, les
         liens du <Code>Footer</Code>, <Code>NavigationItem</Code> (menus et méga-menus compris),{' '}
         <Code>Summary</Code>, le lien de <Code>Notice</Code> et <Code>Translate</Code>.
       </Text>
-      <Text className="text-foreground-muted mb-4 block">
-        Restent confiées au navigateur les adresses que le routeur ne sait pas suivre : URL absolue,
-        protocole (<Code>mailto:</Code>, <Code>tel:</Code>), ancre de fragment, et tout lien portant
-        un <Code>target</Code>. Les liens d'évitement (<Code>SkipLinks</Code>) visent une ancre du
-        document courant : ils restent natifs eux aussi.
+      <Text className="text-foreground-muted">
+        Restent confiées au navigateur les adresses que le routeur ne sait pas suivre&nbsp;: URL
+        absolue, protocole (<Code>mailto:</Code>, <Code>tel:</Code>), ancre de fragment, et tout
+        lien portant un <Code>target</Code>. Les liens d'évitement (<Code>SkipLinks</Code>) visent
+        une ancre du document courant&nbsp;: ils restent natifs eux aussi.
       </Text>
 
-      <Heading as="h4" size="3" className="mt-6">
-        Exemple 1 : React Router
+      <Heading as="h4" className="mb-2 pt-4">
+        Exemple 1&nbsp;: React Router
       </Heading>
-      <Text className="text-foreground-muted text-sm block">
-        Fournissez le convertisseur <Code>linkPropsAdapter</Code> pour mapper la prop interne{' '}
+      <Text className="text-foreground-muted">
+        Fournissez le convertisseur <Code>linkPropsAdapter</Code> pour traduire la prop interne{' '}
         <Code>href</Code> en <Code>to</Code>.
       </Text>
       <CodeBlock
+        title="src/App.tsx"
         code={`import { RouterProvider, ThemeProvider } from '@dsfrkit/react'\nimport { Link as RouterLink } from 'react-router-dom'\n\nfunction App() {\n  return (\n    <RouterProvider\n      Link={RouterLink}\n      linkPropsAdapter={({ href, ...rest }) => ({ to: href, ...rest })}\n    >\n      <ThemeProvider>\n        <MyApp />\n      </ThemeProvider>\n    </RouterProvider>\n  )\n}`}
       />
 
-      <Heading as="h4" size="3" className="mt-6">
-        Exemple 2 : TanStack Router
+      <Heading as="h4" className="mb-2 pt-4">
+        Exemple 2&nbsp;: TanStack Router
       </Heading>
       <CodeBlock
+        title="src/App.tsx"
         code={`import { RouterProvider as DSFRRouterProvider } from '@dsfrkit/react'\nimport { Link as TanStackLink } from '@tanstack/react-router'\n\nfunction App() {\n  return (\n    <DSFRRouterProvider\n      Link={TanStackLink}\n      linkPropsAdapter={({ href, ...rest }) => ({ to: href, ...rest })}\n    >\n      {/* ... */}\n    </DSFRRouterProvider>\n  )\n}`}
       />
 
-      <Heading as="h4" size="3" className="mt-6">
-        Exemple 3 : Next.js
+      <Heading as="h4" className="mb-2 pt-4">
+        Exemple 3&nbsp;: Next.js
       </Heading>
-      <Text className="text-foreground-muted text-sm block">
-        Next.js utilise la prop <Code>href</Code> par défaut, vous n'avez donc pas besoin
+      <Text className="text-foreground-muted">
+        Next.js utilise la prop <Code>href</Code> par défaut&nbsp;: vous n'avez donc pas besoin
         d'adaptateur.
       </Text>
       <CodeBlock
+        title="app/providers.tsx"
         code={`'use client'\nimport { RouterProvider } from '@dsfrkit/react'\nimport NextLink from 'next/link'\n\nexport function Providers({ children }) {\n  return (\n    <RouterProvider Link={NextLink}>\n      {/* ... */}\n    </RouterProvider>\n  )\n}`}
       />
 
-      <Heading as="h3" size="4" className="mt-8">
-        Alternative locale : Pattern{' '}
-        <Text as="span" className="font-mono text-primary">
-          asChild
-        </Text>
+      <Heading as="h3" className="pt-8">
+        Alternative locale&nbsp;: le motif <Code>asChild</Code>
       </Heading>
-      <Text className="text-foreground-muted block">
+      <Text className="text-foreground-muted">
         Si vous ne souhaitez pas de configuration globale, les composants <Code>Link</Code>,{' '}
         <Code>NavLink</Code>, <Code>BreadcrumbLink</Code> et <Code>Pagination</Code> acceptent la
-        prop <Code>asChild</Code> qui délègue le rendu explicitement au composant enfant :
+        prop <Code>asChild</Code>, qui délègue explicitement le rendu au composant enfant&nbsp;:
       </Text>
       <CodeBlock
         code={`import { Link } from '@dsfrkit/react'\nimport { Link as RouterLink } from 'react-router-dom'\n\n<Link asChild>\n  <RouterLink to="/about">À propos</RouterLink>\n</Link>`}
       />
+    </Box>
+  )
+}
+
+const installCommands: Record<PackageManager, string> = {
+  npm: `# Preset Tailwind et thème (variables CSS et polices)
+npm install -D @dsfrkit/config tailwindcss@3
+npm install @dsfrkit/tokens
+
+# Tous les composants et les icônes
+npm install @dsfrkit/react @dsfrkit/icons`,
+  pnpm: `# Preset Tailwind et thème (variables CSS et polices)
+pnpm add -D @dsfrkit/config tailwindcss@3
+pnpm add @dsfrkit/tokens
+
+# Tous les composants et les icônes
+pnpm add @dsfrkit/react @dsfrkit/icons`,
+  yarn: `# Preset Tailwind et thème (variables CSS et polices)
+yarn add -D @dsfrkit/config tailwindcss@3
+yarn add @dsfrkit/tokens
+
+# Tous les composants et les icônes
+yarn add @dsfrkit/react @dsfrkit/icons`,
+  bun: `# Preset Tailwind et thème (variables CSS et polices)
+bun add -d @dsfrkit/config tailwindcss@3
+bun add @dsfrkit/tokens
+
+# Tous les composants et les icônes
+bun add @dsfrkit/react @dsfrkit/icons`,
+}
+
+const tailwindConfig = `// tailwind.config.js
+import dsfrPreset from '@dsfrkit/config'
+
+export default {
+  presets: [dsfrPreset],
+  content: [
+    './src/**/*.{js,ts,jsx,tsx}',
+    // Sans cette ligne, les composants perdent leurs styles
+    './node_modules/@dsfrkit/react/dist/**/*.{js,mjs}',
+  ],
+}`
+
+const npmUsage = `import { Alert, Button } from '@dsfrkit/react'
+
+export function Confirmation() {
+  return (
+    <>
+      <Alert variant="success" title="Demande envoyée">
+        Vous recevrez une réponse sous 15 jours.
+      </Alert>
+      <Button type="button" variant="secondary">
+        Revenir au tableau de bord
+      </Button>
+    </>
+  )
+}`
+
+export function NpmGuide() {
+  const [pkgManager, setPkgManager] = useState<PackageManager>('npm')
+
+  return (
+    <Box className="space-y-4">
+      <Box className="flex flex-wrap items-center justify-between gap-4">
+        <Heading as="h3" className="mb-0">
+          Installer les paquets
+        </Heading>
+        <ButtonGroup
+          type="single"
+          value={pkgManager}
+          onValueChange={(v) => v && setPkgManager(v as PackageManager)}
+          aria-label="Gestionnaire de paquets"
+        >
+          <ButtonGroupItem value="npm">npm</ButtonGroupItem>
+          <ButtonGroupItem value="pnpm">pnpm</ButtonGroupItem>
+          <ButtonGroupItem value="yarn">yarn</ButtonGroupItem>
+          <ButtonGroupItem value="bun">bun</ButtonGroupItem>
+        </ButtonGroup>
+      </Box>
+      <Text className="text-foreground-muted">
+        Les composants s'importent depuis <Code>@dsfrkit/react</Code>, sans copier de code dans le
+        projet. Les deux approches se combinent&nbsp;: la CLI pour les composants à adapter, le
+        paquet pour tous les autres.
+      </Text>
+      <CodeBlock language="bash" title="Terminal" code={installCommands[pkgManager]} />
+
+      <Heading as="h3" className="pt-4">
+        Configurer Tailwind et le CSS global
+      </Heading>
+      <CodeBlock language="javascript" title="tailwind.config.js" code={tailwindConfig} />
+      <CodeBlock language="css" title="src/index.css" code={globalCss} />
+
+      <Heading as="h3" className="pt-4">
+        Utiliser les composants
+      </Heading>
+      <Text className="text-foreground-muted">
+        Montez les fournisseurs (<Code>ThemeProvider</Code>, <Code>Toaster</Code>) comme indiqué
+        dans l'onglet «&nbsp;Installation et mise en route&nbsp;», puis importez les composants là
+        où vous en avez besoin&nbsp;:
+      </Text>
+      <CodeBlock title="src/pages/Confirmation.tsx" code={npmUsage} />
     </Box>
   )
 }

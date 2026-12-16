@@ -1,27 +1,34 @@
-import { ExternalLinkIcon } from '@dsfrkit/icons'
 import {
-  Alert,
+  RiArrowRightLineIcon,
+  RiBookOpenLineIcon,
+  RiGithubLineIcon,
+  RiNpmjsLineIcon,
+  RiRouteLineIcon,
+  RiTerminalBoxLineIcon,
+  RiWindowLineIcon,
+} from '@dsfrkit/icons'
+import {
+  Artwork,
   Badge,
   Box,
   Button,
-  Card,
-  CardContent,
-  CardDescription,
-  CardTitle,
+  Callout,
   Container,
   Footer,
   FooterBody,
   FooterBottom,
   FooterBrand,
   FooterContent,
+  FooterLegalLinks,
   Header,
   HeaderActions,
   HeaderBody,
+  HeaderBrand,
   HeaderNav,
   Heading,
-  Link,
+  Navigation,
   NavigationItem,
-  Section,
+  SkipLinks,
   Tabs,
   TabsContent,
   TabsList,
@@ -29,393 +36,574 @@ import {
   Text,
   ThemeProvider,
   ThemeToggle,
+  Tile,
+  TileGrid,
+  Toaster,
 } from '@dsfrkit/react'
-import { useEffect, useState } from 'react'
-
-import pkg from '../../../packages/react/package.json'
+import { useEffect, useRef, useState } from 'react'
+import { AiSection } from './components/AiSection'
+import { ComponentPreview } from './components/ComponentPreview'
 import { DSFRKitLogo } from './components/DSFRKitLogo'
-import { InstallationGuide, RoutingGuide } from './Guides'
+import { HeroShowcase } from './components/HeroShowcase'
+import { IconLink } from './components/IconLink'
+import { CountUp, useScrollReveal } from './components/motion'
+import { VotreCode } from './components/VotreCode'
+import { InstallationGuide, NpmGuide, RoutingGuide } from './Guides'
 
-function AppContent() {
-  const isDev = import.meta.env.DEV
-  const [storybookUrl] = useState(isDev ? 'http://localhost:6006' : './storybook/')
-  const exampleUrl = isDev ? 'http://localhost:5173' : './example/'
-  const [activeSection, setActiveSection] = useState<string>('')
+/** Version publiée de @dsfrkit/react, lue à la compilation (voir vite.config.ts). */
+declare const __DSFRKIT_VERSION__: string
+/** Nombre de fiches `llms/<module>.md`, compté à la compilation. */
+declare const __DSFRKIT_MODULES__: number
+/** Version du DSFR suivie par la bibliothèque, lue à la compilation. */
+declare const __DSFR_VERSION__: string
+
+const VERSION = __DSFRKIT_VERSION__
+const BASE = import.meta.env.BASE_URL
+const isDev = import.meta.env.DEV
+
+const links = {
+  storybook: isDev ? 'http://localhost:6006' : `${BASE}storybook/`,
+  example: isDev ? 'http://localhost:5173' : `${BASE}example/`,
+  github: 'https://github.com/ra-nouvelle-aquitaine/dsfrkit',
+  npm: 'https://www.npmjs.com/package/@dsfrkit/react',
+  changelog:
+    'https://github.com/ra-nouvelle-aquitaine/dsfrkit/blob/main/packages/react/CHANGELOG.md',
+  dsfr: 'https://www.systeme-de-design.gouv.fr/',
+}
+
+/**
+ * Bloc-marque neutre, sans Marianne : logo DSFRKit, nom en taille de titre et
+ * sous-titre dessous. Tout le bloc est le lien vers l'accueil.
+ */
+function Brand({ size = 'md' }: { size?: 'md' | 'lg' }) {
+  const lg = size === 'lg'
+  return (
+    <span className="brand flex items-center gap-3 md:gap-4">
+      <DSFRKitLogo
+        animated
+        className={lg ? 'h-16 w-16 md:h-20 md:w-20' : 'h-11 w-11 md:h-14 md:w-14'}
+      />
+      <span className="flex flex-col">
+        <span
+          className={
+            lg
+              ? 'text-h3 font-bold leading-none text-foreground-title md:text-h3-desktop'
+              : 'text-h4 font-bold leading-none text-foreground-title md:text-h4-desktop'
+          }
+        >
+          DSFR<span className="text-primary">Kit</span>
+        </span>
+        <span className="mt-1 hidden text-sm font-normal text-foreground-muted sm:block">
+          Composants React conformes au DSFR
+        </span>
+      </span>
+    </span>
+  )
+}
+
+const atouts = [
+  {
+    title: 'Accessible dès la conception',
+    description:
+      'Primitives Radix UI : clavier, focus et motifs WAI-ARIA, pour viser le RGAA 4.1 et le niveau AA du WCAG 2.1.',
+    picto: 'accessibility/accessibility',
+  },
+  {
+    title: `Conforme au DSFR ${__DSFR_VERSION__}`,
+    description:
+      'Couleurs, typographie Marianne, espacements et composants officiels : en-tête, pied de page, formulaires, tableaux.',
+    picto: 'buildings/city-hall',
+  },
+  {
+    title: 'Tailwind CSS et tokens',
+    description:
+      'Le preset @dsfrkit/config expose les variables du DSFR en classes sémantiques qui suivent le thème.',
+    picto: 'digital/coding',
+  },
+  {
+    title: 'Thème sombre natif',
+    description:
+      'ThemeProvider bascule entre clair, sombre et préférence du système, sans une ligne de CSS en plus.',
+    picto: 'environment/moon',
+  },
+  {
+    title: 'Deux façons de l’adopter',
+    description:
+      'Le paquet npm @dsfrkit/react, ou la CLI qui copie le code des composants dans votre projet.',
+    picto: 'document/document-download',
+  },
+  {
+    title: 'Prêt pour les assistants IA',
+    description:
+      'Un fichier llms.txt et une fiche par composant, générés depuis le code, pour que l’assistant écrive des écrans conformes.',
+    picto: 'digital/innovation',
+  },
+].map((atout) => ({ ...atout, description: atout.description.replace(/ ([:;!?])/g, ' $1') }))
+
+/** Chiffres clés de « Pourquoi DSFRKit », animés à leur arrivée à l'écran. */
+const chiffres = [
+  { value: __DSFRKIT_MODULES__, label: 'modules documentés, une fiche chacun' },
+  { value: 89, label: 'pictogrammes officiels du DSFR' },
+  { value: 2, label: 'thèmes, clair et sombre' },
+].filter((chiffre) => chiffre.value > 0)
+
+/**
+ * En-tête compact au défilement, sans toucher à la bibliothèque.
+ *
+ * À partir de `lg`, l'en-tête est collant avec un `top` négatif égal à la
+ * hauteur de sa rangée de marque : celle-ci défile normalement et seule la
+ * barre de navigation (≈ 56 px) reste en haut. Le logo réduit qui apparaît
+ * alors dans cette barre occupe une place réservée dès le départ (retrait
+ * gauche du menu) : aucun lien ne bouge. Sous `lg`, l'en-tête entier (marque
+ * et bouton du menu) reste collant.
+ *
+ * Expose aussi `--docs-header-h`, la hauteur réellement collée, pour que les
+ * ancres des sections ne passent pas dessous.
+ */
+function useCompactHeader() {
+  const ref = useRef<HTMLElement>(null)
+  const [compact, setCompact] = useState(false)
 
   useEffect(() => {
-    // Smooth scroll for anchor links
-    document.documentElement.style.scrollBehavior = 'smooth'
+    const header = ref.current
+    if (!header) return
+    const brandRow = header.querySelector<HTMLElement>(':scope > div > div')
+    const desktop = window.matchMedia('(min-width: 992px)')
+    let brandHeight = 0
+    let frame = 0
 
-    // Intersection Observer for Scroll Spy
-    const observers: IntersectionObserver[] = []
-    const sections = ['features', 'guides', 'components']
-
-    for (const id of sections) {
-      const element = document.getElementById(id)
-      if (element) {
-        const observer = new IntersectionObserver(
-          (entries) => {
-            for (const entry of entries) {
-              if (entry.isIntersecting) {
-                setActiveSection(id)
-              }
-            }
-          },
-          { rootMargin: '-100px 0px -80% 0px' } // Trigger when section is near the top
-        )
-        observer.observe(element)
-        observers.push(observer)
-      }
+    const measure = () => {
+      brandHeight = brandRow?.offsetHeight ?? 0
+      const root = document.documentElement.style
+      root.setProperty('--docs-brand-h', `${brandHeight}px`)
+      root.setProperty(
+        '--docs-header-h',
+        `${desktop.matches ? header.offsetHeight - brandHeight : header.offsetHeight}px`
+      )
+      onScroll()
+    }
+    const onScroll = () => {
+      cancelAnimationFrame(frame)
+      frame = requestAnimationFrame(() =>
+        setCompact(desktop.matches && window.scrollY >= brandHeight - 1)
+      )
     }
 
+    measure()
+    const observer = new ResizeObserver(measure)
+    observer.observe(header)
+    window.addEventListener('scroll', onScroll, { passive: true })
+    desktop.addEventListener('change', measure)
     return () => {
-      document.documentElement.style.scrollBehavior = 'auto'
-      for (const obs of observers) obs.disconnect()
+      observer.disconnect()
+      window.removeEventListener('scroll', onScroll)
+      desktop.removeEventListener('change', measure)
+      cancelAnimationFrame(frame)
     }
   }, [])
 
-  const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, id: string) => {
-    e.preventDefault()
-    const element = document.getElementById(id)
-    if (element) {
-      const headerOffset = 100 // Adjust based on header height
-      const elementPosition = element.getBoundingClientRect().top
-      const offsetPosition = elementPosition + window.pageYOffset - headerOffset
+  return { ref, compact }
+}
 
-      window.scrollTo({
-        top: offsetPosition,
-        behavior: 'smooth',
-      })
+/** Sections du menu principal, dans l'ordre de la page. */
+const sections = [
+  { id: 'pourquoi', label: 'Pourquoi DSFRKit' },
+  { id: 'votre-code', label: 'Votre code' },
+  { id: 'demarrer', label: 'Démarrer' },
+  { id: 'ia', label: 'Avec une IA' },
+  { id: 'apercu', label: 'Aperçu' },
+  { id: 'exemples', label: 'Exemples' },
+]
+
+/**
+ * Suivi de défilement : la section active est la dernière dont le haut a
+ * passé une ligne située juste sous l'en-tête collant (un tiers de la fenêtre).
+ * Aucune dans le bandeau d'accueil, la dernière en bas de page. Recalculé au
+ * défilement (une fois par image), au redimensionnement et au changement
+ * d'ancre.
+ */
+function useActiveSection() {
+  const [active, setActive] = useState<string | null>(null)
+
+  useEffect(() => {
+    let frame = 0
+    const compute = () => {
+      const headerH =
+        Number.parseFloat(
+          getComputedStyle(document.documentElement).getPropertyValue('--docs-header-h')
+        ) || 0
+      const line = headerH + window.innerHeight * 0.33
+      let current: string | null = null
+      for (const { id } of sections) {
+        const el = document.getElementById(id)
+        if (el && el.getBoundingClientRect().top <= line) current = id
+      }
+      const atBottom =
+        window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2
+      if (atBottom && current) current = sections[sections.length - 1].id
+      setActive(current)
     }
-  }
+    const schedule = () => {
+      cancelAnimationFrame(frame)
+      frame = requestAnimationFrame(compute)
+    }
+    compute()
+    window.addEventListener('scroll', schedule, { passive: true })
+    window.addEventListener('resize', schedule)
+    window.addEventListener('hashchange', schedule)
+    return () => {
+      window.removeEventListener('scroll', schedule)
+      window.removeEventListener('resize', schedule)
+      window.removeEventListener('hashchange', schedule)
+      cancelAnimationFrame(frame)
+    }
+  }, [])
+
+  return active
+}
+
+function AppContent() {
+  useScrollReveal()
+  const { ref: headerRef, compact } = useCompactHeader()
+  const active = useActiveSection()
 
   return (
-    <Box className="min-h-screen bg-background text-foreground">
-      {/* Header DSFR */}
+    <Box className="docs-site flex min-h-screen flex-col">
+      <SkipLinks />
+
+      {/* En-tête collant et compact au défilement, sous les superpositions (z-50). */}
       <Header
-        size="xl"
-        className="sticky top-0 z-50 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60 border-b border-border transition-all"
+        ref={headerRef}
+        data-compact={compact || undefined}
+        className="docs-header sticky top-0 z-40 lg:top-[calc(-1*var(--docs-brand-h,0px))]"
       >
         <HeaderBody>
-          <div className="flex items-center gap-4 lg:gap-8">
-            <Box className="hidden sm:flex items-center gap-2">
-              <DSFRKitLogo iconOnly={false} className="h-16 w-auto !p-0 !m-0" />
-              <Badge variant="info">
-                <span className="lowercase">v</span>
-                {pkg.version}
-              </Badge>
-            </Box>
-            <Box className="flex sm:hidden items-center">
-              <DSFRKitLogo iconOnly className="h-8 w-auto !p-0 !m-0" />
-            </Box>
-          </div>
-          <HeaderNav>
-            <NavigationItem
-              onClick={(e) => handleNavClick(e, 'features')}
-              isActive={activeSection === 'features'}
-              href="#features"
-            >
-              Fonctionnalités
-            </NavigationItem>
-            <NavigationItem
-              href="guides"
-              onClick={(e) => handleNavClick(e, 'guides')}
-              isActive={activeSection === 'guides'}
-            >
-              Installation
-            </NavigationItem>
-            <NavigationItem
-              href="#components"
-              onClick={(e) => handleNavClick(e, 'components')}
-              isActive={activeSection === 'components'}
-            >
-              Composants
-            </NavigationItem>
-            <NavigationItem
-              href={storybookUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              icon={<ExternalLinkIcon className="w-4 h-4 opacity-70" aria-hidden="true" />}
-              iconPosition="end"
-            >
-              Storybook
-            </NavigationItem>
-            <NavigationItem
-              href={exampleUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              icon={<ExternalLinkIcon className="w-4 h-4 opacity-70" aria-hidden="true" />}
-              iconPosition="end"
-            >
-              Exemple
-            </NavigationItem>
-          </HeaderNav>
-          <HeaderActions>
-            <ThemeToggle iconOnly variant="ghost" />
+          <HeaderBrand logo={<Brand />} href={BASE} />
+          {/* Accès rapides : sous lg, le bouton de thème passe dans le menu burger */}
+          <HeaderActions className="hidden lg:flex">
+            <Button asChild variant="tertiary" size="sm" icon={<RiBookOpenLineIcon />}>
+              <a href={links.storybook}>Storybook</a>
+            </Button>
+            <Button asChild variant="tertiary" size="sm" icon={<RiGithubLineIcon />}>
+              <a href={links.github}>GitHub</a>
+            </Button>
+            <ThemeToggle iconOnly variant="tertiary" size="sm" />
           </HeaderActions>
+          <HeaderNav>
+            {/* Retrait gauche à partir de lg : place réservée au logo réduit. */}
+            <Navigation aria-label="Menu principal" className="lg:pl-16">
+              {sections.map((section) => (
+                <NavigationItem
+                  key={section.id}
+                  href={`#${section.id}`}
+                  isActive={active === section.id}
+                  // Ancre de la même page : « location » plutôt que le « page » posé par isActive.
+                  aria-current={active === section.id ? 'location' : undefined}
+                >
+                  {section.label}
+                </NavigationItem>
+              ))}
+            </Navigation>
+            <Box className="flex flex-wrap gap-4 border-t border-border py-4 lg:hidden">
+              <Button asChild variant="tertiary" size="sm" icon={<RiBookOpenLineIcon />}>
+                <a href={links.storybook}>Storybook</a>
+              </Button>
+              <ThemeToggle variant="tertiary" size="sm" />
+              <Button asChild variant="tertiary" size="sm" icon={<RiGithubLineIcon />}>
+                <a href={links.github}>GitHub</a>
+              </Button>
+            </Box>
+          </HeaderNav>
         </HeaderBody>
+        {/* Logo réduit de la barre compacte, posé dans la place réservée du menu. */}
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 hidden h-[var(--docs-header-h)] lg:block">
+          <div className="fr-container flex h-full items-center">
+            <button
+              type="button"
+              onClick={() => {
+                window.scrollTo({ top: 0 })
+                document.getElementById('main-content')?.focus({ preventScroll: true })
+              }}
+              tabIndex={compact ? 0 : -1}
+              aria-hidden={!compact}
+              className="docs-mini-logo brand pointer-events-auto -ml-1 p-1"
+            >
+              <DSFRKitLogo animated className="h-10 w-10" />
+              <span className="sr-only">DSFRKit, revenir en haut de la page</span>
+            </button>
+          </div>
+        </div>
       </Header>
 
-      {/* Hero Section */}
-      <Section className="bg-background-alt py-12">
-        <Container size="xl">
-          <Box className="max-w-3xl">
-            <Heading as="h1" size="6" className="font-bold mb-4 text-foreground">
-              Construisez des interfaces conformes au DSFR
-            </Heading>
-            <Text className="text-lg text-foreground-muted mb-6">
-              DSFRKit est une bibliothèque de composants React qui implémente le{' '}
-              <Link href="https://www.systeme-de-design.gouv.fr/" external showExternalIcon>
-                Système de Design de l'État français (DSFR)
-              </Link>
-              . Elle utilise Radix UI pour l'accessibilité et Tailwind CSS pour le styling.
-            </Text>
-            <Box className="flex flex-wrap gap-4">
-              <Button
-                variant="primary"
-                size="lg"
-                onClick={() => window.open(storybookUrl, '_blank')}
-                className="flex items-center gap-2"
+      <main id="main-content" tabIndex={-1} className="flex-1 outline-none">
+        {/* Bandeau d'introduction : promesse, actions, et une vraie interface DSFRKit */}
+        <section className="overflow-hidden bg-background-alt-blue-france">
+          <Container className="grid items-center gap-12 py-16 lg:grid-cols-12 lg:py-24">
+            <Box className="lg:col-span-6">
+              <Badge variant="info" noIcon className="hero-in mb-6">
+                Version {VERSION} · DSFR {__DSFR_VERSION__}
+              </Badge>
+              <Heading
+                as="h1"
+                className="hero-in mb-6 text-4xl leading-tight md:text-5xl md:leading-tight"
               >
-                📚 Voir tous les composants (Storybook){' '}
-                <ExternalLinkIcon className="w-4 h-4" aria-hidden="true" />
-              </Button>
-              <Button
-                variant="secondary"
-                size="lg"
-                onClick={() =>
-                  window.open('https://github.com/ra-nouvelle-aquitaine/dsfrkit', '_blank')
-                }
-                className="flex items-center gap-2"
-              >
-                GitHub <ExternalLinkIcon className="w-4 h-4" aria-hidden="true" />
-              </Button>
+                Le DSFR, moderne et prêt à l’emploi pour React
+              </Heading>
+              <Text size="5" className="hero-in mb-10">
+                Des composants accessibles et fidèles au Système de Design de l’État, dont le code
+                vous appartient&nbsp;: copiés dans votre projet à la manière de shadcn/ui,
+                personnalisables avec Tailwind CSS.
+              </Text>
+              <Box className="hero-in mb-8 flex flex-col gap-4 sm:flex-row">
+                <Button
+                  asChild
+                  size="lg"
+                  icon={<RiArrowRightLineIcon />}
+                  iconPosition="end"
+                  className="nudge-x"
+                >
+                  <a href="#demarrer">Commencer</a>
+                </Button>
+                <Button asChild size="lg" variant="secondary" icon={<RiBookOpenLineIcon />}>
+                  <a href={links.storybook}>Explorer les composants</a>
+                </Button>
+              </Box>
+              <ul className="hero-in m-0 flex list-none flex-wrap gap-x-6 gap-y-2 p-0">
+                <li>
+                  <IconLink href={links.example} icon={<RiWindowLineIcon />}>
+                    Site d’exemple
+                  </IconLink>
+                </li>
+                <li>
+                  <IconLink href={links.github} icon={<RiGithubLineIcon />}>
+                    Code source sur GitHub
+                  </IconLink>
+                </li>
+                <li>
+                  <IconLink href={links.npm} icon={<RiNpmjsLineIcon />}>
+                    Paquet npm
+                  </IconLink>
+                </li>
+              </ul>
             </Box>
-          </Box>
-        </Container>
-      </Section>
+            <Box className="hidden md:block lg:col-span-6">
+              <HeroShowcase />
+            </Box>
+          </Container>
+        </section>
 
-      {/* Features */}
-      <Section id="features" className="py-12">
-        <Container size="xl">
-          <Heading as="h2" size="5" className="font-bold mb-8 text-foreground">
-            Pourquoi DSFRKit ?
-          </Heading>
-          <Box className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-            <Card>
-              <CardContent className="p-6">
-                <CardTitle className="text-lg mb-2 flex items-center gap-2">⚛️ React</CardTitle>
-                <CardDescription>
-                  Une architecture frontend moderne et réactive propulsée par l'écosystème React et
-                  l'expressivité de TypeScript.
-                </CardDescription>
-              </CardContent>
-            </Card>
-            <Card>
-              <CardContent className="p-6">
-                <CardTitle className="text-lg mb-2 flex items-center gap-2">🧩 Shadcn UI</CardTitle>
-                <CardDescription>
-                  Inspiré de l'approche Shadcn, ajoutez chaque composant via la CLI, devenez
-                  propriétaire du code métier modulaire.
-                </CardDescription>
-              </CardContent>
-            </Card>
-            <Card>
-              <CardContent className="p-6">
-                <CardTitle className="text-lg mb-2 flex items-center gap-2">
-                  ♿ Accessible (Radix UI)
-                </CardTitle>
-                <CardDescription>
-                  Tous nos composants complexes utilisent des primitives Radix pour une conformité
-                  WAI-ARIA et lecteurs d'écran par défaut.
-                </CardDescription>
-              </CardContent>
-            </Card>
-            <Card>
-              <CardContent className="p-6">
-                <CardTitle className="text-lg mb-2 flex items-center gap-2">
-                  🎨 Conforme DSFR
-                </CardTitle>
-                <CardDescription>
-                  Respect strict des couleurs, typographies, et espacements du Système de Design de
-                  l'État français.
-                </CardDescription>
-              </CardContent>
-            </Card>
-            <Card>
-              <CardContent className="p-6">
-                <CardTitle className="text-lg mb-2 flex items-center gap-2">
-                  💅 Tailwind CSS
-                </CardTitle>
-                <CardDescription>
-                  Un styling ultra-flexible utilisant les classes utilitaires pour personnaliser le
-                  rendu aux spécificités de votre application.
-                </CardDescription>
-              </CardContent>
-            </Card>
-            <Card>
-              <CardContent className="p-6">
-                <CardTitle className="text-lg mb-2 flex items-center gap-2">
-                  🌙 Thème Sombre Natif
-                </CardTitle>
-                <CardDescription>
-                  Les couleurs et palettes s'adaptent instantanément du thème clair au sombre pour
-                  garantir un confort visuel maximal.
-                </CardDescription>
-              </CardContent>
-            </Card>
-          </Box>
-        </Container>
-      </Section>
+        {/* Pourquoi DSFRKit */}
+        <section id="pourquoi" aria-labelledby="pourquoi-titre" className="py-12 md:py-16">
+          <Container>
+            <Heading as="h2" id="pourquoi-titre">
+              Pourquoi DSFRKit&nbsp;?
+            </Heading>
+            <Text size="4" className="mb-8 max-w-3xl">
+              Un socle commun pour construire vite des services publics cohérents, sans réécrire le
+              DSFR composant par composant.
+            </Text>
+            <dl
+              data-reveal
+              className="m-0 mb-10 grid gap-6 border-y border-border py-6 sm:grid-cols-3"
+            >
+              {chiffres.map((chiffre) => (
+                <div key={chiffre.label} data-reveal-item className="flex flex-col-reverse">
+                  <dt className="text-foreground-muted">{chiffre.label}</dt>
+                  <dd className="m-0 text-h2 font-bold text-primary md:text-h2-desktop">
+                    <CountUp value={chiffre.value} />
+                  </dd>
+                </div>
+              ))}
+            </dl>
+            <TileGrid columns={3} data-reveal>
+              {atouts.map((atout) => (
+                <div key={atout.title} data-reveal-item className="flex">
+                  <Tile
+                    className="w-full"
+                    title={atout.title}
+                    description={atout.description}
+                    icon={<Artwork name={atout.picto} size={80} />}
+                  />
+                </div>
+              ))}
+            </TileGrid>
+          </Container>
+        </section>
 
-      {/* Guides & Documentation */}
-      <Section id="guides" className="py-12 bg-background-alt border-t border-border">
-        <Container size="xl">
-          <Heading as="h2" size="5" className="font-bold mb-6 text-foreground">
-            Guides & Documentation
-          </Heading>
-          <Text className="text-foreground-muted mb-8 max-w-3xl block">
-            Prêt à utiliser DSFRKit dans votre projet ? Suivez notre guide d'installation ou
-            consultez les détails sur l'intégration de votre librairie de routage habituelle.
-          </Text>
+        {/* Votre code, pas une boîte noire : l'approche à la shadcn/ui et Tailwind */}
+        <section
+          id="votre-code"
+          aria-labelledby="code-titre"
+          className="bg-background-alt py-12 md:py-16"
+        >
+          <Container>
+            <VotreCode />
+          </Container>
+        </section>
 
-          <Tabs
-            defaultValue="installation"
-            className="w-full bg-background border border-border p-6 rounded-lg shadow-sm"
-          >
-            <Box className="flex">
-              <TabsList>
-                <TabsTrigger value="installation">Installation & Mise en route</TabsTrigger>
-                <TabsTrigger value="routing">Routage & Liens</TabsTrigger>
+        {/* Démarrer */}
+        <section id="demarrer" aria-labelledby="demarrer-titre" className="py-12 md:py-16">
+          <Container>
+            <Heading as="h2" id="demarrer-titre">
+              Démarrer avec DSFRKit
+            </Heading>
+            <Text size="4" className="mb-8 max-w-3xl">
+              Copiez les composants dans votre projet avec la CLI, ou installez le paquet npm. Les
+              deux approches se combinent.
+            </Text>
+            <Tabs defaultValue="installation" data-reveal>
+              <TabsList aria-label="Guides de démarrage">
+                <TabsTrigger value="installation" className="gap-2">
+                  <RiTerminalBoxLineIcon aria-hidden="true" className="h-4 w-4 shrink-0" />
+                  Installation et mise en route
+                </TabsTrigger>
+                <TabsTrigger value="npm" className="gap-2">
+                  <RiNpmjsLineIcon aria-hidden="true" className="h-4 w-4 shrink-0" />
+                  Paquet npm seul
+                </TabsTrigger>
+                <TabsTrigger value="routing" className="gap-2">
+                  <RiRouteLineIcon aria-hidden="true" className="h-4 w-4 shrink-0" />
+                  Routage et liens
+                </TabsTrigger>
               </TabsList>
+              <TabsContent value="installation" className="bg-background md:p-8">
+                <InstallationGuide />
+              </TabsContent>
+              <TabsContent value="npm" className="bg-background md:p-8">
+                <NpmGuide />
+              </TabsContent>
+              <TabsContent value="routing" className="bg-background md:p-8">
+                <RoutingGuide />
+              </TabsContent>
+            </Tabs>
+          </Container>
+        </section>
+
+        {/* Construire avec une IA */}
+        <section id="ia" aria-labelledby="ia-titre" className="bg-background-alt py-12 md:py-16">
+          <Container>
+            <div data-reveal>
+              <AiSection />
+            </div>
+          </Container>
+        </section>
+
+        {/* Aperçu des composants */}
+        <section id="apercu" aria-labelledby="apercu-titre" className="py-12 md:py-16">
+          <Container>
+            <Box className="mb-4 flex flex-wrap items-baseline justify-between gap-4">
+              <Heading as="h2" id="apercu-titre" className="mb-0">
+                Aperçu des composants
+              </Heading>
+              <IconLink href={links.storybook} iconEnd={<RiArrowRightLineIcon />}>
+                Tous les composants dans Storybook
+              </IconLink>
             </Box>
-            <TabsContent value="installation">
-              <InstallationGuide />
-            </TabsContent>
-            <TabsContent value="routing">
-              <RoutingGuide />
-            </TabsContent>
-          </Tabs>
-
-          <Box className="mt-16 text-center">
-            <Heading as="h3" size="4" className="font-bold mb-4">
-              Besoin d'aller plus loin ?
-            </Heading>
-            <Text className="text-foreground-muted mb-6 block">
-              Explorez la totalité des composants, toutes leurs props et variantes interactives
-              depuis notre catalogue Storybook dédié.
+            <Text size="4" className="mb-8 max-w-3xl">
+              Un service fictif de transport scolaire, assemblé uniquement avec des composants
+              DSFRKit, et qui fonctionne&nbsp;: tiroirs, modale, filtres, notifications, formulaire
+              validé. Basculez le thème depuis l’en-tête pour le voir en sombre.
             </Text>
-            <Button
-              variant="primary"
-              size="lg"
-              onClick={() => window.open(storybookUrl, '_blank')}
-              className="flex items-center gap-2 mx-auto"
-            >
-              Lancer le catalogue Storybook{' '}
-              <ExternalLinkIcon className="w-4 h-4" aria-hidden="true" />
-            </Button>
-          </Box>
-        </Container>
-      </Section>
+            <Box data-reveal>
+              <ComponentPreview />
+            </Box>
+          </Container>
+        </section>
 
-      {/* Components Preview */}
-      <Section id="components" className="py-12">
-        <Container size="xl">
-          <Box className="flex items-center justify-between mb-8">
-            <Heading as="h2" size="5" className="font-bold text-foreground">
-              Aperçu des composants
+        {/* Exemples */}
+        <section
+          id="exemples"
+          aria-labelledby="exemples-titre"
+          className="bg-background-alt py-12 md:py-16"
+        >
+          <Container>
+            <Heading as="h2" id="exemples-titre">
+              Voir DSFRKit en situation
             </Heading>
-            <Button
-              variant="tertiary"
-              onClick={() => window.open(storybookUrl, '_blank')}
-              className="flex items-center gap-2"
+            <Text size="4" className="mb-8 max-w-3xl">
+              Le site d’exemple montre deux gabarits complets, à copier comme point de départ.
+            </Text>
+            <TileGrid columns={3} data-reveal>
+              <div data-reveal-item className="flex">
+                <div className="lift flex w-full">
+                  <Tile
+                    className="w-full"
+                    title="Site vitrine"
+                    description="Portail public : en-tête avec méga-menu, tuiles, actualités, lettre d’information et pied de page."
+                    href={links.example}
+                    icon={<Artwork name="digital/internet" size={80} />}
+                  />
+                </div>
+              </div>
+              <div data-reveal-item className="flex">
+                <div className="lift flex w-full">
+                  <Tile
+                    className="w-full"
+                    title="Tableau de bord métier"
+                    description="Application de gestion : menu latéral, indicateurs, tableau filtrable, modales et tiroirs."
+                    href={links.example}
+                    icon={<Artwork name="digital/data-visualization" size={80} />}
+                  />
+                </div>
+              </div>
+              <div data-reveal-item className="flex">
+                <div className="lift flex w-full">
+                  <Tile
+                    className="w-full"
+                    title="Catalogue Storybook"
+                    description="Chaque composant, ses variantes et ses props, avec la documentation d’accessibilité."
+                    href={links.storybook}
+                    icon={<Artwork name="leisure/book" size={80} />}
+                  />
+                </div>
+              </div>
+            </TileGrid>
+            <Callout
+              className="mt-12"
+              title="Une question, un composant manquant&nbsp;?"
+              titleMarkup="h3"
+              action={
+                <Button
+                  asChild
+                  variant="secondary"
+                  icon={<RiArrowRightLineIcon />}
+                  iconPosition="end"
+                  className="nudge-x"
+                >
+                  <a href={`${links.github}/issues`}>Ouvrir un ticket sur GitHub</a>
+                </Button>
+              }
             >
-              Voir tous les composants <ExternalLinkIcon className="w-4 h-4" aria-hidden="true" />
-            </Button>
-          </Box>
+              DSFRKit est un logiciel libre&nbsp;: les retours et les contributions des équipes
+              publiques sont les bienvenus.
+            </Callout>
+          </Container>
+        </section>
+      </main>
 
-          {/* Buttons */}
-          <Card className="mb-6">
-            <CardContent className="p-6">
-              <CardTitle className="mb-4">Boutons</CardTitle>
-              <Box className="flex flex-wrap gap-3">
-                <Button variant="primary">Primaire</Button>
-                <Button variant="secondary">Secondaire</Button>
-                <Button variant="tertiary">Tertiaire</Button>
-                <Button variant="ghost">Ghost</Button>
-                <Button variant="danger">Danger</Button>
-              </Box>
-            </CardContent>
-          </Card>
-
-          {/* Alerts */}
-          <Card className="mb-6">
-            <CardContent className="p-6">
-              <CardTitle className="mb-4">Alertes</CardTitle>
-              <Box className="space-y-3">
-                <Alert variant="info" title="Information">
-                  Ceci est une alerte d'information.
-                </Alert>
-                <Alert variant="success" title="Succès">
-                  Votre action a été effectuée avec succès.
-                </Alert>
-                <Alert variant="warning" title="Attention">
-                  Cette action nécessite votre attention.
-                </Alert>
-                <Alert variant="error" title="Erreur">
-                  Une erreur est survenue.
-                </Alert>
-              </Box>
-            </CardContent>
-          </Card>
-
-          {/* Badges */}
-          <Card className="mb-6">
-            <CardContent className="p-6">
-              <CardTitle className="mb-4">Badges</CardTitle>
-              <Box className="flex flex-wrap gap-2">
-                <Badge>Par défaut</Badge>
-                <Badge variant="info">Info</Badge>
-                <Badge variant="success">Succès</Badge>
-                <Badge variant="warning">Attention</Badge>
-                <Badge variant="error">Erreur</Badge>
-                <Badge variant="primary">Primaire</Badge>
-              </Box>
-            </CardContent>
-          </Card>
-        </Container>
-      </Section>
-
-      {/* Footer */}
       <Footer>
         <FooterBody>
           <FooterBrand
-            logo={<DSFRKitLogo iconOnly={false} className="h-12 w-auto mb-2" />}
-            href="/"
-            onClick={(e: React.MouseEvent) => {
-              e.preventDefault()
-              window.scrollTo({ top: 0, behavior: 'smooth' })
-              setActiveSection('')
-            }}
+            logo={<Brand size="lg" />}
+            href={BASE}
+            linkTitle="Retour à l’accueil du site - DSFRKit"
           />
           <FooterContent
-            description="Composants React accessibles et conformes au Système de Design de l'État, construits sur Radix UI et Tailwind CSS."
+            description="DSFRKit est une bibliothèque libre de composants React accessibles et conformes au Système de Design de l’État, éditée par la DSI de la Région académique Nouvelle-Aquitaine."
             links={[
-              {
-                label: 'DSFR officiel',
-                href: 'https://www.systeme-de-design.gouv.fr/',
-                external: true,
-              },
-              { label: 'Storybook', href: storybookUrl, external: true },
-              {
-                label: 'GitHub',
-                href: 'https://github.com/ra-nouvelle-aquitaine/dsfrkit',
-                external: true,
-              },
+              { label: 'systeme-de-design.gouv.fr', href: links.dsfr, external: true },
+              { label: 'github.com', href: links.github, external: true },
+              { label: 'npmjs.com', href: links.npm, external: true },
             ]}
           />
         </FooterBody>
-        <FooterBottom copyright="Fait avec ❤️ par la DSI de la Région académique Nouvelle-Aquitaine" />
+        <FooterBottom copyright="Sauf mention explicite de propriété intellectuelle détenue par des tiers, les contenus de ce site sont proposés sous licence etalab-2.0">
+          <FooterLegalLinks>
+            <a href={`${links.github}/issues`}>Accessibilité&nbsp;: non conforme</a>
+            <a href={links.changelog}>Notes de version</a>
+            <a href={`${BASE}llms.txt`}>llms.txt</a>
+          </FooterLegalLinks>
+        </FooterBottom>
       </Footer>
     </Box>
   )
@@ -425,6 +613,8 @@ function App() {
   return (
     <ThemeProvider>
       <AppContent />
+      {/* Notifications de l'aperçu interactif (toast) */}
+      <Toaster />
     </ThemeProvider>
   )
 }
