@@ -1,3 +1,14 @@
+# [v1.5.2](https://github.com/ra-nouvelle-aquitaine/dsfrkit/compare/@dsfrkit/tokens@1.5.1...@dsfrkit/tokens@1.5.2) (2026-12-16)
+
+## 🐛 Corrections de bugs
+- [`6daf31c`](https://github.com/ra-nouvelle-aquitaine/dsfrkit/commit/6daf31c)  tokens : sync du dsfr écrite seulement si tout est téléchargé 
+
+## 📝 Documentation
+- [`e269f98`](https://github.com/ra-nouvelle-aquitaine/dsfrkit/commit/e269f98)  paquets : métadonnées npm, readme et usage avec un assistant ia 
+
+## 🍱 Ressources
+- [`0d1d74f`](https://github.com/ra-nouvelle-aquitaine/dsfrkit/commit/0d1d74f)  tokens : police marianne et variables du dsfr 1.15.4
+
 # [v1.5.1](https://github.com/ra-nouvelle-aquitaine/dsfrkit/compare/@dsfrkit/tokens@1.5.0...@dsfrkit/tokens@1.5.1) (2026-12-04)
 
 ## 📦 Dépendances
