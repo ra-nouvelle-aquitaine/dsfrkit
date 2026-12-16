@@ -4,10 +4,19 @@ import { execa } from 'execa'
 import fs from 'fs-extra'
 import ora from 'ora'
 
+/**
+ * Version du DSFR dont proviennent les artworks. Épinglée sur la même version
+ * que les jetons (@dsfrkit/tokens) : sans elle, le clonage prendrait l'état
+ * courant de la branche par défaut, qui peut contenir des changements non publiés.
+ */
+export const DSFR_ARTWORK_VERSION = '1.15.4'
+
 export async function fetchArtworks() {
   console.log(chalk.bold.blue('\n🇫🇷 Téléchargement des Artworks DSFR\n'))
 
-  const spinner = ora('Téléchargement depuis le dépôt officiel...').start()
+  const spinner = ora(
+    `Téléchargement depuis le dépôt officiel (DSFR ${DSFR_ARTWORK_VERSION})...`
+  ).start()
 
   try {
     // Determine public directory
@@ -32,6 +41,8 @@ export async function fetchArtworks() {
           '1',
           '--filter=blob:none',
           '--sparse',
+          '--branch',
+          `v${DSFR_ARTWORK_VERSION}`,
           'https://github.com/GouvernementFR/dsfr.git',
           '.',
         ],
