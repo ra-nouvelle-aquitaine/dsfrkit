@@ -1,6 +1,6 @@
 # Composant Link
 
-> Lien de navigation standard.
+> Lien hypertexte DSFR (<a> ou lien du routeur) pour aller vers une autre page, une ancre ou un site externe.
 
 ## Import
 ```tsx
@@ -9,7 +9,24 @@ import type { LinkProps } from '@dsfrkit/react'
 ```
 
 ## Usage recommandé
-Lien de navigation standard. Apparaît souvent dans le corps du texte ou des listes de liens.
+Lien hypertexte DSFR (`<a>` ou lien du routeur) pour aller vers une autre page, une ancre ou un site externe.
+
+**Aussi appelé :** lien, hyperlien, anchor, `fr-link`, `Link` (MUI, Next.js, React Router).
+
+**Quand l'utiliser ?** Pour naviguer : vers une page ou une ancre, dans un texte ou une liste de liens, ou vers un site externe (`external`).
+
+**Ne pas l'utiliser pour :**
+- une action (envoyer, enregistrer, supprimer, ouvrir une superposition) → `Button` ;
+- un lien qui doit ressembler à un bouton → `Button asChild` autour du lien ;
+- une entrée du menu principal ou latéral → `NavigationItem` dans `Navigation` ;
+- un fil d'Ariane → `Breadcrumb` ; une pagination → `Pagination` ;
+- une carte ou une tuile entièrement cliquable → `Card`, `Tile`.
+
+**Bonnes pratiques :**
+- Liens internes par `href="/…"` : avec `RouterProvider`, `Link` passe par le routeur sans `asChild`. `asChild` ne sert qu'à styliser un composant de lien tiers.
+- `external` ouvre un nouvel onglet avec `rel="noopener noreferrer"` et annonce « (nouvelle fenêtre) » aux lecteurs d'écran ; `showExternalIcon` le signale visuellement.
+- Un intitulé compréhensible hors contexte : pas de « cliquez ici » ni de « en savoir plus » seul.
+- `underline="always"` (défaut) est recommandé dans un texte (WCAG 1.4.1) ; `hover` pour une liste de liens hors texte. `variant` : `default`, `muted`, `inverted` (sur fond foncé), `destructive` ; `size` : `sm`, `md`, `lg`.
 
 ## Documentation et exemples
 Variants du lien DSFR

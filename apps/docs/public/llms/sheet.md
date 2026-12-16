@@ -1,6 +1,6 @@
 # Composant Sheet
 
-> Tiroir latéral (offcanvas) s'ouvrant souvent depuis le bord droit ou gauche de l'écran.
+> Tiroir (drawer) qui glisse depuis un bord de l'écran, à droite par défaut, pour consulter ou modifier un élément, filtrer une liste ou afficher un contenu secondaire sans quitter la page.
 
 ## Import
 ```tsx
@@ -8,11 +8,61 @@ import { Sheet, SheetClose, SheetContent, SheetDescription, SheetFooter, SheetHe
 ```
 
 ## Usage recommandé
-Tiroir latéral (offcanvas) s'ouvrant souvent depuis le bord droit ou gauche de l'écran.
+Tiroir (drawer) qui glisse depuis un bord de l'écran, à droite par défaut, pour consulter ou modifier un élément, filtrer une liste ou afficher un contenu secondaire sans quitter la page.
 
-**Quand l'utiliser ?** Principalement pour la navigation sur mobile (menu burger) ou pour afficher des filtres complexes, des paniers d'achat, et des formulaires très longs.
+**Aussi appelé :** drawer, tiroir, offcanvas, panneau latéral, side panel, slide-over (shadcn `Sheet` ou `Drawer`, MUI `Drawer`, Bootstrap `Offcanvas`). Il n'y a pas de composant `Drawer` dans DSFRKit : c'est `Sheet`.
 
-**Alternative :** Pour un simple message de confirmation ou un formulaire court nécessitant de la concentration, utilisez plutôt `Modal`.
+**Quand l'utiliser ?**
+- **Détail d'une ligne de tableau** ou d'un élément de liste, en gardant la liste visible derrière.
+- **Édition rapide** d'un élément d'une liste, sans perdre sa place dans la liste.
+- **Filtres d'une liste ou d'une recherche**, surtout sur mobile, ou dès qu'il y a plus de quatre filtres : `side="right"`, ou `left` si les filtres sont à gauche sur grand écran.
+- **Panneau secondaire long** : historique, commentaires, aide contextuelle, panier.
+
+**Ne pas l'utiliser pour :**
+- confirmer une action destructive ou irréversible : `Modal` avec `ModalContent size="sm"` ;
+- une tâche courte et ciblée sans lien avec une liste (créer ou renommer, formulaire de 1 à 5 champs) : `Modal` ;
+- un contenu qu'on veut partager par une adresse, retrouver avec « Précédent », ou de plus de deux écrans de défilement : une page ;
+- le menu mobile : `Header` gère déjà le bouton burger et la navigation, aucun `Sheet` à ajouter ;
+- un menu latéral : `Navigation orientation="vertical"` ;
+- un petit réglage ancré à un bouton : `Popover` ;
+- annoncer une information : `Alert`, `Notice` ou `toast()`.
+
+Sur grand écran, des filtres toujours visibles dans une colonne à côté de la liste valent mieux qu'un tiroir.
+
+**Composition :**
+
+```tsx
+<Sheet>
+  <SheetTrigger asChild>
+    <Button variant="secondary">Filtrer</Button>
+  </SheetTrigger>
+  <SheetContent side="right">
+    <SheetHeader>
+      <SheetTitle>Filtres</SheetTitle>
+      <SheetDescription>Affinez la liste des dossiers.</SheetDescription>
+    </SheetHeader>
+    {/* champs */}
+    <SheetFooter>
+      <SheetClose asChild>
+        <Button variant="secondary">Annuler</Button>
+      </SheetClose>
+      <Button type="submit">Appliquer</Button>
+    </SheetFooter>
+  </SheetContent>
+</Sheet>
+```
+
+**Bonnes pratiques :**
+- **`SheetTitle` obligatoire** : c'est le nom accessible du tiroir. `SheetDescription` est recommandée ; sans elle, passer `aria-describedby={undefined}` à `SheetContent` pour éviter l'avertissement de Radix.
+- **Le bouton « Fermer » est déjà inclus** en haut à droite de `SheetContent`, avec la fermeture par Échap et par clic sur le fond : ne pas en ajouter un autre en haut. Lui laisser la place dans l'en-tête (par exemple `className="pr-24"` sur `SheetHeader`).
+- **Les actions vont dans `SheetFooter`** : bouton principal à droite, « Annuler » en `variant="secondary"` dans un `SheetClose asChild`.
+- **`side="right"` par défaut** ; `left` pour des filtres placés à gauche sur grand écran ; `top` et `bottom` restent exceptionnels.
+- **Déclencheur** : `SheetTrigger asChild` autour d'un vrai `Button`. Pour le détail d'une ligne de tableau, un seul `Sheet` hors du tableau, ouvert par programme : garder l'élément choisi dans un état et piloter `open` / `onOpenChange`. Depuis un `DropdownMenu`, lui passer `modal={false}`.
+- **Formulaire** : le `form` englobe les champs et `SheetFooter`, le bouton d'envoi est `type="submit"` ; fermer (`open` à `false`) après la réponse réussie, pas avant. Les erreurs s'affichent dans le tiroir, sur les champs (`error`).
+- **Jamais de superposition dans une superposition** : pas de `Modal` ouverte depuis un `Sheet`. Une confirmation se fait dans le pied du tiroir, ou après avoir fermé le tiroir.
+- **Jamais à l'ouverture de la page.**
+- Largeur : trois quarts de l'écran sur mobile, 24 rem au plus au-delà ; l'élargir par `className` (par exemple `sm:max-w-lg`) pour un détail ou un formulaire. Le contenu ne défile pas de lui-même : pour un tiroir long, ajouter `overflow-y-auto` à `SheetContent`.
+- Détail d'un élément : présenter les paires libellé / valeur avec `DataList`.
 
 ## Storybook
 Rubrique : `Utils/Sheet`

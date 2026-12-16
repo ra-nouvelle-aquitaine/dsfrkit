@@ -1,6 +1,6 @@
 # Composant Card
 
-> Conteneur cliquable regroupant des informations hétérogènes (image, texte, actions) liées à un même sujet.
+> Carte : bloc qui présente un élément d'une liste (actualité, ressource, démarche) avec un titre, une description et, au besoin, une image et des actions.
 
 ## Import
 ```tsx
@@ -9,7 +9,28 @@ import type { CardProps } from '@dsfrkit/react'
 ```
 
 ## Usage recommandé
-Conteneur cliquable regroupant des informations hétérogènes (image, texte, actions) liées à un même sujet.
+Carte : bloc qui présente un élément d'une liste (actualité, ressource, démarche) avec un titre, une description et, au besoin, une image et des actions.
+
+**Aussi appelé :** card (shadcn, MUI), vignette, teaser, `fr-card`.
+
+**Quand l'utiliser ?**
+- Une liste d'éléments hétérogènes avec image, résumé et lien (actualités, ressources), dans une `Grid`.
+- Un bloc de synthèse dans un tableau de bord.
+
+**Ne pas l'utiliser pour :**
+- L'accès à une rubrique ou une démarche, avec une surface entièrement cliquable et un pictogramme : `Tile`.
+- Des éléments à comparer selon les mêmes colonnes : `Table`.
+- Le détail d'un élément en paires libellé / valeur : `DataList`.
+- Mettre en avant un message : `Callout` ou `Alert`.
+
+**Comportement :** la carte n'est pas cliquable par elle-même, c'est un conteneur. Pour mener vers une page, placer un `Link` dans `CardTitle`, ou des boutons dans `CardFooter`.
+
+**Composition :** `Card` (`variant` : `default`, `bordered`, `shadow`, `ghost`, `outlined` ; `size` : `sm`, `md`, `lg`) > `CardImage` (une `img` en 16/9, recadrée, toujours affichée en tête) + `CardHeader` (`CardTitle`, `CardDescription`) + `CardContent` (ou `CardBody`) + `CardFooter` (actions).
+
+**Bonnes pratiques :**
+- `CardTitle` est un `h3` par défaut : `as="h2"`… selon la hiérarchie de la page.
+- `alt=""` sur l'image si elle est décorative.
+- Un seul lien principal par carte, et la même structure pour toutes les cartes d'une grille.
 
 ## Documentation et exemples
 Variants de la carte DSFR

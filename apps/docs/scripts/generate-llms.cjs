@@ -48,6 +48,16 @@ Le projet contient un système dédié pour l'iconographie :
 - \`RouterProvider\` : facultatif, pour la navigation sans rechargement.
 - CSS : \`@import '@dsfrkit/tokens/theme.css';\` en tête de la feuille de styles, preset \`@dsfrkit/config\` dans \`tailwind.config.js\` avec \`./node_modules/@dsfrkit/react/dist/**/*.{js,mjs}\` dans \`content\`.
 
+## 🧭 Choisir le bon composant
+Avant d'écrire un écran, choisis chaque composant d'après son usage, puis lis sa fiche (section « Usage recommandé » : quand l'utiliser, quand ne pas l'utiliser, bonnes pratiques). Les noms diffèrent souvent des autres bibliothèques :
+- Drawer, tiroir, offcanvas, panneau latéral → \`Sheet\` (détail d'une ligne de liste, édition rapide, filtres, historique).
+- Dialog, AlertDialog, confirmation → \`Modal\` (\`ModalContent size="sm"\` pour une confirmation) ; il n'existe pas d'\`AlertDialog\`.
+- Combobox, select avec recherche, multi-select → \`Autocomplete\` ; \`Select\` seulement pour une quinzaine d'options au plus.
+- Switch → \`Toggle\` ; snackbar → \`toast()\` ; bannière de site → \`Notice\` ; message d'état → \`Alert\` ; chip → \`Tag\` ; statut → \`Badge\`.
+- Menu burger → déjà intégré au \`Header\` ; menu latéral → \`Navigation orientation="vertical"\` ; menu d'actions « … » → \`DropdownMenu\`.
+
+Superpositions : une **page** si le contenu doit avoir sa propre adresse ou est long ; \`Modal\` pour une confirmation ou une tâche courte (1 à 5 champs) ; \`Sheet\` pour consulter ou modifier un élément en gardant la liste visible, et pour les filtres ; \`Popover\` pour un petit contenu interactif ancré à un bouton ; \`Tooltip\` pour le libellé d'un bouton à icône seule. Toujours un titre (\`ModalTitle\`, \`SheetTitle\`), jamais de superposition dans une superposition, jamais à l'ouverture de la page.
+
 ## 📦 Catalogue
 
 Voici la liste exhaustive des exports publics de \`@dsfrkit/react\`, générée depuis \`packages/react/src/index.ts\`. Chaque fiche donne l'import exact (sous-composants compris), les recommandations d'usage, les exemples et l'interface des props.
@@ -115,7 +125,7 @@ const storyDescriptions = new Map()
 
 for (const storyFile of fs.readdirSync(STORIES_DIR).filter((f) => f.endsWith('.stories.tsx'))) {
   const content = fs.readFileSync(path.join(STORIES_DIR, storyFile), 'utf-8')
-  const component = content.match(/\bcomponent:\s*([A-Z][A-Za-z0-9]*)\s*,/)
+  const component = content.match(/\bcomponent:\s*([A-Z][A-Za-z0-9]*)(?:\.[A-Za-z]+)?\s*,/)
   const description = content.match(/description:\s*\{\s*component:\s*`((?:\\`|[^`])*)`/)
   const title = content.match(/\btitle:\s*['"]([^'"]+)['"]/)
   if (!component) continue
@@ -268,7 +278,8 @@ for (const module of sortedModules) {
   fs.writeFileSync(path.join(LLMS_DIR, `${module.slug}.md`), `${parts.join('\n\n')}\n`)
 
   const exportsLabel = module.values.length > 1 ? ` (${module.values.join(', ')})` : ''
-  const line = `- [${primary}](/llms/${module.slug}.md)${exportsLabel} : ${summary}`
+  // Lien relatif : le site est servi sous un sous-chemin (/dsfrkit/ sur GitHub Pages).
+  const line = `- [${primary}](llms/${module.slug}.md)${exportsLabel} : ${summary}`
   sections[isComponent ? 'components' : 'utilities'].push(line)
 }
 

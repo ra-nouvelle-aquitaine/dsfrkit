@@ -1,6 +1,6 @@
 # Composant Toggle
 
-> Interrupteur à bascule pour changer un état binaire avec un effet de bord visuel ou système immédiat.
+> Interrupteur DSFR pour activer ou désactiver un réglage qui prend effet immédiatement, sans bouton « Enregistrer ».
 
 ## Import
 ```tsx
@@ -9,11 +9,21 @@ import type { ToggleProps } from '@dsfrkit/react'
 ```
 
 ## Usage recommandé
-Interrupteur à bascule pour changer un état binaire avec un effet de bord visuel ou système immédiat.
+Interrupteur DSFR pour activer ou désactiver un réglage qui prend effet immédiatement, sans bouton « Enregistrer ».
 
-**Quand l'utiliser ?** Pour activer/désactiver directement une fonctionnalité (ex: "Mode sombre", "Activer les notifications", "Wi-Fi") SANS nécessiter de bouton "Sauvegarder" / "Soumettre". Mémorise implicitement la préférence utilisateur.
+**Aussi appelé :** switch, interrupteur, commutateur (shadcn `Switch`, MUI `Switch`, react-dsfr `ToggleSwitch`, DSFR `fr-toggle`). Attention : le `Toggle` de shadcn est un bouton à deux états, ce n'est pas ce composant.
 
-**Alternative :** S'il faut cliquer sur "Soumettre" pour valider le changement d'état à la fin d'un formulaire, utilisez plutôt des boutons `Radio` ou une case à cocher `Checkbox`.
+**Quand l'utiliser ?** Réglage qui s'applique dès le changement : recevoir les notifications, afficher une option, activer une fonctionnalité, dans une page de paramètres.
+
+**Ne pas l'utiliser pour :**
+- un oui / non enregistré avec un formulaire (bouton « Envoyer » ou « Enregistrer »), ou un consentement : `Checkbox` ;
+- un choix entre plusieurs options : `RadioGroup` ;
+- le thème clair ou sombre : `ThemeToggle`.
+
+**Bonnes pratiques :**
+- Toujours un `label` qui décrit le réglage, pas l'action ; `hint` pour l'aide, `labelPosition="left"` pour un libellé à gauche.
+- `checked` / `onCheckedChange` (ou `defaultChecked`) : enregistrer le réglage au changement, éventuellement confirmé par `toast()`.
+- `error` et `success` affichent un message relié à l'interrupteur ; `size` : `sm`, `md` (par défaut), `lg`.
 
 ## Documentation et exemples
 Composant Toggle (Interrupteur) DSFR

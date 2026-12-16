@@ -1,6 +1,6 @@
 # Composant Checkbox
 
-> Sélection multiple d'options au sein d'un formulaire.
+> Case à cocher : coche une option indépendante, ou plusieurs options d'une liste courte, dans un formulaire.
 
 ## Import
 ```tsx
@@ -9,11 +9,25 @@ import type { CheckboxProps } from '@dsfrkit/react'
 ```
 
 ## Usage recommandé
-Sélection multiple d'options au sein d'un formulaire. L'utilisateur peut cocher aucune, une ou plusieurs cases.
+Case à cocher : coche une option indépendante, ou plusieurs options d'une liste courte, dans un formulaire.
 
-**Quand l'utiliser ?** Pour des questions à choix multiples (ex: "Sélectionnez vos langages préférés").
+**Aussi appelé :** checkbox, case à cocher, `fr-checkbox-group`.
 
-**Alternatives :** Si l'action a un effet technique direct sans bouton "Enregistrer" à la fin de la page, utilisez plutôt un `Toggle`. Si les choix sont mutuellement exclusifs, utilisez `Radio`.
+**Quand l'utiliser ?**
+- Un oui / non enregistré avec le formulaire, un consentement (« J'accepte les conditions »).
+- Plusieurs options parmi une liste courte : une `Checkbox` par option dans un `fieldset` avec sa `legend`.
+- La sélection de lignes d'un `Table`.
+
+**Ne pas l'utiliser pour :**
+- Un réglage qui prend effet immédiatement, sans bouton « Enregistrer » : `Toggle`.
+- Une seule option parmi plusieurs : `RadioGroup` (deux à quatre options) ou `Select`.
+- Plusieurs options dans une liste longue : `Autocomplete multiple`.
+
+**Bonnes pratiques :**
+- Toujours un `label` (ou un `aria-label` pour une case seule, en tableau) ; `hint` pour une précision, `error` pour le message d'erreur (bordure et message rouges, reliés à la case).
+- Valeur contrôlée : `checked` / `onCheckedChange` (et non `onChange`), qui reçoit `true`, `false` ou `'indeterminate'`.
+- `name` et `value` pour l'envoi d'un formulaire natif.
+- `size="sm"` pour une liste dense.
 
 ## Documentation et exemples
 Checkbox accessible avec label et états

@@ -1,6 +1,6 @@
 # Composant Artwork
 
-> Pictogrammes officiels du DSFR avec 3 couches personnalisables :
+> Pictogramme illustratif officiel du DSFR, en SVG à trois couches de couleurs personnalisables.
 
 ## Import
 ```tsx
@@ -9,7 +9,19 @@ import type { ArtworkData, ArtworkLayer, ArtworkPath, ArtworkProps } from '@dsfr
 ```
 
 ## Usage recommandé
-Pictogrammes officiels du DSFR avec 3 couches personnalisables :
+Pictogramme illustratif officiel du DSFR, en SVG à trois couches de couleurs personnalisables.
+
+**Aussi appelé :** pictogramme, illustration, artwork, `fr-artwork`.
+
+**Quand l'utiliser ?**
+- Illustrer une rubrique, une `Tile` (prop `icon`), un radio riche (`pictogram`), une page d'erreur ou un état vide.
+
+**Ne pas l'utiliser pour :**
+- Une icône d'interface dans un bouton, un lien ou un champ : les icônes de `@dsfrkit/icons`.
+- Une photographie : `CardImage` dans une `Card`.
+- Le logo de l'État ou du service : `Logo` et `ServiceLogo`.
+
+**Les trois couches :**
 
 - **Major** — élément principal de l'illustration (couleur bleu France par défaut : `var(--artwork-major-blue-france)`)
 - **Minor** — éléments secondaires (rouge Marianne par défaut : `var(--artwork-minor-red-marianne)`)
@@ -24,6 +36,11 @@ Utilisation simple via la prop `name` :
 ```
 
 **${allPictograms.length} pictogrammes DSFR** (version ${PICTOGRAMS_DSFR_VERSION}) répartis en ${Object.keys(pictogramsByCategory).length} catégories. Une couche peut compter plusieurs chemins, chacun avec sa règle de remplissage (`fill-rule`), comme dans les SVG officiels.
+
+**Bonnes pratiques :**
+- Le pictogramme est décoratif (`aria-hidden="true"` par défaut) : le sens doit être porté par le texte voisin.
+- `size` en pixels (80 par défaut) ; couleurs via `majorColor`, `minorColor` et `decorativeColor`, de préférence avec des variables CSS du DSFR pour suivre le thème clair ou sombre.
+- Un `name` inconnu ne rend rien : vérifier le nom dans la galerie de pictogrammes de Storybook.
 
 ## Documentation et exemples
 Composant Artwork / Pictogramme DSFR

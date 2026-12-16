@@ -11,16 +11,32 @@ import type { NoticeLink, NoticeProps, NoticeVariant } from '@dsfrkit/react'
 ## Usage recommandé
 Bandeau d'information importante (`fr-notice`), affiché en pleine largeur sous l'en-tête. Son contenu s'aligne sur le conteneur de la page.
 
-**Quand l'utiliser ?** Pour une information importante et temporaire qui concerne tout le site : maintenance programmée, vigilance météo, alerte Vigipirate… Pour un message lié à une action de l'utilisateur, préférez `Alert`.
+**Aussi appelé :** bandeau d'information importante, bannière de site, bandeau d'alerte, announcement bar, site-wide banner, `fr-notice`, `Notice` (react-dsfr).
+
+**Quand l'utiliser ?** Pour une information importante et temporaire qui concerne tout le site : maintenance programmée, vigilance météo, alerte Vigipirate…
+
+**Ne pas l'utiliser pour :**
+- un message lié à une action de l'utilisateur ou à un contenu (erreur d'envoi, succès, droits insuffisants au chargement d'une page) → `Alert` ;
+- une confirmation brève (enregistré, copié) → `toast()` ;
+- un encadré éditorial dans un contenu → `Callout` ;
+- le recueil du consentement aux cookies → `ConsentBanner`.
 
 **Structure :** un titre en gras (obligatoire), une description facultative (`children`) et un lien de consultation facultatif (`link`). Le bouton « Masquer le message » s'affiche avec `closable`.
 
 **Niveau de titre :** depuis le DSFR 1.15.3, le titre du bandeau est un titre de section. Passez `titleAs="h2"` (ou le niveau adapté au plan de la page) pour suivre le DSFR ; sans cette prop, le titre reste un `<div>` pour ne pas modifier le plan des pages existantes.
 
 **Types :**
-- génériques : `info` (défaut), `warning`, `alert` ;
+- génériques : `info` (défaut), `warning`, `alert`, et `neutral` ;
 - vigilance météo : `weather-orange`, `weather-red`, `weather-purple` ;
 - alertes : `witness` (appel à témoins), `kidnapping` (alerte enlèvement), `attack` (attentat), `cyberattack` (cyberattaque).
+
+Les anciens noms `error` (devenu `alert`), `weather` (devenu `weather-orange`) et `success` sont dépréciés : le DSFR ne propose pas de bandeau de succès, utiliser `Alert`.
+
+**Bonnes pratiques :**
+- Placement : directement sous `Header`, hors de tout `Container` et hors du `main`, puisqu'il aligne lui-même son contenu.
+- Un titre court ; `link={{ label, href, external }}` pour renvoyer vers le détail.
+- `closable` masque le bandeau pour la page affichée seulement : pour s'en souvenir d'une visite à l'autre, enregistrer le choix dans `onClose` et ne plus rendre le bandeau. `closeLabel` change le libellé du bouton.
+- Un seul bandeau à la fois.
 
 ## Documentation et exemples
 Variants du bandeau d'information DSFR (`fr-notice`)
