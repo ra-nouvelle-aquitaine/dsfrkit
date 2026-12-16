@@ -179,6 +179,7 @@ function InformationsSection({ demande }: { demande: Demande }) {
   const aide = findAide(demande.aide)
   const sections = [
     {
+      id: 'eleve',
       title: 'Élève',
       items: [
         ['Prénom et nom', `${demande.eleve.prenom} ${demande.eleve.nom}`],
@@ -193,6 +194,7 @@ function InformationsSection({ demande }: { demande: Demande }) {
       ],
     },
     {
+      id: 'responsable',
       title: 'Responsable légal',
       items: [
         ['Nom', demande.responsable.nom],
@@ -201,6 +203,7 @@ function InformationsSection({ demande }: { demande: Demande }) {
       ],
     },
     {
+      id: 'aide',
       title: 'Aide demandée',
       items: [
         ['Aide', aide?.title ?? demande.aide],
@@ -210,8 +213,8 @@ function InformationsSection({ demande }: { demande: Demande }) {
   ]
 
   return sections.map((section) => (
-    <section key={section.title} aria-labelledby={`section-${section.title}`}>
-      <Heading as="h2" size="3" id={`section-${section.title}`}>
+    <section key={section.id} aria-labelledby={`section-${section.id}`}>
+      <Heading as="h2" size="3" id={`section-${section.id}`}>
         {section.title}
       </Heading>
       <DataList.Root>
