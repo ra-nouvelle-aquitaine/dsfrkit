@@ -1,3 +1,14 @@
+# [v1.4.0](https://github.com/ra-nouvelle-aquitaine/dsfrkit/compare/@dsfrkit/cli@1.3.1...@dsfrkit/cli@1.4.0) (2026-12-16)
+
+## ✨ Nouvelles fonctionnalités
+- [`d23f349`](https://github.com/ra-nouvelle-aquitaine/dsfrkit/commit/d23f349)  stepper : animer l&#x27;étape en cours et colorer son état (animated, currentStepVariant) (#5) (Issues: [`#5`](https://github.com/ra-nouvelle-aquitaine/dsfrkit/issues/5))
+
+## 🔧 Configuration
+- [`b52dcc2`](https://github.com/ra-nouvelle-aquitaine/dsfrkit/commit/b52dcc2)  cli : artworks épinglés sur le tag v1.15.4 du dsfr 
+
+## 📝 Documentation
+- [`e269f98`](https://github.com/ra-nouvelle-aquitaine/dsfrkit/commit/e269f98)  paquets : métadonnées npm, readme et usage avec un assistant ia
+
 # [v1.3.1](https://github.com/ra-nouvelle-aquitaine/dsfrkit/compare/@dsfrkit/cli@1.3.0...@dsfrkit/cli@1.3.1) (2026-12-04)
 
 ## 📦 Dépendances
