@@ -48,9 +48,12 @@ const indicatorVariants = cva(
         'beige-gris-galet':
           'bg-[var(--background-contrast-beige-gris-galet)] text-[var(--text-label-beige-gris-galet)]',
       },
+      // Pastilles chiffrées : centrées sur le coin haut droit de l'élément, qui ne reste
+      // couvert que d'un quart de pastille (un nombre ne masque plus l'icône ni le texte).
+      // Le point reste rentré dans le coin : sur un avatar rond, il touche le cercle.
       size: {
-        default: 'h-5 min-w-[1.25rem] px-1 text-xs -top-1 -right-1',
-        sm: 'h-4 min-w-4 px-0.5 text-xs leading-4 -top-0.5 -right-0.5',
+        default: 'h-5 min-w-[1.25rem] px-1 text-xs top-0 right-0 translate-x-1/2 -translate-y-1/2',
+        sm: 'h-4 min-w-4 px-0.5 text-xs leading-4 top-0 right-0 translate-x-1/2 -translate-y-1/2',
         dot: 'h-2.5 w-2.5 p-0 -top-0.5 -right-0.5',
       },
     },
@@ -77,6 +80,10 @@ export interface IndicatorProps
 /**
  * Composant générique permettant d'ajouter une pastille (notification, badge numérique)
  * sur n'importe quel élément (souvent une icône).
+ *
+ * La pastille chiffrée est centrée sur le coin haut droit de l'élément enveloppé et en
+ * déborde de moitié : prévoir un peu d'espace autour. Sur un bouton à libellé, envelopper
+ * le bouton entier, pas son texte, pour que le nombre ne recouvre pas les lettres.
  *
  * @example
  * ```tsx

@@ -4,6 +4,7 @@ import {
   AvatarFallback,
   AvatarImage,
   Box,
+  Button,
   Flex,
   Grid,
   Indicator,
@@ -30,7 +31,8 @@ const meta = {
 - une catégorie ou un filtre → \`Tag\`.
 
 **Bonnes pratiques :**
-- \`Indicator\` enveloppe l'élément : \`<Indicator count={3}><Button … /></Indicator>\`.
+- \`Indicator\` enveloppe l'élément : \`<Indicator count={3}><Button … /></Indicator>\`. Sur un bouton à libellé, envelopper le bouton entier, jamais son texte : la pastille recouvrirait les lettres.
+- La pastille chiffrée est centrée sur le coin haut droit et en déborde de moitié : laisser un peu d'espace autour. Le point (\`size="dot"\`) reste rentré dans le coin, pour toucher le cercle d'un avatar.
 - La pastille n'a pas de texte accessible : porter l'information dans le nom de l'élément (\`aria-label="Notifications, 3 non lues"\`).
 - \`show={count > 0}\` masque la pastille sans retirer l'élément ; \`max\` (99 par défaut) tronque l'affichage en « 99+ ».
 - \`variant\` : \`default\` (rouge), \`success\`, \`warning\`, \`info\` ou une couleur d'accentuation ; \`size\` : \`default\`, \`sm\`, \`dot\`.
@@ -201,6 +203,19 @@ export const OnAvatar: Story = {
         <AvatarImage src="https://github.com/shadcn.png" alt="@shadcn" />
         <AvatarFallback>CN</AvatarFallback>
       </Avatar>
+    ),
+  },
+}
+
+/** Sur un bouton à libellé : la pastille enveloppe le bouton, pas son texte. */
+export const OnButton: Story = {
+  args: {
+    count: 4,
+    'aria-hidden': true,
+    children: (
+      <Button variant="tertiary" aria-label="Messages, 4 non lus">
+        Messages
+      </Button>
     ),
   },
 }
