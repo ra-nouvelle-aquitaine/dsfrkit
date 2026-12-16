@@ -55,7 +55,7 @@ Un seul menu est ouvert à la fois. Il se referme avec **Échap** (le focus revi
 
 **Bonnes pratiques :**
 - \`isActive\` se calcule depuis la route courante : sur le \`NavigationItem\` de la page, et sur le \`NavigationMenu\`, \`NavigationMegaMenu\` ou \`NavigationSection\` qui la contient.
-- En menu latéral, seul le \`NavigationItem\` courant porte le trait, le fond et \`aria-current\`, comme \`fr-sidemenu\` ; la \`NavigationSection\` qui le contient (\`isActive\`) n'a que son titre en bleu, pour ne pas doubler l'indication.
+- En menu latéral, comme \`fr-sidemenu\` : la \`NavigationSection\` qui contient la page (\`isActive\`) reçoit \`aria-current="true"\`. Ouverte, seul le \`NavigationItem\` courant porte le trait et le fond, la section n'a que son titre en bleu ; fermée, la section garde aussi le trait, pour ne pas reposer sur la seule couleur.
 - Liens internes par \`href="/…"\` : avec \`RouterProvider\`, ils passent par le routeur.
 - \`aria-label\` vaut « Menu principal » ou « Menu latéral » par défaut ; le changer si la page compte plusieurs navigations du même type.
 - Dans \`Header\`, la navigation reçoit \`id="main-navigation"\`, cible de « Aller à la navigation » dans \`SkipLinks\`, et n'affiche pas de bouton mobile à elle. Hors \`Header\`, une navigation horizontale affiche sous \`lg\` un bouton « Menu » (ou \`title\`).
