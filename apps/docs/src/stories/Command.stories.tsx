@@ -30,7 +30,12 @@ const meta = {
 
 **Quand l'utiliser ?** Pour rechercher très rapidement dans de grandes listes d'éléments (ex: une très longue liste de pays, un référentiel métier complet), ou pour offrir une arborescence de navigation rapide au clavier entre toutes les pages de l'application.
 
-**Alternative :** Pour une simple liste de quelques dizaines d'options maximum au sein d'un formulaire strict, privilégiez le \`Select\`.`,
+**Alternative :** Pour une simple liste de quelques dizaines d'options maximum au sein d'un formulaire strict, privilégiez le \`Select\`.
+
+**Bonnes pratiques :**
+- \`CommandDialog\` reçoit un \`title\` (par défaut « Palette de commandes ») et une \`description\` facultative : ils sont masqués à l'écran mais lus à l'ouverture, et donnent son nom accessible au dialogue. Nommez-le d'après ce qu'il cherche (« Rechercher une page »).
+- Ne passez pas de \`ModalTitle\` en enfant en plus de \`title\` : le dialogue aurait deux titres.
+- Le bouton « Fermer » reste en haut à droite, centré dans la bande du champ de recherche, qui lui réserve sa place.`,
       },
     },
     layout: 'centered',
@@ -146,8 +151,33 @@ export const Default: Story = {
   },
 }
 
-export const DialogExample: Story = {
-  render: () => {
+export const DialogExample: StoryObj<typeof CommandDialog> = {
+  args: {
+    title: 'Rechercher une action',
+    description:
+      'Saisissez quelques lettres puis choisissez une action avec les flèches et Entrée.',
+  },
+  argTypes: {
+    title: {
+      control: 'text',
+      description: "Titre du dialogue, masqué à l'écran mais lu à l'ouverture (nom accessible).",
+      table: { type: { summary: 'ReactNode' }, defaultValue: { summary: 'Palette de commandes' } },
+    },
+    description: {
+      control: 'text',
+      description: "Description facultative du dialogue, masquée à l'écran et lue après le titre.",
+      table: { type: { summary: 'ReactNode' } },
+    },
+  },
+  parameters: {
+    docs: {
+      description: {
+        story:
+          "`CommandDialog` ouvre la palette dans une modale (⌘K / Ctrl+K). `title` et `description` sont lus par les lecteurs d'écran à l'ouverture sans encombrer l'affichage.",
+      },
+    },
+  },
+  render: ({ title, description }) => {
     const [open, setOpen] = useState(false)
 
     useEffect(() => {
@@ -175,7 +205,7 @@ export const DialogExample: Story = {
             <Kbd>⌘K</Kbd>
           </Box>
         </Button>
-        <CommandDialog open={open} onOpenChange={setOpen}>
+        <CommandDialog open={open} onOpenChange={setOpen} title={title} description={description}>
           <CommandInput placeholder="Tapez une commande ou effectuez une recherche..." />
           <CommandList>
             <CommandEmpty>Aucun résultat trouvé.</CommandEmpty>

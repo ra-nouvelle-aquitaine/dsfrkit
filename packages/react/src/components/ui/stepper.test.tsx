@@ -93,4 +93,26 @@ describe('Component: Stepper (DSFR)', () => {
       expect(segment).toHaveAttribute('aria-hidden', 'true')
     }
   })
+
+  it('rend le titre en h2 par défaut', () => {
+    const { container } = render(<Stepper steps={steps} currentStep={1} />)
+    expect(container.querySelector('h2')).toHaveTextContent('Identité')
+  })
+
+  it.each(['h3', 'h4', 'h5', 'h6'] as const)(
+    'rend le titre au niveau demandé par `titleAs="%s"`',
+    (niveau) => {
+      render(<Stepper steps={steps} currentStep={1} titleAs={niveau} />)
+      const titre = screen.getByRole('heading', { level: Number(niveau.slice(1)) })
+      expect(titre.tagName).toBe(niveau.toUpperCase())
+      expect(titre).toHaveTextContent('Identité')
+      expect(titre).toHaveClass('text-lg', 'font-bold')
+    }
+  )
+
+  it('rend le titre en paragraphe avec `titleAs="p"`, sans titre de section', () => {
+    const { container } = render(<Stepper steps={steps} currentStep={1} titleAs="p" />)
+    expect(screen.queryByRole('heading')).not.toBeInTheDocument()
+    expect(container.querySelector('p')).toHaveTextContent('Identité')
+  })
 })

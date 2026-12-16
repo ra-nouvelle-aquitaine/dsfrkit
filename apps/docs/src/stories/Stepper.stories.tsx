@@ -4,6 +4,7 @@ import {
   Calendar,
   Checkbox,
   Flex,
+  Heading,
   Input,
   Popover,
   PopoverContent,
@@ -24,6 +25,10 @@ const meta = {
     docs: {
       description: {
         component: `Indicateur d'étapes indiquant la progression au travers d'un formulaire fractionné (wizard).
+
+**Bonnes pratiques :**
+- \`titleAs\` pour respecter la hiérarchie : le titre de l'étape courante est un \`h2\` par défaut ; passez \`h3\` (ou plus bas) quand l'indicateur se trouve sous un titre de section de niveau 2, ou \`p\` s'il ne doit pas créer de titre. Le style visuel ne change pas.
+- Une couleur d'étape (\`variant\`, \`currentStepVariant\`) ne porte jamais l'information à elle seule : dites aussi l'état dans le texte.
 `,
       },
     },
@@ -41,6 +46,16 @@ const meta = {
       control: 'number',
       description: "Index de l'étape courante (commence à 1)",
       table: { type: { summary: 'number' } },
+    },
+    titleAs: {
+      control: 'select',
+      options: ['h2', 'h3', 'h4', 'h5', 'h6', 'p'],
+      description:
+        "Niveau du titre de l'étape courante, à adapter à la hiérarchie de la page. Le style visuel ne change pas.",
+      table: {
+        type: { summary: "'h2' | 'h3' | 'h4' | 'h5' | 'h6' | 'p'" },
+        defaultValue: { summary: 'h2' },
+      },
     },
     animated: {
       control: 'boolean',
@@ -150,6 +165,27 @@ export const FailedCurrentStep: Story = {
       },
     },
   },
+}
+
+export const HeadingLevel: Story = {
+  name: 'Niveau de titre adapté',
+  args: { steps, currentStep: 2, titleAs: 'h3' },
+  parameters: {
+    docs: {
+      description: {
+        story:
+          'Ici l\'indicateur se trouve sous un titre de section de niveau 2 : `titleAs="h3"` rend le titre de l\'étape en `h3` pour garder une hiérarchie de titres continue, sans changer son apparence.',
+      },
+    },
+  },
+  render: (args) => (
+    <section>
+      <Heading as="h2" className="mb-6">
+        Demande de bourse
+      </Heading>
+      <Stepper {...args} />
+    </section>
+  ),
 }
 
 type FormValues = {
