@@ -57,3 +57,6 @@ clauderc.md
 llm-instructions.md
 AGENTS.md
 .github/copilot-instructions.md
+
+# Captures des outils de test navigateur
+.playwright-mcp/
