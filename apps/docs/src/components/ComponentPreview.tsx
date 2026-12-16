@@ -41,6 +41,7 @@ import {
   Tag,
   Text,
   toast,
+  useMediaQuery,
 } from '@dsfrkit/react'
 import { type FormEvent, useEffect, useRef, useState } from 'react'
 import { DSFRKitLogo } from './DSFRKitLogo'
@@ -133,15 +134,20 @@ function ListePreview({
   onOpen,
   onDelete,
   onNew,
+  fenetre,
 }: {
   dossiers: Dossier[]
   onOpen: (dossier: Dossier) => void
   onDelete: (dossier: Dossier) => void
   onNew: () => void
+  /** Corps de la fenêtre où ouvrir le tiroir de filtres, ou plein écran si absent. */
+  fenetre?: HTMLElement | null
 }) {
   const [filtres, setFiltres] = useState<Statut[]>([])
   const [brouillon, setBrouillon] = useState<Statut[]>([])
   const [filtresOuverts, setFiltresOuverts] = useState(false)
+  // Le tiroir s'ouvre par programme, sans SheetTrigger : on rend le focus au bouton à la main.
+  const boutonFiltres = useRef<HTMLButtonElement>(null)
   const visibles = filtres.length
     ? dossiers.filter((dossier) => filtres.includes(dossier.statut))
     : dossiers
@@ -166,6 +172,7 @@ function ListePreview({
         </div>
         <div className="flex flex-wrap gap-2">
           <Button
+            ref={boutonFiltres}
             type="button"
             variant="secondary"
             size="sm"
@@ -275,7 +282,15 @@ function ListePreview({
       </Table>
 
       <Sheet open={filtresOuverts} onOpenChange={setFiltresOuverts}>
-        <SheetContent side="right" className="overflow-y-auto">
+        <SheetContent
+          container={fenetre}
+          side="right"
+          className="scroll-mt-20 overflow-y-auto"
+          onCloseAutoFocus={(event) => {
+            event.preventDefault()
+            boutonFiltres.current?.focus()
+          }}
+        >
           <form onSubmit={appliquer} className="flex h-full flex-col">
             <SheetHeader className="pr-24">
               <SheetTitle>Filtres</SheetTitle>
@@ -662,8 +677,15 @@ export function ComponentPreview() {
   const [ficheId, setFicheId] = useState(dossiersInitiaux[0].numero)
   const ecranRef = useRef<HTMLDivElement>(null)
   const supprime = useRef(false)
+  // Corbeille qui a ouvert la confirmation : elle reprend le focus si on annule.
+  const corbeille = useRef<HTMLElement | null>(null)
   // Élément qui a ouvert le tiroir : il reprend le focus à la fermeture.
   const declencheur = useRef<HTMLElement | null>(null)
+  // Tiroirs et modale s'ouvrent dans le corps de la fenêtre sur grand écran ; sur mobile,
+  // la fenêtre est trop étroite et trop haute : ils gardent tout l'écran.
+  const [corps, setCorps] = useState<HTMLDivElement | null>(null)
+  const dansLaFenetre = useMediaQuery('(min-width: 48em)')
+  const fenetre = dansLaFenetre ? corps : undefined
 
   const ouvrir = (dossier: Dossier) => {
     const actif = document.activeElement
@@ -714,82 +736,91 @@ export function ComponentPreview() {
             transport-scolaire.example/gestion/{ecranCourant.chemin}
           </span>
         </div>
-        {/* En-tête du service fictif */}
-        <div className="flex items-center justify-between gap-4 border-b border-border px-4 py-3 md:px-6">
-          <span className="flex items-center gap-3">
-            <DSFRKitLogo className="h-8 w-8" />
-            <span className="font-bold text-foreground-title">Transport scolaire</span>
-          </span>
-          <span className="hidden text-sm text-foreground-muted sm:inline">
-            Espace gestionnaire · Sophie Laurent
-          </span>
-        </div>
-        <Notice variant="info" title="Maintenance samedi de 8 h à 12 h" closable>
-          Le dépôt de dossiers sera indisponible pendant l'intervention.
-        </Notice>
-
-        <div className="grid md:grid-cols-[13rem_minmax(0,1fr)]">
-          <div className="border-b border-border md:border-b-0 md:border-r">
-            <Navigation
-              orientation="vertical"
-              title="Menu du service"
-              aria-label="Menu du service fictif"
-              className="md:py-4"
-            >
-              {ecrans.map((item) => (
-                <NavigationItem
-                  key={item.id}
-                  href={`#apercu-${item.id}`}
-                  isActive={ecran === item.id}
-                  onClick={(event) => {
-                    event.preventDefault()
-                    aller(item.id)
-                  }}
-                >
-                  {item.label}
-                </NavigationItem>
-              ))}
-            </Navigation>
+        {/* Corps de la fenêtre : tiroirs et modale s'y ouvrent */}
+        <div ref={setCorps} className="relative overflow-hidden">
+          {/* En-tête du service fictif */}
+          <div className="flex items-center justify-between gap-4 border-b border-border px-4 py-3 md:px-6">
+            <span className="flex items-center gap-3">
+              <DSFRKitLogo className="h-8 w-8" />
+              <span className="font-bold text-foreground-title">Transport scolaire</span>
+            </span>
+            <span className="hidden text-sm text-foreground-muted sm:inline">
+              Espace gestionnaire · Sophie Laurent
+            </span>
           </div>
-          <section
-            ref={ecranRef}
-            tabIndex={-1}
-            aria-label={ecranCourant.label}
-            className="min-w-0 p-4 outline-none md:p-8"
-          >
-            <div key={ecran} className="swap-in">
-              {ecran === 'liste' && (
-                <ListePreview
-                  dossiers={dossiers}
-                  onOpen={ouvrir}
-                  onDelete={setASupprimer}
-                  onNew={() => aller('formulaire')}
-                />
-              )}
-              {ecran === 'fiche' && fiche && (
-                <FichePreview
-                  key={fiche.numero}
-                  dossier={fiche}
-                  onStatut={(statut) =>
-                    setDossiers((current) =>
-                      current.map((dossier) =>
-                        dossier.numero === fiche.numero ? { ...dossier, statut } : dossier
-                      )
-                    )
-                  }
-                />
-              )}
-              {ecran === 'formulaire' && <FormulairePreview />}
+          <Notice variant="info" title="Maintenance samedi de 8 h à 12 h" closable>
+            Le dépôt de dossiers sera indisponible pendant l'intervention.
+          </Notice>
+
+          <div className="grid md:grid-cols-[13rem_minmax(0,1fr)]">
+            <div className="border-b border-border md:border-b-0 md:border-r">
+              <Navigation
+                orientation="vertical"
+                title="Menu du service"
+                aria-label="Menu du service fictif"
+                className="md:py-4"
+              >
+                {ecrans.map((item) => (
+                  <NavigationItem
+                    key={item.id}
+                    href={`#apercu-${item.id}`}
+                    isActive={ecran === item.id}
+                    onClick={(event) => {
+                      event.preventDefault()
+                      aller(item.id)
+                    }}
+                  >
+                    {item.label}
+                  </NavigationItem>
+                ))}
+              </Navigation>
             </div>
-          </section>
+            <section
+              ref={ecranRef}
+              tabIndex={-1}
+              aria-label={ecranCourant.label}
+              className="min-w-0 p-4 outline-none md:p-8"
+            >
+              <div key={ecran} className="swap-in">
+                {ecran === 'liste' && (
+                  <ListePreview
+                    dossiers={dossiers}
+                    onOpen={ouvrir}
+                    onDelete={(dossier) => {
+                      const actif = document.activeElement
+                      corbeille.current = actif instanceof HTMLElement ? actif : null
+                      setASupprimer(dossier)
+                    }}
+                    onNew={() => aller('formulaire')}
+                    fenetre={fenetre}
+                  />
+                )}
+                {ecran === 'fiche' && fiche && (
+                  <FichePreview
+                    key={fiche.numero}
+                    dossier={fiche}
+                    onStatut={(statut) =>
+                      setDossiers((current) =>
+                        current.map((dossier) =>
+                          dossier.numero === fiche.numero ? { ...dossier, statut } : dossier
+                        )
+                      )
+                    }
+                  />
+                )}
+                {ecran === 'formulaire' && <FormulairePreview />}
+              </div>
+            </section>
+          </div>
         </div>
       </div>
 
       {/* Aperçu d'un dossier : un seul tiroir, piloté par la ligne choisie */}
       <Sheet open={ouvert !== null} onOpenChange={(open) => !open && setOuvert(null)}>
         <SheetContent
+          container={fenetre}
           side="right"
-          className="overflow-y-auto sm:max-w-lg"
+          className="scroll-mt-20 overflow-y-auto sm:max-w-lg"
           onCloseAutoFocus={(event) => {
             // Retour sur l'élément déclencheur, ou sur l'écran s'il a changé.
             event.preventDefault()
@@ -846,14 +877,17 @@ export function ComponentPreview() {
       {/* Confirmation de suppression */}
       <Modal open={aSupprimer !== null} onOpenChange={(open) => !open && setASupprimer(null)}>
         <ModalContent
+          container={fenetre}
           size="sm"
+          className="scroll-mt-20"
           onCloseAutoFocus={(event) => {
-            // La ligne supprimée n'existe plus : le focus revient sur l'écran.
-            if (supprime.current) {
-              event.preventDefault()
-              supprime.current = false
-              ecranRef.current?.focus({ preventScroll: true })
-            }
+            // Annulation : retour sur la corbeille. Suppression : la ligne n'existe plus,
+            // le focus revient sur l'écran.
+            event.preventDefault()
+            const cible = corbeille.current
+            if (!supprime.current && cible?.isConnected) cible.focus()
+            else ecranRef.current?.focus({ preventScroll: true })
+            supprime.current = false
           }}
         >
           <ModalHeader>
