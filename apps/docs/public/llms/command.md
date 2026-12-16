@@ -24,8 +24,9 @@ Boîte de recherche avancée filtrable (type Palette de commandes / Spotlight), 
 Palette de commandes dans une modale (raccourci ⌘K / Ctrl+K le plus souvent).
 
 Le titre et la description sont rendus en `sr-only` : la palette garde son allure compacte
-tout en ayant un nom accessible. Ne passez pas de `ModalTitle` en enfant en plus de `title` :
-le dialogue aurait deux titres.
+tout en ayant un nom accessible. Un `ModalTitle` ou un `ModalDescription` passé en enfant
+remplace le titre ou la description par défaut ; ne le combinez pas avec `title` ou
+`description`, le dialogue en aurait deux.
 
 Le bouton « Fermer » de la modale reste en haut à droite, centré dans la bande du champ
 de recherche, qui lui réserve sa place pour que le texte saisi ne passe pas dessous.

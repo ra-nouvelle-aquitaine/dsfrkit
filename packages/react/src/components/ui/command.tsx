@@ -37,11 +37,24 @@ export interface CommandDialogProps extends DialogProps {
 }
 
 /**
+ * Cherche un élément du type donné parmi les enfants, fragments et éléments imbriqués compris.
+ * Sert à ne pas doubler le titre ou la description qu'un appelant passe déjà en enfant.
+ */
+function hasChildOfType(children: React.ReactNode, type: React.ElementType): boolean {
+  return React.Children.toArray(children).some(
+    (child) =>
+      React.isValidElement<{ children?: React.ReactNode }>(child) &&
+      (child.type === type || hasChildOfType(child.props.children, type))
+  )
+}
+
+/**
  * Palette de commandes dans une modale (raccourci ⌘K / Ctrl+K le plus souvent).
  *
  * Le titre et la description sont rendus en `sr-only` : la palette garde son allure compacte
- * tout en ayant un nom accessible. Ne passez pas de `ModalTitle` en enfant en plus de `title` :
- * le dialogue aurait deux titres.
+ * tout en ayant un nom accessible. Un `ModalTitle` ou un `ModalDescription` passé en enfant
+ * remplace le titre ou la description par défaut ; ne le combinez pas avec `title` ou
+ * `description`, le dialogue en aurait deux.
  *
  * Le bouton « Fermer » de la modale reste en haut à droite, centré dans la bande du champ
  * de recherche, qui lui réserve sa place pour que le texte saisi ne passe pas dessous.
@@ -54,12 +67,14 @@ export interface CommandDialogProps extends DialogProps {
  * </CommandDialog>
  * ```
  */
-const CommandDialog = ({
-  children,
-  title = 'Palette de commandes',
-  description,
-  ...props
-}: CommandDialogProps) => {
+const CommandDialog = ({ children, title, description, ...props }: CommandDialogProps) => {
+  // Le titre par défaut n'est rendu que si l'appelant n'en fournit aucun, ni par `title`
+  // ni par un `ModalTitle` enfant : deux titres donneraient un nom accessible faux.
+  const hasChildTitle = hasChildOfType(children, ModalTitle)
+  const hasChildDescription = hasChildOfType(children, ModalDescription)
+  const titleToRender = title ?? (hasChildTitle ? undefined : 'Palette de commandes')
+  const hasDescription = description !== undefined || hasChildDescription
+
   return (
     <Modal {...props}>
       {/*
@@ -71,9 +86,11 @@ const CommandDialog = ({
       <ModalContent
         className="overflow-hidden p-0 elevation-lifted sm:max-w-[500px] md:p-0 [&>button:last-child]:right-2 [&>button:last-child]:top-2"
         // Sans description, on le dit explicitement à Radix pour éviter son avertissement.
-        {...(description === undefined ? { 'aria-describedby': undefined } : {})}
+        {...(hasDescription ? {} : { 'aria-describedby': undefined })}
       >
-        <ModalTitle className="sr-only">{title}</ModalTitle>
+        {titleToRender !== undefined && (
+          <ModalTitle className="sr-only">{titleToRender}</ModalTitle>
+        )}
         {description !== undefined && (
           <ModalDescription className="sr-only">{description}</ModalDescription>
         )}

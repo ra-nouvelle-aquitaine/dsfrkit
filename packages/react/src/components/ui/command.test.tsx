@@ -11,7 +11,7 @@ import {
   vi,
 } from 'vitest'
 import { CommandDialog, CommandEmpty, CommandInput, CommandItem, CommandList } from './command'
-import { ModalTitle } from './modal'
+import { ModalDescription, ModalTitle } from './modal'
 
 // cmdk mesure sa liste et fait défiler l'élément actif : jsdom ne fournit ni l'un ni l'autre.
 beforeAll(() => {
@@ -77,5 +77,48 @@ describe('Component: CommandDialog', () => {
       </CommandDialog>
     )
     expect(screen.getByRole('dialog', { name: 'Rechercher une page' })).toBeInTheDocument()
+  })
+
+  it('ne double pas le titre quand un ModalTitle est passé en enfant', () => {
+    render(
+      <CommandDialog open>
+        <ModalTitle>Aller à une page</ModalTitle>
+        <CommandInput placeholder="Rechercher..." />
+      </CommandDialog>
+    )
+    const dialogue = screen.getByRole('dialog', { name: 'Aller à une page' })
+    expect(screen.queryByText('Palette de commandes')).not.toBeInTheDocument()
+    // Un seul titre, donc un seul identifiant référencé par aria-labelledby.
+    const titres = dialogue.querySelectorAll(`[id="${dialogue.getAttribute('aria-labelledby')}"]`)
+    expect(titres).toHaveLength(1)
+    expect(dialogue).not.toHaveAttribute('aria-describedby')
+  })
+
+  it('relie une ModalDescription passée en enfant, même imbriquée, sans en ajouter une autre', () => {
+    render(
+      <CommandDialog open>
+        <div>
+          <ModalTitle>Aller à une page</ModalTitle>
+          <ModalDescription>Toutes les pages du site.</ModalDescription>
+        </div>
+        <CommandInput placeholder="Rechercher..." />
+      </CommandDialog>
+    )
+    const dialogue = screen.getByRole('dialog', { name: 'Aller à une page' })
+    expect(dialogue).toHaveAccessibleDescription('Toutes les pages du site.')
+    const description = screen.getByText('Toutes les pages du site.')
+    expect(dialogue).toHaveAttribute('aria-describedby', description.id)
+    expect(screen.queryByText('Palette de commandes')).not.toBeInTheDocument()
+  })
+
+  it('garde le titre par défaut sans ModalTitle enfant ni prop title', () => {
+    render(
+      <CommandDialog open>
+        <div>
+          <CommandInput placeholder="Rechercher..." />
+        </div>
+      </CommandDialog>
+    )
+    expect(screen.getByRole('dialog', { name: 'Palette de commandes' })).toBeInTheDocument()
   })
 })
