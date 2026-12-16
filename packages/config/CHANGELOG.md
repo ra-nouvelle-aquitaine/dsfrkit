@@ -1,3 +1,20 @@
+# [v1.5.0](https://github.com/ra-nouvelle-aquitaine/dsfrkit/compare/@dsfrkit/config@1.4.2...@dsfrkit/config@1.5.0) (2026-12-16)
+
+## ✨ Nouvelles fonctionnalités
+- [`d23f349`](https://github.com/ra-nouvelle-aquitaine/dsfrkit/commit/d23f349)  stepper : animer l&#x27;étape en cours et colorer son état (animated, currentStepVariant) (#5) (Issues: [`#5`](https://github.com/ra-nouvelle-aquitaine/dsfrkit/issues/5))
+
+## 🐛 Corrections de bugs
+- [`b754cbb`](https://github.com/ra-nouvelle-aquitaine/dsfrkit/commit/b754cbb)  config : variantes dark: appliquées aux descendants du thème 
+
+## 📝 Documentation
+- [`e269f98`](https://github.com/ra-nouvelle-aquitaine/dsfrkit/commit/e269f98)  paquets : métadonnées npm, readme et usage avec un assistant ia 
+
+
+
+### Dependencies
+
+* **@dsfrkit/tokens:** upgraded to 1.5.2
+
 # [v1.4.2](https://github.com/ra-nouvelle-aquitaine/dsfrkit/compare/@dsfrkit/config@1.4.1...@dsfrkit/config@1.4.2) (2026-12-04)
 
 
