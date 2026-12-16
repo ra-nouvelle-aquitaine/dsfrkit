@@ -9,3 +9,38 @@
     @apply font-marianne bg-background text-foreground;
   }
 }
+/*
+ * Mouvement sobre, dans l'esprit du DSFR : seulement opacity et transform,
+ * 150 à 400 ms, et rien du tout pour qui demande moins d'animations.
+ */
+@media (prefers-reduced-motion: no-preference) {
+  /* Apparition au défilement : voir src/components/Reveal.tsx */
+  [data-reveal] {
+    transition:
+      opacity 400ms cubic-bezier(0.2, 0.7, 0.2, 1),
+      transform 400ms cubic-bezier(0.2, 0.7, 0.2, 1);
+    transition-delay: var(--reveal-delay, 0ms);
+  }
+  [data-reveal="hidden"] {
+    opacity: 0;
+    transform: translateY(1rem);
+  }
+
+  /* Surface cliquable qui se soulève légèrement au survol et au focus */
+  .hover-lift {
+    transition: transform 200ms ease-out;
+  }
+  .hover-lift:hover,
+  .hover-lift:focus-within {
+    transform: translateY(-0.25rem);
+  }
+
+  /* Flèche qui avance au survol d'un lien d'action */
+  .hover-nudge svg {
+    transition: transform 150ms ease-out;
+  }
+  .hover-nudge:hover svg,
+  .hover-nudge:focus-visible svg {
+    transform: translateX(0.25rem);
+  }
+}

@@ -1,9 +1,46 @@
 # Exemple React + Vite
 
-Application de démonstration de DSFRKit, publiée sur [ra-nouvelle-aquitaine.github.io/dsfrkit/example](https://ra-nouvelle-aquitaine.github.io/dsfrkit/example/). Elle assemble les composants de `@dsfrkit/react` dans deux gabarits, accessibles par un sélecteur en haut de page :
+Application de démonstration de DSFRKit, publiée sur [ra-nouvelle-aquitaine.github.io/dsfrkit/example](https://ra-nouvelle-aquitaine.github.io/dsfrkit/example/). Elle sert de référence aux développeurs comme aux agents IA : chaque écran applique les règles de choix des composants (quelle superposition, quel message, quel champ) et le dit en commentaire.
 
-- **Standard** — site vitrine ou portail public : liens d'évitement, en-tête DSFR avec menus déroulants et méga-menu, bandeau d'information, fil d'Ariane, tuiles à pictogrammes, sommaire, formulaire complet (dont radios riches) avec notifications toast, lettre d'information et pied de page ;
-- **Dashboard** — application métier : menu latéral, tableau de dossiers, indicateurs de progression, notifications.
+Elle met en scène **Écoliance**, un service public **fictif** d’aides à la scolarité : aides, démarches, élèves, établissements, numéros (`01 99 00 00 00`) et adresses (`*.example`) sont inventés. Un bandeau le rappelle sur le site public, le pied de page et le menu de l’espace de gestion aussi.
+
+## Écrans
+
+| Adresse | Écran | Ce qu’il montre |
+|---|---|---|
+| `#/` | Accueil du site public | En-tête avec méga-menu, `Notice`, tuiles (`Tile`), actualités (`Card`), `Callout`, lettre d’information (`Follow`), pied de page |
+| `#/aides/:id` | Page d’une aide | Fil d’Ariane, `Summary`, `DataList`, `Highlight`, `Callout`, FAQ en `Accordion` |
+| `#/aides/:id/demande` | Demande en ligne (famille) | Formulaire en étapes ; succès en `Alert` qui reste affiché (la référence est à conserver) |
+| `#/composants` | Démonstration des composants | Chaque composant avec la règle qui dit quand l’utiliser |
+| `#/gestion` | Tableau de bord | Indicateurs, demandes prioritaires (`Table`), objectifs (`Progress`) |
+| `#/gestion/demandes` | Liste des demandes | Recherche, filtres dans un `Sheet`, colonnes dans un `Popover`, filtres actifs en `Tag`, sélection par `Checkbox`, aperçu dans un `Sheet`, suppression confirmée par une `Modal size="sm"`, pagination, état vide, `Skeleton` au chargement |
+| `#/gestion/demandes/:id` | Fiche d’une demande | Page partageable : `Tabs` Informations / Documents / Historique, `DataList`, demande de pièce en `Modal` (tâche courte), suppression confirmée |
+| `#/gestion/demandes/nouvelle` | Enregistrer une demande (agent) | `Stepper`, `DatePicker`, `Select` (7 classes), `Autocomplete` (64 établissements avec commune et UAI), `RadioGroup` riche, `Upload`, récapitulatif, `Alert` d’erreur, `toast()` de succès |
+
+Les pages institutionnelles du pied de page n’existent pas : elles mènent à la page 404. Pour voir l’échec d’enregistrement du formulaire, saisir « Erreur » comme nom de l’élève.
+
+## Organisation des fichiers
+
+```
+src/
+├── main.tsx                 ThemeProvider (un seul, à la racine)
+├── App.tsx                  table des routes, TooltipProvider, un seul <Toaster />
+├── layouts/
+│   ├── PublicLayout.tsx     site public : SkipLinks, Header + Navigation, Notice, Follow, Footer
+│   └── GestionLayout.tsx    espace de gestion : Header avec actions, menu latéral, titre h1 et actions
+├── pages/
+│   ├── public/              AccueilPage, AidePage, DemandeEnLignePage, ComposantsPage
+│   ├── gestion/             TableauDeBordPage, DemandesPage, DemandeDetailPage, NouvelleDemandePage
+│   └── NotFoundPage.tsx
+├── components/              DemandeForm (formulaire en étapes partagé), FiltresDemandesSheet,
+│                            DemandeApercuSheet, NotificationsPopover, CommandPalette, PageBreadcrumb,
+│                            StatutBadge, FieldError
+└── lib/                     données fictives (aides, établissements, demandes), routeur, utilitaires
+```
+
+Le routage passe par le fragment d’adresse (`#/gestion/demandes`) : le site est publié en statique sur GitHub Pages, sans serveur pour renvoyer `index.html` sur une adresse profonde. Les fragments sans `/` (`#main-content`, `#faq`) restent des ancres. Dans une vraie application, utiliser react-router ou TanStack Router avec `RouterProvider`. À chaque changement d’écran, le titre de l’onglet change et le focus va sur `<main>`.
+
+Les données sont en mémoire (`src/lib/demandes.ts`), avec des délais simulés : aucune API.
 
 ## Lancer l'exemple
 
