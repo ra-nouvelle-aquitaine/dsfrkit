@@ -703,7 +703,7 @@ export interface NavigationItemProps extends React.AnchorHTMLAttributes<HTMLAnch
   /**
    * Valeur d'`aria-current` posée quand `isActive` est vrai. Par défaut `"page"`.
    * Un menu d'ancres de la même page prend `"location"` ; `false` n'en pose aucun.
-   * Sans `isActive`, l'attribut n'est jamais posé.
+   * `isActive={false}` n'en pose aucun ; sans `isActive`, la valeur passée est transmise telle quelle.
    */
   'aria-current'?: React.AriaAttributes['aria-current']
   /**
@@ -726,16 +726,20 @@ const NavigationItem = React.forwardRef<HTMLAnchorElement, NavigationItemProps>(
       icon,
       iconPosition = 'start',
       onClick,
-      'aria-current': ariaCurrentProp = 'page',
+      'aria-current': ariaCurrentProp,
       ...props
     },
     ref
   ) => {
     const { orientation, depth, panel, setOpenMenu } = React.useContext(NavigationContext)
+    // isActive absent : la valeur passée est transmise telle quelle (comportement historique).
+    // isActive vrai : valeur passée, « page » par défaut, rien si false. isActive faux : rien.
     const ariaCurrent =
-      isActive && ariaCurrentProp !== false && ariaCurrentProp !== 'false'
+      isActive === undefined
         ? ariaCurrentProp
-        : undefined
+        : isActive && ariaCurrentProp !== false && ariaCurrentProp !== 'false'
+          ? (ariaCurrentProp ?? 'page')
+          : undefined
     const isVertical = orientation === 'vertical'
 
     const content = (

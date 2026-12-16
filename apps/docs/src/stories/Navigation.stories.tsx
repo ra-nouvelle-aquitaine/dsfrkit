@@ -45,7 +45,7 @@ const meta = {
 - les liens du pied de page → \`Footer\` (\`FooterLinks\`, \`FooterLegalLinks\`).
 
 **Navigation principale** (\`orientation="horizontal"\`, par défaut) :
-- \`NavigationItem\` — lien direct ; \`isActive\` pose \`aria-current="page"\` et le soulignement bleu. La prop \`aria-current\` change la valeur posée sur l'élément actif : \`"location"\` pour un menu d'ancres vers les sections d'une même page, \`false\` pour n'en poser aucun ;
+- \`NavigationItem\` — lien direct ; \`isActive\` pose \`aria-current="page"\` et le soulignement bleu. La prop \`aria-current\` change la valeur posée sur l'élément actif : \`"location"\` pour un menu d'ancres vers les sections d'une même page, \`false\` pour n'en poser aucun. Passez alors \`isActive\` à chaque lien (\`true\` ou \`false\`) : sans \`isActive\`, \`aria-current\` est transmis tel quel ;
 - \`NavigationMenu\` — bouton qui déroule une liste de liens (menu) ;
 - \`NavigationMegaMenu\` — bouton qui ouvre un panneau pleine largeur avec bouton « Fermer », accroche éditoriale facultative (\`leader\`) et colonnes \`NavigationMegaMenuCategory\`.
 

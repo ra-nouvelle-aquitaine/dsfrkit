@@ -247,7 +247,7 @@ describe('Component: NavigationItem (aria-current)', () => {
           <NavigationItem href="#a" isActive aria-current="location">
             A
           </NavigationItem>
-          <NavigationItem href="#b" aria-current="location">
+          <NavigationItem href="#b" isActive={false} aria-current="location">
             B
           </NavigationItem>
           <NavigationItem href="#c" isActive aria-current="true">
@@ -265,4 +265,17 @@ describe('Component: NavigationItem (aria-current)', () => {
       expect(screen.getByRole('link', { name: 'D' })).not.toHaveAttribute('aria-current')
     }
   )
+
+  it('should pass aria-current through as before when isActive is not provided', () => {
+    renderItems(
+      <>
+        <NavigationItem href="#a" aria-current="page">
+          A
+        </NavigationItem>
+        <NavigationItem href="#b">B</NavigationItem>
+      </>
+    )
+    expect(screen.getByRole('link', { name: 'A' })).toHaveAttribute('aria-current', 'page')
+    expect(screen.getByRole('link', { name: 'B' })).not.toHaveAttribute('aria-current')
+  })
 })
