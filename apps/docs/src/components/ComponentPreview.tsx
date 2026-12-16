@@ -903,7 +903,7 @@ export function ComponentPreview() {
                 Annuler
               </Button>
             </ModalClose>
-            <Button type="button" onClick={confirmerSuppression}>
+            <Button type="button" variant="danger" onClick={confirmerSuppression}>
               Supprimer
             </Button>
           </ModalFooter>
