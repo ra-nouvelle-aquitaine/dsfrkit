@@ -51,6 +51,7 @@ export {
   navLinkVariants,
   SkipLinks,
 } from './components/navigation'
+export type { AccordionTriggerProps } from './components/ui/accordion'
 export {
   Accordion,
   AccordionContent,
@@ -63,6 +64,8 @@ export { Alert, alertVariants } from './components/ui/alert'
 export {
   Artwork,
   type ArtworkData,
+  type ArtworkLayer,
+  type ArtworkPath,
   type ArtworkProps,
   allPictograms,
   artworkByName,
@@ -143,6 +146,7 @@ export { Code, type CodeProps } from './components/ui/code'
 export {
   Command,
   CommandDialog,
+  type CommandDialogProps,
   CommandEmpty,
   CommandGroup,
   CommandInput,
@@ -268,14 +272,14 @@ export { Progress, type ProgressProps } from './components/ui/progress'
 export type { QuoteProps } from './components/ui/quote'
 // Quote
 export { Quote } from './components/ui/quote'
-export type { RadioGroupItemProps } from './components/ui/radio'
+export type { RadioGroupItemProps, RadioGroupProps } from './components/ui/radio'
 export { RadioGroup, RadioGroupItem, radioVariants } from './components/ui/radio'
 export type { RangeProps } from './components/ui/range'
 // Range (Slider)
 export { Range } from './components/ui/range'
 export { ScrollArea, ScrollBar } from './components/ui/scroll-area'
 export { Section, type SectionProps } from './components/ui/section'
-export type { SelectTriggerProps } from './components/ui/select'
+export type { SelectProps, SelectTriggerProps } from './components/ui/select'
 export {
   Select,
   SelectContent,

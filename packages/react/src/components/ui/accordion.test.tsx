@@ -73,4 +73,24 @@ describe('Component: Accordion (DSFR/Radix)', () => {
     await user.click(trigger)
     expect(trigger).toHaveAttribute('data-state', 'open')
   })
+
+  it('should wrap the trigger in an h3 by default, with an adjustable level (DSFR 1.15.4)', () => {
+    render(
+      <Accordion type="multiple">
+        <AccordionItem value="s1">
+          <AccordionTrigger>T1</AccordionTrigger>
+          <AccordionContent>C1</AccordionContent>
+        </AccordionItem>
+        <AccordionItem value="s2">
+          <AccordionTrigger titleAs="h2">T2</AccordionTrigger>
+          <AccordionContent>C2</AccordionContent>
+        </AccordionItem>
+      </Accordion>
+    )
+
+    expect(screen.getByRole('heading', { level: 3, name: 'T1' })).toHaveClass('flex')
+    expect(screen.getByRole('heading', { level: 2, name: 'T2' })).toContainElement(
+      screen.getByRole('button', { name: 'T2' })
+    )
+  })
 })

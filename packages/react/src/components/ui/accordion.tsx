@@ -74,45 +74,57 @@ const AccordionItem = React.forwardRef<
 ))
 AccordionItem.displayName = 'AccordionItem'
 
+export interface AccordionTriggerProps
+  extends React.ComponentPropsWithoutRef<typeof AccordionPrimitive.Trigger> {
+  /**
+   * Balise du titre qui porte le bouton (`fr-accordion__title`). Le DSFR
+   * (1.15.4) la rend ajustable pour suivre le plan de la page.
+   * @default 'h3'
+   */
+  titleAs?: 'h2' | 'h3' | 'h4' | 'h5' | 'h6'
+}
+
 const AccordionTrigger = React.forwardRef<
   React.ComponentRef<typeof AccordionPrimitive.Trigger>,
-  React.ComponentPropsWithoutRef<typeof AccordionPrimitive.Trigger>
->(({ className, children, ...props }, ref) => (
-  <AccordionPrimitive.Header className="flex m-0">
-    <AccordionPrimitive.Trigger
-      ref={ref}
-      className={cn(
-        'flex flex-1 items-center justify-between min-h-12 py-3 px-4 text-left',
-        'text-base leading-6 font-medium text-primary',
-        'transition-colors motion-reduce:transition-none cursor-pointer bg-transparent',
-        'hover:bg-background-hover active:bg-background-active',
-        // Section ouverte : le DSFR teinte le titre en bleu (`[aria-expanded=true]`)
-        'data-[state=open]:bg-background-open-blue-france',
-        'data-[state=open]:hover:bg-background-open-blue-france-hover',
-        'data-[state=open]:active:bg-background-open-blue-france-active',
-        'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2',
-        '[&[data-state=open]>svg]:rotate-180',
-        className
-      )}
-      {...props}
-    >
-      {children}
-      <svg
-        xmlns="http://www.w3.org/2000/svg"
-        width="16"
-        height="16"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="2.5"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        className="size-4 shrink-0 ml-4 text-primary transition-transform duration-300 motion-reduce:transition-none"
-        aria-hidden="true"
+  AccordionTriggerProps
+>(({ className, children, titleAs: Title = 'h3', ...props }, ref) => (
+  <AccordionPrimitive.Header asChild className="flex m-0">
+    <Title>
+      <AccordionPrimitive.Trigger
+        ref={ref}
+        className={cn(
+          'flex flex-1 items-center justify-between min-h-12 py-3 px-4 text-left',
+          'text-base leading-6 font-medium text-primary',
+          'transition-colors motion-reduce:transition-none cursor-pointer bg-transparent',
+          'hover:bg-background-hover active:bg-background-active',
+          // Section ouverte : le DSFR teinte le titre en bleu (`[aria-expanded=true]`)
+          'data-[state=open]:bg-background-open-blue-france',
+          'data-[state=open]:hover:bg-background-open-blue-france-hover',
+          'data-[state=open]:active:bg-background-open-blue-france-active',
+          'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2',
+          '[&[data-state=open]>svg]:rotate-180',
+          className
+        )}
+        {...props}
       >
-        <path d="m6 9 6 6 6-6" />
-      </svg>
-    </AccordionPrimitive.Trigger>
+        {children}
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          width="16"
+          height="16"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2.5"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          className="size-4 shrink-0 ml-4 text-primary transition-transform duration-300 motion-reduce:transition-none"
+          aria-hidden="true"
+        >
+          <path d="m6 9 6 6 6-6" />
+        </svg>
+      </AccordionPrimitive.Trigger>
+    </Title>
   </AccordionPrimitive.Header>
 ))
 AccordionTrigger.displayName = AccordionPrimitive.Trigger.displayName
