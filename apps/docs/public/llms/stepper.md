@@ -11,6 +11,10 @@ import type { StepperProps, StepperStep } from '@dsfrkit/react'
 ## Usage recommandé
 Indicateur d'étapes indiquant la progression au travers d'un formulaire fractionné (wizard).
 
+**Bonnes pratiques :**
+- `titleAs` pour respecter la hiérarchie : le titre de l'étape courante est un `h2` par défaut ; passez `h3` (ou plus bas) quand l'indicateur se trouve sous un titre de section de niveau 2, ou `p` s'il ne doit pas créer de titre. Le style visuel ne change pas.
+- Une couleur d'étape (`variant`, `currentStepVariant`) ne porte jamais l'information à elle seule : dites aussi l'état dans le texte.
+
 ## Documentation et exemples
 Composant Stepper (Indicateur d'étapes) DSFR — fr-stepper
 Conforme : https://www.systeme-de-design.gouv.fr/elements-d-interface/composants/indicateur-d-etapes
@@ -27,6 +31,7 @@ const steps = [
   { title: 'Confirmation' },
 ]
 <Stepper steps={steps} currentStep={3} />
+<Stepper steps={steps} currentStep={1} titleAs="h3" />
 <Stepper steps={steps} currentStep={2} animated />
 <Stepper steps={steps} currentStep={2} currentStepVariant="error" />
 ```
@@ -39,6 +44,12 @@ export interface StepperProps extends React.HTMLAttributes<HTMLDivElement> {
   currentStep: number
   /** Titre optionnel de l'étape courante */
   stepLabel?: string
+  /**
+   * Niveau du titre de l'étape courante, à adapter à la hiérarchie de la page (par exemple
+   * `h3` sous un `h2` de section). Le style visuel reste le même quel que soit le niveau.
+   * @default 'h2'
+   */
+  titleAs?: 'h2' | 'h3' | 'h4' | 'h5' | 'h6' | 'p'
   /** Orientation de la barre de progression (par défaut: horizontal) */
   orientation?: 'horizontal' | 'vertical'
   /**

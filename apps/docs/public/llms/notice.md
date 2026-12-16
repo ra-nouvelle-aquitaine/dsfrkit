@@ -15,6 +15,8 @@ Bandeau d'information importante (`fr-notice`), affiché en pleine largeur sous 
 
 **Structure :** un titre en gras (obligatoire), une description facultative (`children`) et un lien de consultation facultatif (`link`). Le bouton « Masquer le message » s'affiche avec `closable`.
 
+**Niveau de titre :** depuis le DSFR 1.15.3, le titre du bandeau est un titre de section. Passez `titleAs="h2"` (ou le niveau adapté au plan de la page) pour suivre le DSFR ; sans cette prop, le titre reste un `<div>` pour ne pas modifier le plan des pages existantes.
+
 **Types :**
 - génériques : `info` (défaut), `warning`, `alert` ;
 - vigilance météo : `weather-orange`, `weather-red`, `weather-purple` ;
@@ -36,7 +38,7 @@ importante et temporaire. Le contenu est aligné sur le conteneur de page.
 
 @example
 ```tsx
-<Notice title="Maintenance prévue">
+<Notice title="Maintenance prévue" titleAs="h2">
   Le service sera indisponible dimanche de 2h à 6h.
 </Notice>
 
@@ -72,6 +74,14 @@ export interface NoticeProps extends Omit<React.HTMLAttributes<HTMLDivElement>, 
   variant?: NoticeVariant
   /** Titre du bandeau, en gras. Obligatoire dans le DSFR. */
   title?: React.ReactNode
+  /**
+   * Balise du titre (`fr-notice__title`). Depuis le DSFR 1.15.3, le titre du
+   * bandeau est un titre de section (`h2` par défaut côté DSFR) dont le niveau
+   * s'adapte au contexte de la page : passez `titleAs="h2"` (ou le niveau
+   * adapté) pour suivre le DSFR. Le défaut `div` conserve le rendu historique.
+   * @default 'div'
+   */
+  titleAs?: 'div' | 'p' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6'
   /** Description (`fr-notice__desc`), affichée à la suite du titre. */
   children?: React.ReactNode
   /** Lien de consultation (`fr-notice__link`), affiché après la description. */

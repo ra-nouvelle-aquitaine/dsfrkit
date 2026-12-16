@@ -5,7 +5,7 @@
 ## Import
 ```tsx
 import { Artwork, allPictograms, artworkByName, artworkDark, artworkLight, artworkSystem, artworks, pictogramsByCategory } from '@dsfrkit/react'
-import type { ArtworkData, ArtworkProps } from '@dsfrkit/react'
+import type { ArtworkData, ArtworkLayer, ArtworkPath, ArtworkProps } from '@dsfrkit/react'
 ```
 
 ## Usage recommandé
@@ -23,7 +23,7 @@ Utilisation simple via la prop `name` :
 <Artwork name="light" />
 ```
 
-**${allPictograms.length} pictogrammes DSFR** répartis en 10 catégories.
+**${allPictograms.length} pictogrammes DSFR** (version ${PICTOGRAMS_DSFR_VERSION}) répartis en ${Object.keys(pictogramsByCategory).length} catégories. Une couche peut compter plusieurs chemins, chacun avec sa règle de remplissage (`fill-rule`), comme dans les SVG officiels.
 
 ## Documentation et exemples
 Composant Artwork / Pictogramme DSFR
@@ -53,6 +53,8 @@ Affiche un pictogramme officiel du DSFR avec ses 3 couches :
 /**
  * Données SVG d'un pictogramme DSFR.
  * Chaque couche (decorative, minor, major) contient un chemin SVG (path `d`).
+ * Quand une couche compte plusieurs chemins ou un remplissage `evenodd`, son
+ * détail figure dans `paths`, qui prime alors sur la chaîne pour le rendu.
  */
 export interface ArtworkData {
   /** Nom du pictogramme */
@@ -65,6 +67,22 @@ export interface ArtworkData {
   minor: string
   /** Couche majeure (élément principal) */
   major: string
+  /**
+   * Détail des chemins par couche, avec leur règle de remplissage. Facultatif :
+   * une couche absente est rendue à partir de sa chaîne.
+   */
+  paths?: Partial<Record<ArtworkLayer, ArtworkPath[]>>
+}
+
+/** Couche d'un pictogramme DSFR */
+export type ArtworkLayer = 'decorative' | 'minor' | 'major'
+
+/** Chemin SVG d'une couche de pictogramme */
+export interface ArtworkPath {
+  /** Données du chemin (attribut `d`) */
+  d: string
+  /** Règle de remplissage (`fill-rule`) du chemin. @default 'nonzero' */
+  fillRule?: 'nonzero' | 'evenodd'
 }
 
 export interface ArtworkProps extends React.SVGAttributes<SVGElement> {
