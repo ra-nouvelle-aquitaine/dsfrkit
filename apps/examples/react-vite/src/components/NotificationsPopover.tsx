@@ -41,7 +41,8 @@ export function NotificationsPopover() {
             </Button>
           </PopoverTrigger>
         </TooltipTrigger>
-        <TooltipContent>Notifications</TooltipContent>
+        {/* Outil d'en-tête, en haut de l'écran : l'infobulle s'ouvre dessous */}
+        <TooltipContent side="bottom">Notifications</TooltipContent>
       </Tooltip>
       <PopoverContent align="end" className="w-80 p-0">
         <Text weight="bold" className="m-0 border-b border-border px-4 py-3">
