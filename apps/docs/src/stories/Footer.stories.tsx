@@ -18,7 +18,15 @@ const meta = {
     layout: 'fullscreen',
     docs: {
       description: {
-        component: `Pied de page DSFR (\`fr-footer\`).
+        component: `Pied de page DSFR (\`fr-footer\`) : bloc-marque, liens institutionnels obligatoires, liens légaux et mention de licence, avec un bandeau facultatif de liens par catégorie.
+
+**Aussi appelé :** footer, pied de page, \`fr-footer\`, \`Footer\` (react-dsfr).
+
+**Quand l'utiliser ?** Sur toutes les pages, une seule fois, après le contenu principal (et après \`Follow\` s'il y en a un).
+
+**Ne pas l'utiliser pour :**
+- la navigation principale → \`Navigation\` dans \`Header\` ;
+- la lettre d'information et les réseaux sociaux → \`Follow\`, placé juste avant.
 
 **Typographie :** les tailles réduites sont celles du DSFR — 14px pour la description et les liens institutionnels, 12px pour les catégories du bandeau supérieur, les liens obligatoires et la mention de licence. Le bloc-marque, lui, est grand (\`<Logo size="lg" />\`).
 
@@ -32,6 +40,12 @@ Les liens ne sont soulignés qu'au survol, comme dans le DSFR.
 **Liens d'évitement :** \`Footer\` porte \`id="footer"\` par défaut, cible de « Aller au pied de page » dans \`SkipLinks\`.
 
 **Composition 1.2 :** des \`FooterLinks\` placés dans \`FooterContent\` restent affichés en colonnes espacées ; préférez \`FooterTop\` pour suivre le DSFR.
+
+**Bonnes pratiques :**
+- \`FooterBrand logo={<Logo size="lg" />} href="/"\`, avec \`operatorLogo\` pour le logo d'un opérateur ; la description du site va dans \`FooterContent description\` (la prop \`description\` de \`FooterBrand\` est dépréciée).
+- \`FooterLinks titleAs="h2"\` dans \`FooterTop\` pour garder une hiérarchie de titres continue.
+- \`FooterLegalLinks\` contient toujours la mention d'accessibilité avec l'état de conformité : « Accessibilité : non / partiellement / totalement conforme ».
+- Ne pas réécrire les liens institutionnels à la main : \`FooterContent\` sans enfants les fournit (\`links\` pour les remplacer, \`links={false}\` pour les retirer).
 `,
       },
     },

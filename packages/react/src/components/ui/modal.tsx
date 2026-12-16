@@ -198,7 +198,7 @@ export {
  *     </div>
  *     <ModalFooter>
  *       <ModalClose asChild>
- *         <Button variant="tertiary">Annuler</Button>
+ *         <Button variant="secondary">Annuler</Button>
  *       </ModalClose>
  *       <Button>Confirmer</Button>
  *     </ModalFooter>

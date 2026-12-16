@@ -8,17 +8,26 @@ const meta: Meta = {
   parameters: {
     docs: {
       description: {
-        component: `Bouton radio de sélection unique. L'utilisateur doit choisir une et une seule option parmi plusieurs.
+        component: `Groupe de boutons radio (\`RadioGroup\` et \`RadioGroupItem\`) pour choisir une seule option parmi quelques-unes, toutes visibles.
 
-**Quand l'utiliser ?** Pour des choix mutuellement exclusifs ayant peu d'options (ex: "Oui / Non", "Particulier / Professionnel").
+**Aussi appelé :** radio button, bouton radio, choix unique (shadcn \`RadioGroup\`, MUI \`RadioGroup\`, react-dsfr \`RadioButtons\`) ; radio riche (DSFR \`fr-radio-rich\`) avec la prop \`pictogram\`.
 
-**Alternatives :** Pour de très nombreuses options exclusives, préférez une liste déroulante (\`Select\`). Pour permettre des choix multiples, utilisez \`Checkbox\`.
+**Quand l'utiliser ?**
+- Une option parmi deux à quatre, à voir d'un coup d'œil : civilité, Oui / Non, Particulier / Professionnel, mode de retrait.
+- Options qui méritent une précision (\`hint\`) ou une illustration (\`pictogram\`, présentation riche en carte).
+
+**Ne pas l'utiliser pour :**
+- une option parmi cinq à une quinzaine, aux libellés courts : \`Select\` ;
+- une liste longue (départements, communes, établissements, personnes), chargée depuis une API, ou des options qui se ressemblent : \`Autocomplete\` ;
+- plusieurs choix possibles : une \`Checkbox\` par option dans un \`fieldset\` ;
+- un réglage qui s'applique immédiatement, sans bouton « Enregistrer » : \`Toggle\`.
 
 **Bonnes pratiques :**
-- Donnez une \`legend\` au groupe : \`RadioGroup\` rend alors un groupe DSFR complet (\`fr-fieldset\`), un \`<fieldset role="radiogroup">\` nommé par sa légende.
-- Passez l'aide et la validation au groupe avec \`hint\`, \`error\` et \`success\` : le message porte l'icône DSFR, il est relié par \`aria-describedby\`, \`error\` passe le groupe en \`aria-invalid\` et colore les options. N'écrivez pas de \`<p>\` d'erreur à la main.
-- \`required\` ajoute l'astérisque à la légende, \`aria-required\` et la validation native.
-- \`className\` règle la disposition des options (ex. \`flex flex-row gap-6\` pour un groupe en ligne).
+- Nommer le groupe avec \`legend\` : \`RadioGroup\` rend alors un groupe DSFR complet (\`fr-fieldset\`), un \`<fieldset role="radiogroup">\` nommé par sa légende. Pas de \`fieldset\` ni de \`legend\` écrits à la main ; sans \`legend\`, nommer le groupe avec \`aria-labelledby\` ou \`aria-label\`.
+- Aide et validation sur le groupe avec \`hint\`, \`error\` et \`success\` : le message porte l'icône DSFR, il est relié par \`aria-describedby\`, \`error\` passe le groupe en \`aria-invalid\` et colore les options. Pas de \`<p>\` d'erreur écrit à la main.
+- Chaque \`RadioGroupItem\` porte son \`value\` et son \`label\` ; \`hint\` ajoute une aide sous le libellé.
+- \`name\` et \`required\` sur \`RadioGroup\` pour un envoi de formulaire natif (\`required\` ajoute aussi l'astérisque à la légende et \`aria-required\`) ; \`value\` / \`onValueChange\` pour un état contrôlé.
+- En ligne : \`className="flex flex-row gap-6"\` sur \`RadioGroup\`. Radio riche : \`pictogram={<Artwork name="…" />}\` sur chaque option.
 `,
       },
     },

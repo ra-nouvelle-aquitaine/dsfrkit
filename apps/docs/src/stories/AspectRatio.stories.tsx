@@ -7,8 +7,12 @@ const meta: Meta<typeof AspectRatio> = {
   parameters: {
     docs: {
       description: {
-        component: `Affiche du contenu dans un ratio d'aspect spécifique (ex: 16/9, 4/3, 1/1). 
-        Très utile pour les images, les vidéos (iframes) et les cartes, afin d'éviter les sauts de mise en page pendant le chargement (Cumulative Layout Shift).`,
+        component: `Conteneur qui impose un rapport largeur / hauteur (16/9, 4/3, 1/1) à son contenu.
+
+**Quand l'utiliser ?** Pour une image, une vidéo (\`iframe\`) ou une carte géographique dont la hauteur doit être réservée avant le chargement, afin d'éviter les décalages de mise en page (Cumulative Layout Shift). Le rapport se donne en nombre : \`ratio={16 / 9}\`.
+
+**Ne pas l'utiliser pour :** l'image d'une carte, que \`CardImage\` affiche déjà en 16/9.
+`,
       },
     },
   },

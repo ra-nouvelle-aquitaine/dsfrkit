@@ -228,6 +228,8 @@ const meta = {
 
 **${riIcons.length} icônes** disponibles + **${dsfrAliases.length} alias DSFR** sémantiques.
 
+**Aussi appelé :** pictogramme d'interface, icon, Remix Icon, classes DSFR \`fr-icon-*\`.
+
 \`\`\`tsx
 import { CloseIcon, SearchIcon, RiHomeFillIcon } from '@dsfrkit/icons'
 
@@ -235,7 +237,18 @@ import { CloseIcon, SearchIcon, RiHomeFillIcon } from '@dsfrkit/icons'
 <CloseIcon size={24} aria-hidden="true" />
 \`\`\`
 
-Toutes les icônes se terminent par \`Icon\` (convention DSFRKit).
+Toutes les icônes se terminent par \`Icon\` (convention DSFRKit) : les alias sémantiques (\`CloseIcon\`, \`SearchIcon\`) et toutes les icônes Remix (\`Ri…FillIcon\`, \`Ri…LineIcon\`).
+
+**Quand l'utiliser ?** Pour accompagner un libellé (bouton, lien, entrée de menu) ou pour un bouton à icône seule.
+
+**Ne pas l'utiliser pour :**
+- une illustration multicolore officielle (environnement, santé, institutions…) → \`Artwork\` ;
+- remplacer le bloc-marque → \`Logo\`.
+
+**Bonnes pratiques :**
+- Dans un composant, passer l'icône par sa prop \`icon\` (\`<Button icon={<MailIcon />}>\`, \`Input\`, \`NavigationItem\`…) plutôt que de l'insérer dans le texte.
+- Icône décorative à côté d'un texte : \`aria-hidden="true"\`. Bouton à icône seule : \`aria-label\` sur le bouton, et éventuellement un \`Tooltip\` qui affiche le même texte.
+- \`size\` (24 par défaut) et \`color\` (\`currentColor\` par défaut : l'icône prend la couleur du texte).
 `,
       },
     },

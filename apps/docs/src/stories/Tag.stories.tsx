@@ -87,9 +87,27 @@ const meta = {
   parameters: {
     docs: {
       description: {
-        component: `Étiquette représentant un mot-clé ou une catégorie, statique, navigable ou sélectionnable selon le mode.
+        component: `Tag DSFR : étiquette de mot-clé ou de catégorie, statique, lien, sélectionnable comme filtre ou supprimable.
 
-**Quand l'utiliser ?** Pour des filtres de listes, des catégories d'articles ou la suppression d'options multiples. Le \`Badge\` exprime plutôt un statut.`,
+**Aussi appelé :** chip, pill, étiquette, mot-clé, filtre (MUI \`Chip\`, react-dsfr \`Tag\`, DSFR \`fr-tag\`).
+
+**Quand l'utiliser ?**
+- Catégories ou mots-clés d'un contenu : statique, ou \`clickable\` avec \`href\` vers la liste filtrée.
+- Filtres activables d'une liste : \`pressable\` (bouton à état, \`aria-pressed\`).
+- Filtres actifs ou valeurs choisies qu'on peut retirer : \`dismissible\` avec \`onDismiss\`.
+
+**Ne pas l'utiliser pour :**
+- le statut d'un élément, non cliquable (Brouillon, Validé, En retard) : \`Badge\` ;
+- un compteur ou un élément non lu : \`Indicator\` ;
+- un choix de formulaire : \`Checkbox\`, \`RadioGroup\` ou \`Autocomplete\` (\`multiple\`) ;
+- une action : \`Button\`.
+
+**Bonnes pratiques :**
+- Les modes \`clickable\`, \`pressable\` et \`dismissible\` sont exclusifs.
+- \`pressable\` n'est pas contrôlé : \`defaultSelected\` donne l'état initial, \`onSelectedChange\` remonte chaque changement. Pour réinitialiser des filtres, changer la \`key\` des tags.
+- \`dismissible\` masque le tag de lui-même puis appelle \`onDismiss\` ; le bouton s'annonce « Supprimer » suivi du libellé quand le contenu est un texte.
+- Grouper plusieurs tags dans une liste (\`ul\`). \`variant\` : \`default\`, \`info\`, \`success\`, \`warning\`, \`error\`, \`new\` et les accents DSFR ; \`size\` : \`sm\`, \`md\`, \`lg\` ; \`icon\` pour une icône.
+`,
       },
     },
     layout: 'centered',

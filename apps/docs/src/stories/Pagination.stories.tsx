@@ -17,7 +17,25 @@ const meta = {
   parameters: {
     docs: {
       description: {
-        component: `Permet de naviguer entre les différentes pages d'une liste longue.
+        component: `Pagination DSFR (\`fr-pagination\`) : liens vers les pages d'une liste ou de résultats découpés, avec page courante, page précédente et suivante, première et dernière page, et ellipses.
+
+**Aussi appelé :** pager, paginateur, \`Pagination\` (MUI, shadcn), \`fr-pagination\`.
+
+**Quand l'utiliser ?** Sous un \`Table\` ou une liste de résultats ou de cartes trop longue pour une seule page.
+
+**Ne pas l'utiliser pour :**
+- les étapes d'un formulaire → \`Stepper\` ;
+- la navigation entre rubriques → \`Navigation\` ;
+- une liste qui tient sur une page → aucune pagination.
+
+**Composition :** \`Pagination\` (\`nav\`, \`aria-label="Pagination"\` par défaut) > \`PaginationContent\` > un \`PaginationItem\` par entrée, contenant \`PaginationLink\`, \`PaginationPrevious\`, \`PaginationNext\`, \`PaginationFirst\`, \`PaginationLast\` ou \`PaginationEllipsis\`.
+
+**Bonnes pratiques :**
+- Des liens réels : \`href\` avec la page dans l'adresse (\`?page=3\`), pour qu'une page de résultats se partage et que « Précédent » du navigateur fonctionne. Avec \`RouterProvider\`, les liens internes passent par le routeur.
+- \`isActive\` sur la page courante (\`aria-current="page"\`) ; \`disabled\` sur « Page précédente » et « Première page » à la page 1, sur « Page suivante » et « Dernière page » à la dernière (le lien n'est alors plus atteignable au clavier).
+- Afficher la première et la dernière page, les pages voisines de la page courante, et \`PaginationEllipsis\` pour les autres.
+- \`label\` change l'intitulé de \`PaginationFirst\`, \`PaginationPrevious\`, \`PaginationNext\` et \`PaginationLast\` ; \`iconOnly\` n'affiche que la flèche (l'intitulé reste le nom accessible). Sous \`sm\`, l'intitulé est masqué.
+- Plusieurs paginations sur la même page : leur donner des \`aria-label\` distincts.
 `,
       },
     },

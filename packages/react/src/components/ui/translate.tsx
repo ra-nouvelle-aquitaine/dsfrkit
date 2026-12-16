@@ -11,7 +11,7 @@ import { cn } from '../../lib/utils'
  * @example
  * ```tsx
  * <Translate
- *   currentLanguage="FR"
+ *   currentLanguage="fr"
  *   languages={[
  *     { code: 'fr', label: 'Français', nativeLabel: 'FR' },
  *     { code: 'en', label: 'English', nativeLabel: 'EN' },

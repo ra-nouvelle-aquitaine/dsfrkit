@@ -7,7 +7,20 @@ const meta = {
   parameters: {
     docs: {
       description: {
-        component: `Menu ou bouton de choix de langue du site.
+        component: `Sélecteur de langue DSFR : bouton qui affiche la langue courante et ouvre la liste des langues du site.
+
+**Aussi appelé :** language switcher, sélecteur de langue, choix de la langue (react-dsfr \`LanguageSelect\`, DSFR \`fr-translate\`).
+
+**Quand l'utiliser ?** Site proposé en plusieurs langues, dans les accès rapides de l'en-tête (\`HeaderActions\`).
+
+**Ne pas l'utiliser pour :**
+- choisir une langue comme valeur de formulaire : \`Select\` ou \`Autocomplete\` ;
+- un menu d'actions : \`DropdownMenu\`.
+
+**Bonnes pratiques :**
+- \`languages\` : tableau de \`{ code, label, nativeLabel, href? }\`. \`currentLanguage\` doit valoir exactement l'un des \`code\` (même casse), sinon aucune langue n'est marquée comme courante.
+- Avec \`href\`, chaque langue est un lien (avec \`hrefLang\` et \`lang\`, via le routeur) : à préférer quand chaque langue a sa propre adresse. Sans \`href\`, le choix appelle \`onLanguageChange(code)\`.
+- Après un changement, mettre à jour l'attribut \`lang\` de l'élément \`html\`.
 `,
       },
     },
