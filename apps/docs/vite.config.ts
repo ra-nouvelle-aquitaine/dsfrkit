@@ -53,6 +53,19 @@ function countDocumentedModules(): number {
   }
 }
 
+/** Nombre d'icônes exportées par @dsfrkit/icons (lu dans ses types construits). */
+function countIcons(): number {
+  try {
+    const types = readFileSync(
+      path.resolve(import.meta.dirname, '../../packages/icons/dist/index.d.ts'),
+      'utf8'
+    )
+    return new Set(types.match(/ as \w+Icon\b/g) ?? []).size
+  } catch {
+    return 0
+  }
+}
+
 export default defineConfig(() => {
   // If we're building for GitHub Pages, VITE_BASE_URL will be set
   const baseUrl = process.env.VITE_BASE_URL || '/'
@@ -64,6 +77,7 @@ export default defineConfig(() => {
       __DSFRKIT_VERSION__: JSON.stringify(readDsfrkitVersion()),
       __DSFR_VERSION__: JSON.stringify(readDsfrVersion()),
       __DSFRKIT_MODULES__: JSON.stringify(countDocumentedModules()),
+      __DSFRKIT_ICONS__: JSON.stringify(countIcons()),
     },
     plugins: [
       react(),

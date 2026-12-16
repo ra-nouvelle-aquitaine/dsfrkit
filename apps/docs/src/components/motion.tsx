@@ -102,9 +102,9 @@ export function CountUp({ value, duration = 400 }: { value: number; duration?: n
   return (
     <>
       <span ref={ref} aria-hidden="true" className="tabular-nums">
-        {shown}
+        {shown.toLocaleString('fr-FR')}
       </span>
-      <span className="sr-only">{value}</span>
+      <span className="sr-only">{value.toLocaleString('fr-FR')}</span>
     </>
   )
 }
