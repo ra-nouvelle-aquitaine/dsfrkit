@@ -1,4 +1,11 @@
-import { RiArrowRightLineIcon, RiCheckLineIcon, RiTimeLineIcon } from '@dsfrkit/icons'
+import {
+  RiArrowRightLineIcon,
+  RiCalendarEventLineIcon,
+  RiCheckLineIcon,
+  RiFileList3LineIcon,
+  RiMailLineIcon,
+  RiTimeLineIcon,
+} from '@dsfrkit/icons'
 import {
   Artwork,
   Badge,
@@ -10,11 +17,10 @@ import {
   CardHeader,
   CardTitle,
   Container,
-  DataList,
   Heading,
   Link,
-  Progress,
   Section,
+  Stepper,
   Text,
   Tile,
 } from '@dsfrkit/react'
@@ -46,10 +52,10 @@ const actualites = [
   },
 ]
 
-const chiffres = [
-  { value: '5 min', label: 'pour déposer une demande' },
-  { value: '3 sem.', label: 'de délai moyen de réponse' },
-  { value: '100 %', label: 'en ligne, sans papier' },
+/** Repères pratiques du Pass Cartable, sous les boutons d'action du bandeau. */
+const reperes = [
+  { icon: RiCalendarEventLineIcon, text: 'Demandes ouvertes jusqu’au 31 octobre 2026' },
+  { icon: RiFileList3LineIcon, text: 'Justificatif de domicile, certificat de scolarité et RIB' },
 ]
 
 const etapes = [
@@ -67,51 +73,53 @@ const etapes = [
   },
 ]
 
+/** Étapes du Pass Cartable, reprises dans l'aperçu de suivi du bandeau. */
+const etapesPassCartable = aides[0].steps.map((step) => ({ title: step.title }))
+
 /**
- * Aperçu d'un suivi de demande, en illustration du hero : de vrais composants
- * (Badge, Progress, DataList) plutôt qu'une image, qui suivent le thème sombre.
+ * Aperçu du suivi d'une demande, en illustration du bandeau : ce que la famille
+ * voit après le dépôt. De vrais composants (Stepper, Badge, Artwork) plutôt
+ * qu'une image, qui suivent le thème sombre. Le pictogramme décoratif fait
+ * partie de l'en-tête de la fiche, à côté du nom de l'aide.
  */
 function ApercuSuivi() {
   return (
-    <div className="relative mx-auto w-full max-w-md">
-      <div className="border border-[var(--border-default-grey)] bg-[var(--background-default-grey)] p-6 sm:pt-16 md:p-8 md:pt-16">
-        <div className="mb-6 flex items-start justify-between gap-4">
-          <div>
-            <Text size="1" className="m-0 text-foreground-muted">
-              Demande ECO-2026-0042
+    <figure className="m-0 border border-[var(--border-default-grey)] bg-[var(--background-default-grey)] shadow-[var(--lifted-shadow)]">
+      <figcaption className="flex items-center gap-2 border-b border-[var(--border-default-grey)] bg-[var(--background-alt-grey)] px-5 py-3 text-sm text-foreground-muted md:px-6">
+        <RiMailLineIcon aria-hidden className="size-4 shrink-0" />
+        Exemple de suivi d’une demande
+      </figcaption>
+      <div className="p-5 md:p-6">
+        <div className="mb-5 flex items-start gap-4">
+          <Artwork name="leisure/book" size={56} className="shrink-0" />
+          <div className="min-w-0 flex-1">
+            <Text weight="bold" className="m-0 text-lg text-foreground-title">
+              Pass Cartable
             </Text>
-            <Text weight="bold" className="m-0 text-foreground-title">
-              Pass Cartable · Léa
+            <Text size="1" className="m-0 text-foreground-muted">
+              Léa, 5<sup>e</sup> · déposée le 8&nbsp;septembre
             </Text>
           </div>
-          <Badge variant="success" size="sm">
-            Acceptée
+          <Badge variant="info" size="sm" className="shrink-0">
+            En cours
           </Badge>
         </div>
-        <div className="mb-2 flex justify-between text-sm">
-          <span id="apercu-avancement">Avancement</span>
-          <span>3 étapes sur 3</span>
-        </div>
-        <Progress value={100} aria-labelledby="apercu-avancement" className="mb-6" />
-        <DataList.Root className="gap-3">
-          <DataList.Item>
-            <DataList.Label className="min-w-[8rem]">Montant</DataList.Label>
-            <DataList.Value>80&nbsp;€</DataList.Value>
-          </DataList.Item>
-          <DataList.Item>
-            <DataList.Label className="min-w-[8rem]">Versement</DataList.Label>
-            <DataList.Value>le 2 octobre 2026</DataList.Value>
-          </DataList.Item>
-        </DataList.Root>
+        <Stepper steps={etapesPassCartable} currentStep={2} titleAs="p" animated className="mb-0" />
+        <Text size="1" className="m-0 mt-2 text-foreground-muted">
+          <span className="font-bold">Étape suivante&nbsp;:</span> {etapesPassCartable[2]?.title}
+        </Text>
+        <dl className="m-0 mt-5 grid grid-cols-2 gap-4 border-t border-[var(--border-default-grey)] pt-4">
+          <div>
+            <dt className="text-sm text-foreground-muted">Montant accordé</dt>
+            <dd className="m-0 font-bold text-foreground-title">80&nbsp;€</dd>
+          </div>
+          <div>
+            <dt className="text-sm text-foreground-muted">Versement prévu</dt>
+            <dd className="m-0 font-bold text-foreground-title">avant le 2 octobre</dd>
+          </div>
+        </dl>
       </div>
-      {/* Pictogramme posé en débord du panneau, comme une vignette */}
-      <div
-        aria-hidden="true"
-        className="absolute -left-6 -top-8 hidden border border-[var(--border-default-grey)] bg-[var(--background-default-grey)] p-3 sm:block"
-      >
-        <Artwork name="buildings/school" size={64} />
-      </div>
-    </div>
+    </figure>
   )
 }
 
@@ -121,22 +129,18 @@ export function AccueilPage() {
 
   return (
     <>
-      {/* ── Hero : fond bleu très clair du DSFR, titre en taille « display » ── */}
+      {/* ── Bandeau : promesse et actions à gauche, aperçu du suivi à droite ── */}
       <section className="bg-[var(--background-alt-blue-france)]">
-        <Container size="xl" className="py-12 md:py-20">
-          <div className="grid items-center gap-12 md:grid-cols-12">
+        <Container size="xl" className="py-10 md:py-14">
+          <div className="grid items-center gap-10 md:grid-cols-12 md:gap-12">
             <Reveal className="md:col-span-7">
-              <Text
-                size="2"
-                weight="bold"
-                className="mb-4 uppercase tracking-wide text-[var(--text-title-blue-france)]"
+              <Heading
+                as="h1"
+                className="mb-5 text-4xl leading-tight [text-wrap:balance] md:text-5xl md:leading-[1.1]"
               >
-                Rentrée 2026
-              </Text>
-              <Heading as="h1" className="mb-6 text-4xl leading-tight md:text-6xl md:leading-[1.1]">
                 Les aides à la scolarité, en ligne et sans papier
               </Heading>
-              <Text size="5" className="mb-8 max-w-xl text-foreground-muted">
+              <Text size="5" className="mb-8 max-w-xl text-foreground-muted [text-wrap:pretty]">
                 {SERVICE.name} aide les familles à financer les fournitures, l’équipement numérique
                 et le transport, du collège au lycée.
               </Text>
@@ -155,18 +159,14 @@ export function AccueilPage() {
                   <a href={to('/aides/pass-cartable')}>Voir les conditions</a>
                 </Button>
               </div>
-              <ul className="m-0 mt-10 grid max-w-xl list-none grid-cols-3 gap-6 border-t border-[var(--border-default-blue-france)] p-0 pt-6">
-                {chiffres.map((chiffre) => (
-                  <li key={chiffre.label}>
-                    <Text
-                      weight="bold"
-                      className="m-0 text-2xl text-[var(--text-title-blue-france)] md:text-3xl"
-                    >
-                      {chiffre.value}
-                    </Text>
-                    <Text size="2" className="m-0 text-foreground-muted">
-                      {chiffre.label}
-                    </Text>
+              <ul className="m-0 mt-6 list-none space-y-2 p-0 text-sm text-foreground-muted">
+                {reperes.map(({ icon: Icon, text }) => (
+                  <li key={text} className="flex items-start gap-2">
+                    <Icon
+                      aria-hidden
+                      className="mt-0.5 size-4 shrink-0 text-[var(--text-title-blue-france)]"
+                    />
+                    {text}
                   </li>
                 ))}
               </ul>

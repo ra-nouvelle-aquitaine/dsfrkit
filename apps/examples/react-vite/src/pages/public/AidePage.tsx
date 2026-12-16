@@ -1,3 +1,4 @@
+import { RiFileTextLineIcon } from '@dsfrkit/icons'
 import {
   Accordion,
   AccordionContent,
@@ -117,9 +118,15 @@ export function AidePage({ aide }: { aide: Aide }) {
                 <Heading as="h2" size="5" id="pieces" className="scroll-mt-4">
                   Pièces à fournir
                 </Heading>
-                <ul className="m-0 space-y-2 pl-6">
+                <ul className="m-0 list-none divide-y divide-[var(--border-default-grey)] border-y border-[var(--border-default-grey)] p-0">
                   {aide.documents.map((document) => (
-                    <li key={document}>{document}</li>
+                    <li key={document} className="flex items-start gap-3 py-3">
+                      <RiFileTextLineIcon
+                        aria-hidden
+                        className="mt-0.5 size-5 shrink-0 text-[var(--text-title-blue-france)]"
+                      />
+                      {document}
+                    </li>
                   ))}
                 </ul>
                 {/* Encadré éditorial avec titre : Callout (pas un Alert, qui rend compte d'une action) */}
