@@ -54,6 +54,7 @@ import { InstallationGuide, NpmGuide, RoutingGuide } from './Guides'
 declare const __DSFRKIT_VERSION__: string
 /** Nombre de fiches `llms/<module>.md`, compté à la compilation. */
 declare const __DSFRKIT_MODULES__: number
+declare const __DSFRKIT_ICONS__: number
 /** Version du DSFR suivie par la bibliothèque, lue à la compilation. */
 declare const __DSFR_VERSION__: string
 
@@ -144,6 +145,7 @@ const atouts = [
 const chiffres = [
   { value: __DSFRKIT_MODULES__, label: 'composants prêts à l’emploi, chacun documenté' },
   { value: 102, label: `pictogrammes officiels du DSFR ${__DSFR_VERSION__}` },
+  { value: __DSFRKIT_ICONS__, label: 'icônes Remix, la famille d’icônes du DSFR' },
 ].filter((chiffre) => chiffre.value > 0)
 
 /**
@@ -403,7 +405,7 @@ function AppContent() {
             </Text>
             <dl
               data-reveal
-              className="m-0 mb-10 grid gap-6 border-y border-border py-6 sm:grid-cols-2"
+              className="m-0 mb-10 grid gap-6 border-y border-border py-6 sm:grid-cols-3"
             >
               {chiffres.map((chiffre) => (
                 <div

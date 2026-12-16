@@ -283,26 +283,34 @@
 }
 
 /*
- * Vitrine du bandeau (HeroShowcase) : tableau de bord et cartes flottantes.
- * Uniquement transform et opacity ; la carte qui « joue » se soulève un peu.
+ * Vitrine du bandeau (HeroShowcase) : fenêtre du service et inspecteur de composants.
+ * Le cadre glisse d'un composant à l'autre (en boucle, ou celui qu'on survole) ;
+ * la barre du bas affiche son code.
  * Avec « réduire les animations », la scène est figée sur son état final.
  */
-.docs-site .hero-scene .scene-toast:not([data-on]) {
-  opacity: 0;
-  transform: translateY(12px);
-}
 .docs-site .hero-scene .scene-press[data-on] {
   transform: scale(0.96);
 }
+.docs-site .hero-scene .inspecteur {
+  box-shadow: 0 0 0 2px var(--border-active-blue-france);
+  background: color-mix(in srgb, var(--border-active-blue-france) 6%, transparent);
+}
+.docs-site .hero-scene .inspecteur[data-off],
+.docs-site .hero-scene .inspecteur-code[data-off] {
+  opacity: 0;
+}
 
 /* Vitrine : Stepper et champ compacts, à l'échelle de la fenêtre miniature. */
+.docs-site .hero-scene .hero-stepper {
+  gap: 0.25rem;
+  margin-bottom: 0;
+}
 .docs-site .hero-scene .hero-stepper p,
 .docs-site .hero-scene .hero-stepper h2 {
   font-size: 0.875rem;
   line-height: 1.25rem;
   margin-bottom: 0.25rem;
 }
-.docs-site .hero-scene .hero-stepper,
 .docs-site .hero-scene .hero-stepper > :last-child {
   margin-bottom: 0;
 }
@@ -318,11 +326,19 @@
   font-size: 0.75rem;
 }
 
+/* Survol de la vitrine (pointeur précis) : les lignes réagissent comme une vraie liste. */
+@media (hover: hover) and (pointer: fine) {
+  .docs-site .hero-scene .hero-ligne:hover {
+    background-color: var(--background-default-grey-hover);
+  }
+  .docs-site .hero-scene .hero-ligne.bg-background-alt-blue-france:hover {
+    background-color: var(--background-alt-blue-france-hover);
+  }
+}
+
 @media (prefers-reduced-motion: no-preference) {
-  .docs-site .hero-scene .scene-toast {
-    transition:
-      opacity 350ms var(--motion-ease-out),
-      transform 350ms var(--motion-ease-out);
+  .docs-site .hero-scene .hero-ligne {
+    transition: background-color 150ms ease;
   }
   .docs-site .hero-scene .scene-press {
     transition: transform 150ms var(--motion-ease-out);
@@ -331,21 +347,16 @@
     display: inline-flex;
     animation: docs-pop 300ms var(--motion-ease-out);
   }
-
-  /* Plans : léger flottement qui suit la souris, et soulèvement de la carte active. */
-  .docs-site .hero-scene .hero-layer-back,
-  .docs-site .hero-scene .hero-float {
-    transition: transform 500ms var(--motion-ease-out);
+  .docs-site .hero-scene .inspecteur {
+    transition:
+      transform 500ms var(--motion-ease-out),
+      width 500ms var(--motion-ease-out),
+      height 500ms var(--motion-ease-out),
+      opacity 300ms var(--motion-ease-out);
   }
-  .docs-site .hero-scene .hero-layer-back {
-    transform: translate(calc(var(--px, 0) * -3px), calc(var(--py, 0) * -2px));
-  }
-  /* La carte du parcours descend de 2rem sous la liste (débord voulu), plus le flottement. */
-  .docs-site .hero-scene .hero-float-b {
-    transform: translate(calc(var(--px, 0) * 8px), calc(var(--py, 0) * 6px + 2rem));
-  }
-  .docs-site .hero-scene .hero-float-b[data-actif] {
-    transform: translate(calc(var(--px, 0) * 8px), calc(var(--py, 0) * 6px + 2rem - 6px));
+  .docs-site .hero-scene .inspecteur-code {
+    animation: docs-rise-sm 300ms var(--motion-ease-out);
+    transition: opacity 300ms var(--motion-ease-out);
   }
 }
 
