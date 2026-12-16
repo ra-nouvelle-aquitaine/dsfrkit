@@ -96,3 +96,41 @@ describe('Component: Select (fr-select-group)', () => {
     expect(trigger).toHaveClass('shadow-[inset_0_-2px_0_0_theme(colors.destructive.DEFAULT)]')
   })
 })
+
+describe('Component: Select, message d’état ajouté après coup', () => {
+  it('garde le même déclencheur et son focus quand une erreur apparaît', async () => {
+    const user = userEvent.setup()
+    const { rerender } = render(
+      <Select defaultValue="na">
+        <SelectTrigger aria-label="Région">
+          <SelectValue />
+        </SelectTrigger>
+        <Options />
+      </Select>
+    )
+
+    const trigger = screen.getByRole('combobox', { name: 'Région' })
+    const parent = trigger.parentElement
+    await user.tab()
+    expect(trigger).toHaveFocus()
+
+    rerender(
+      <Select defaultValue="na">
+        <SelectTrigger aria-label="Région" error="Région indisponible">
+          <SelectValue />
+        </SelectTrigger>
+        <Options />
+      </Select>
+    )
+
+    expect(screen.getByRole('combobox', { name: 'Région' })).toBe(trigger)
+    expect(trigger.parentElement).toBe(parent)
+    expect(trigger).toHaveFocus()
+    expect(trigger).toHaveTextContent('Nouvelle-Aquitaine')
+
+    const error = screen.getByRole('alert')
+    expect(error).toHaveTextContent('Région indisponible')
+    expect(trigger).toHaveAttribute('aria-invalid', 'true')
+    expect(trigger).toHaveAttribute('aria-describedby', error.id)
+  })
+})

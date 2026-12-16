@@ -27,9 +27,11 @@ native, `aria-required` sur le déclencheur et l'astérisque du libellé de
 
 Déclencheur de la liste déroulante.
 
-Avec `label`, `hint`, `error` ou `success`, il rend le champ DSFR complet
-(`fr-select-group`) : libellé relié, aide et message d'état, comme `Input`.
-La `ref` et `className` visent toujours le bouton déclencheur.
+Avec `label` ou `hint`, il rend le champ DSFR complet (`fr-select-group`) :
+libellé relié, aide et message d'état, comme `Input`. Sans eux, un message
+`error` ou `success` s'affiche juste après le déclencheur, sans conteneur :
+ajouter ou retirer un message ne remonte jamais le déclencheur. La `ref` et
+`className` visent toujours le bouton déclencheur.
 
 ## Props et types
 ```ts

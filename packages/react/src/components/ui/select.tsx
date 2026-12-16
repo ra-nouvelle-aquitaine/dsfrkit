@@ -101,9 +101,11 @@ function SelectChevronIcon() {
 /**
  * Déclencheur de la liste déroulante.
  *
- * Avec `label`, `hint`, `error` ou `success`, il rend le champ DSFR complet
- * (`fr-select-group`) : libellé relié, aide et message d'état, comme `Input`.
- * La `ref` et `className` visent toujours le bouton déclencheur.
+ * Avec `label` ou `hint`, il rend le champ DSFR complet (`fr-select-group`) :
+ * libellé relié, aide et message d'état, comme `Input`. Sans eux, un message
+ * `error` ou `success` s'affiche juste après le déclencheur, sans conteneur :
+ * ajouter ou retirer un message ne remonte jamais le déclencheur. La `ref` et
+ * `className` visent toujours le bouton déclencheur.
  */
 const SelectTrigger = React.forwardRef<
   React.ComponentRef<typeof SelectPrimitive.Trigger>,
@@ -136,28 +138,52 @@ const SelectTrigger = React.forwardRef<
       [ref]
     )
 
-    if (!label && !hint && !error && !success) {
-      return (
-        <SelectPrimitive.Trigger
-          ref={ref}
-          id={id}
-          aria-describedby={ariaDescribedBy}
-          className={cn(selectTriggerVariants({ variant, className }))}
-          {...props}
-        >
-          {children}
-          <SelectChevronIcon />
-        </SelectPrimitive.Trigger>
-      )
-    }
-
-    const triggerId = id || generatedId
-    const hintId = `${triggerId}-hint`
+    // Le conteneur du champ ne dépend que des props structurelles : un message
+    // d'état qui apparaît ou disparaît ne doit pas changer le parent du
+    // déclencheur, sinon il est remonté et perd le focus.
+    const isField = Boolean(label || hint)
+    const triggerId = isField ? id || generatedId : id
+    const messageBaseId = id || generatedId
+    const hintId = `${messageBaseId}-hint`
     const fieldState = error ? 'error' : success ? 'success' : undefined
-    const messageId = fieldState ? `${triggerId}-${fieldState}` : undefined
+    const messageId = fieldState ? `${messageBaseId}-${fieldState}` : undefined
     const describedBy = [ariaDescribedBy, hint ? hintId : undefined, messageId]
       .filter(Boolean)
       .join(' ')
+
+    const trigger = (
+      <SelectPrimitive.Trigger
+        ref={setRefs}
+        id={triggerId}
+        aria-invalid={fieldState === 'error' ? true : undefined}
+        aria-describedby={describedBy || undefined}
+        className={cn(selectTriggerVariants({ variant: fieldState ?? variant, className }))}
+        {...props}
+      >
+        {children}
+        <SelectChevronIcon />
+      </SelectPrimitive.Trigger>
+    )
+    const message =
+      fieldState && messageId ? (
+        <FieldStateMessage
+          id={messageId}
+          state={fieldState}
+          className={isField ? undefined : 'mt-2'}
+        >
+          {error || success}
+        </FieldStateMessage>
+      ) : null
+
+    if (!isField) {
+      // Le message est un frère du déclencheur, sans conteneur ajouté.
+      return (
+        <>
+          {trigger}
+          {message}
+        </>
+      )
+    }
 
     return (
       <div
@@ -190,22 +216,8 @@ const SelectTrigger = React.forwardRef<
             {hint}
           </p>
         )}
-        <SelectPrimitive.Trigger
-          ref={setRefs}
-          id={triggerId}
-          aria-invalid={fieldState === 'error' ? true : undefined}
-          aria-describedby={describedBy || undefined}
-          className={cn(selectTriggerVariants({ variant: fieldState ?? variant, className }))}
-          {...props}
-        >
-          {children}
-          <SelectChevronIcon />
-        </SelectPrimitive.Trigger>
-        {fieldState && messageId && (
-          <FieldStateMessage id={messageId} state={fieldState}>
-            {error || success}
-          </FieldStateMessage>
-        )}
+        {trigger}
+        {message}
       </div>
     )
   }
