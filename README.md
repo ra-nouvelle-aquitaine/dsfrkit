@@ -14,7 +14,7 @@ Composants React accessibles et conformes au [Système de Design de l'État fran
 
 ## Pourquoi DSFRKit ?
 
-- **Conforme DSFR** — Couleurs, typographies, espacements et composants du Système de Design de l'État.
+- **Conforme DSFR 1.15.4** — Couleurs, typographies, espacements et composants du Système de Design de l'État, synchronisés sur la dernière version stable du DSFR.
 - **Accessible** — Primitives [Radix UI](https://www.radix-ui.com/) pour une conformité WAI-ARIA native (clavier, lecteurs d'écran, focus).
 - **Tailwind CSS** — Styling utilitaire avec des design tokens DSFR mappés sur les variables Tailwind (`bg-primary`, `text-destructive`, etc.).
 - **Dark Mode** — Support natif et automatisé du thème sombre.

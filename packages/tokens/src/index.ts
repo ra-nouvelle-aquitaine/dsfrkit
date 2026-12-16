@@ -5,6 +5,7 @@
 
 export type { Colors } from './colors'
 export { colors } from './colors'
+export { DSFR_VERSION } from './dsfr-version'
 export type { BorderRadius, BoxShadow, Screens, Spacing } from './spacing'
 export { borderRadius, boxShadow, screens, spacing } from './spacing'
 export type { ThemeVariables } from './theme'

@@ -11,6 +11,10 @@ describe('DSFR Tokens Architecture', () => {
     expect(Tokens.screens).toBeDefined()
   })
 
+  it('expose la version du DSFR synchronisée', () => {
+    expect(Tokens.DSFR_VERSION).toMatch(/^\d+\.\d+\.\d+$/)
+  })
+
   it('should proxy theme generator engines', () => {
     expect(Tokens.cssVariables).toBeDefined()
   })
