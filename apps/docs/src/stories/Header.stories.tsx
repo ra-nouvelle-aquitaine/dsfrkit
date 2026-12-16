@@ -6,6 +6,14 @@ const meta = {
   component: Header,
   parameters: {
     layout: 'fullscreen',
+    docs: {
+      description: {
+        component: `En-tête DSFR (\`fr-header\`) : bloc-marque, nom et devise du service, navigation principale et menu burger en mobile.
+
+La marque se compose avec \`HeaderBrand\` (\`logo\`, \`serviceTitle\`, \`serviceTagline\`, \`href\`) dans \`HeaderBody\`. Les props homonymes de \`Header\` sont **dépréciées** : elles n'affichent rien, ne sont plus transmises au DOM et déclenchent un avertissement en développement.
+`,
+      },
+    },
   },
   tags: ['autodocs'],
   argTypes: {
@@ -13,6 +21,22 @@ const meta = {
       control: 'select',
       options: ['sm', 'md', 'lg', 'xl', '2xl', 'full'],
       description: 'Taille du conteneur du corps du header',
+      table: { defaultValue: { summary: 'lg' } },
+    },
+    logo: {
+      description: 'Dépréciée et sans effet : utiliser `HeaderBrand logo`.',
+      control: false,
+      table: { category: 'Dépréciées' },
+    },
+    serviceTitle: {
+      description: 'Dépréciée et sans effet : utiliser `HeaderBrand serviceTitle`.',
+      control: false,
+      table: { category: 'Dépréciées' },
+    },
+    serviceTagline: {
+      description: 'Dépréciée et sans effet : utiliser `HeaderBrand serviceTagline`.',
+      control: false,
+      table: { category: 'Dépréciées' },
     },
   },
 } satisfies Meta<typeof Header>
