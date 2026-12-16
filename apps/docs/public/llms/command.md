@@ -30,7 +30,8 @@ Palette de commandes : champ de recherche suivi d'une liste filtrée d'actions e
 - Pas de `ModalTitle` en enfant en plus de `title` : le dialogue aurait deux titres.
 - Le raccourci Ctrl+K n'est pas fourni : écouter `keydown` sur le document et piloter `open`. Un bouton visible doit aussi ouvrir la palette.
 - Toujours un `CommandEmpty` (« Aucun résultat »).
-- Le bouton « Fermer » reste en haut à droite, dans la bande du champ de recherche, qui lui réserve sa place.
+- Comme dans une modale DSFR, le bouton « Fermer » a sa propre bande en haut à droite, au-dessus du champ de recherche.
+- L'élément surligné (fond gris) est celui que valide Entrée ; le bleu reste réservé à la page courante d'un menu.
 
 ## Documentation et exemples
 Palette de commandes dans une modale (raccourci ⌘K / Ctrl+K le plus souvent).
@@ -40,8 +41,9 @@ tout en ayant un nom accessible. Un `ModalTitle` ou un `ModalDescription` passé
 remplace le titre ou la description par défaut ; ne le combinez pas avec `title` ou
 `description`, le dialogue en aurait deux.
 
-Le bouton « Fermer » de la modale reste en haut à droite, centré dans la bande du champ
-de recherche, qui lui réserve sa place pour que le texte saisi ne passe pas dessous.
+Comme dans une modale DSFR (`fr-modal__header`), le bouton « Fermer » a sa propre bande
+en haut à droite, au-dessus du champ de recherche : il ne se mêle plus à la saisie et le
+champ garde toute la largeur.
 
 @example
 ```tsx

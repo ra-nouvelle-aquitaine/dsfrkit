@@ -47,7 +47,8 @@ const meta = {
 - Pas de \`ModalTitle\` en enfant en plus de \`title\` : le dialogue aurait deux titres.
 - Le raccourci Ctrl+K n'est pas fourni : écouter \`keydown\` sur le document et piloter \`open\`. Un bouton visible doit aussi ouvrir la palette.
 - Toujours un \`CommandEmpty\` (« Aucun résultat »).
-- Le bouton « Fermer » reste en haut à droite, dans la bande du champ de recherche, qui lui réserve sa place.
+- Comme dans une modale DSFR, le bouton « Fermer » a sa propre bande en haut à droite, au-dessus du champ de recherche.
+- L'élément surligné (fond gris) est celui que valide Entrée ; le bleu reste réservé à la page courante d'un menu.
 `,
       },
     },

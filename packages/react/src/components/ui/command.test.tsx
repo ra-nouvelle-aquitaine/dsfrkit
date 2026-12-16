@@ -121,4 +121,15 @@ describe('Component: CommandDialog', () => {
     )
     expect(screen.getByRole('dialog', { name: 'Palette de commandes' })).toBeInTheDocument()
   })
+
+  it('place « Fermer » dans sa propre bande, au-dessus du champ de recherche', () => {
+    render(<Palette />)
+    const dialog = screen.getByRole('dialog', { name: 'Palette de commandes' })
+    // Bande d'en-tête réservée au bouton, comme fr-modal__header.
+    expect(dialog).toHaveClass('pt-12')
+    expect(screen.getByRole('button', { name: 'Fermer' })).toBeInTheDocument()
+    // Le champ garde toute la largeur : plus de marge réservée au bouton.
+    const wrapper = screen.getByPlaceholderText('Rechercher...').closest('[cmdk-input-wrapper]')
+    expect(wrapper).not.toHaveClass('pr-28')
+  })
 })
