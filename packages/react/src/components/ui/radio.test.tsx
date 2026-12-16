@@ -145,3 +145,51 @@ describe('Component: RadioGroup en fieldset (fr-fieldset)', () => {
     expect(screen.getByRole('radio', { name: 'Carte' })).toHaveClass('border-primary')
   })
 })
+
+describe('Component: RadioGroup, message d’état ajouté après coup', () => {
+  it('garde la même racine, la valeur choisie et le focus quand une erreur apparaît', async () => {
+    const user = userEvent.setup()
+    const { rerender } = render(
+      <RadioGroup aria-label="Retrait" defaultValue="mairie">
+        <RadioGroupItem value="mairie" label="En mairie" />
+        <RadioGroupItem value="domicile" label="À domicile" />
+      </RadioGroup>
+    )
+
+    const group = screen.getByRole('radiogroup', { name: 'Retrait' })
+    const domicile = screen.getByRole('radio', { name: 'À domicile' })
+    await user.click(domicile)
+    expect(domicile).toBeChecked()
+    expect(domicile).toHaveFocus()
+
+    rerender(
+      <RadioGroup aria-label="Retrait" defaultValue="mairie" error="Choix indisponible">
+        <RadioGroupItem value="mairie" label="En mairie" />
+        <RadioGroupItem value="domicile" label="À domicile" />
+      </RadioGroup>
+    )
+
+    // Aucun remontage : mêmes nœuds DOM, valeur non contrôlée et focus conservés.
+    expect(screen.getByRole('radiogroup', { name: 'Retrait' })).toBe(group)
+    expect(screen.getByRole('radio', { name: 'À domicile' })).toBe(domicile)
+    expect(domicile).toBeChecked()
+    expect(domicile).toHaveFocus()
+
+    const error = screen.getByRole('alert')
+    expect(error).toHaveTextContent('Choix indisponible')
+    expect(group).toHaveAttribute('aria-invalid', 'true')
+    expect(group).toHaveAttribute('aria-describedby', error.id)
+    expect(domicile).toHaveClass('border-destructive')
+
+    rerender(
+      <RadioGroup aria-label="Retrait" defaultValue="mairie">
+        <RadioGroupItem value="mairie" label="En mairie" />
+        <RadioGroupItem value="domicile" label="À domicile" />
+      </RadioGroup>
+    )
+    expect(screen.getByRole('radiogroup', { name: 'Retrait' })).toBe(group)
+    expect(domicile).toBeChecked()
+    expect(group).not.toHaveAttribute('aria-invalid')
+    expect(screen.queryByRole('alert')).not.toBeInTheDocument()
+  })
+})

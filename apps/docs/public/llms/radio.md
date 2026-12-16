@@ -45,11 +45,13 @@ Conforme au design system : https://www.systeme-de-design.gouv.fr/elements-d-int
 
 Groupe de boutons radio.
 
-Avec `legend`, `hint`, `error` ou `success`, il rend un groupe DSFR complet
-(`fr-fieldset`) : `<fieldset role="radiogroup">`, légende, aide et message
-d'état reliés. `required` ajoute l'astérisque à la légende. `className`
-s'applique toujours au conteneur des options (disposition), et la `ref`
-pointe alors sur le `<fieldset>`.
+Avec `legend` ou `hint`, il rend un groupe DSFR complet (`fr-fieldset`) :
+`<fieldset role="radiogroup">`, légende, aide et message d'état reliés. La
+structure ne dépend que de ces deux props : ajouter ou retirer `error` ou
+`success` ne remonte pas le groupe (valeur et focus conservés). `required`
+ajoute l'astérisque à la légende. `className` s'applique toujours au
+conteneur des options (disposition), et la `ref` pointe alors sur le
+`<fieldset>`.
 
 ## Props et types
 ```ts
@@ -74,9 +76,9 @@ export interface RadioGroupProps
   /**
    * Légende du groupe (`fr-fieldset`). Le groupe est alors rendu dans un
    * `<fieldset>` qui porte le rôle `radiogroup`, nommé par cette `<legend>`
-   * via `aria-labelledby`. Sans `legend`, `hint`, `error` ni `success`, le
-   * rendu reste un simple conteneur : à vous de le nommer (`aria-label`,
-   * `aria-labelledby`).
+   * via `aria-labelledby`. Sans `legend` ni `hint`, le rendu reste un simple
+   * conteneur : à vous de le nommer (`aria-label`, `aria-labelledby`) ; un
+   * message `error` ou `success` s'affiche alors juste après lui.
    */
   legend?: React.ReactNode
   /** Texte d'aide sous la légende, relié au groupe par `aria-describedby`. */

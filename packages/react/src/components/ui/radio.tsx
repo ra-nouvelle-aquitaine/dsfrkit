@@ -70,9 +70,9 @@ export interface RadioGroupProps
   /**
    * Légende du groupe (`fr-fieldset`). Le groupe est alors rendu dans un
    * `<fieldset>` qui porte le rôle `radiogroup`, nommé par cette `<legend>`
-   * via `aria-labelledby`. Sans `legend`, `hint`, `error` ni `success`, le
-   * rendu reste un simple conteneur : à vous de le nommer (`aria-label`,
-   * `aria-labelledby`).
+   * via `aria-labelledby`. Sans `legend` ni `hint`, le rendu reste un simple
+   * conteneur : à vous de le nommer (`aria-label`, `aria-labelledby`) ; un
+   * message `error` ou `success` s'affiche alors juste après lui.
    */
   legend?: React.ReactNode
   /** Texte d'aide sous la légende, relié au groupe par `aria-describedby`. */
@@ -90,11 +90,13 @@ export interface RadioGroupProps
 /**
  * Groupe de boutons radio.
  *
- * Avec `legend`, `hint`, `error` ou `success`, il rend un groupe DSFR complet
- * (`fr-fieldset`) : `<fieldset role="radiogroup">`, légende, aide et message
- * d'état reliés. `required` ajoute l'astérisque à la légende. `className`
- * s'applique toujours au conteneur des options (disposition), et la `ref`
- * pointe alors sur le `<fieldset>`.
+ * Avec `legend` ou `hint`, il rend un groupe DSFR complet (`fr-fieldset`) :
+ * `<fieldset role="radiogroup">`, légende, aide et message d'état reliés. La
+ * structure ne dépend que de ces deux props : ajouter ou retirer `error` ou
+ * `success` ne remonte pas le groupe (valeur et focus conservés). `required`
+ * ajoute l'astérisque à la légende. `className` s'applique toujours au
+ * conteneur des options (disposition), et la `ref` pointe alors sur le
+ * `<fieldset>`.
  */
 const RadioGroup = React.forwardRef<
   React.ComponentRef<typeof RadioGroupPrimitive.Root>,
@@ -117,22 +119,10 @@ const RadioGroup = React.forwardRef<
   ) => {
     const generatedId = React.useId()
     const groupId = id || generatedId
-    const isFieldset = Boolean(legend || hint || error || success)
-
-    if (!isFieldset) {
-      return (
-        <RadioGroupPrimitive.Root
-          ref={ref}
-          id={id}
-          className={cn('grid gap-3', className)}
-          aria-labelledby={ariaLabelledBy}
-          aria-describedby={ariaDescribedBy}
-          {...props}
-        >
-          {children}
-        </RadioGroupPrimitive.Root>
-      )
-    }
+    // Le mode fieldset ne dépend que des props structurelles : un message
+    // d'état qui apparaît ou disparaît ne doit pas changer l'arbre rendu, sinon
+    // le groupe est remonté et perd sa valeur non contrôlée et le focus.
+    const isFieldset = Boolean(legend || hint)
 
     const legendId = `${groupId}-legend`
     const hintId = `${groupId}-hint`
@@ -141,6 +131,41 @@ const RadioGroup = React.forwardRef<
     const describedBy = [ariaDescribedBy, hint ? hintId : undefined, messageId]
       .filter(Boolean)
       .join(' ')
+    const message =
+      fieldState && messageId ? (
+        <FieldStateMessage
+          id={messageId}
+          state={fieldState}
+          className={isFieldset ? 'mt-3' : 'mt-2'}
+        >
+          {error || success}
+        </FieldStateMessage>
+      ) : null
+
+    if (!isFieldset) {
+      // Le message est un frère du groupe : le parent de la racine Radix ne change pas.
+      return (
+        <RadioGroupStateContext.Provider value={fieldState}>
+          <RadioGroupPrimitive.Root
+            ref={ref}
+            id={id}
+            className={cn(
+              'grid gap-3',
+              fieldState && 'relative',
+              fieldStateBarClassName(fieldState),
+              className
+            )}
+            aria-labelledby={ariaLabelledBy}
+            aria-describedby={describedBy || undefined}
+            aria-invalid={fieldState === 'error' ? true : undefined}
+            {...props}
+          >
+            {children}
+          </RadioGroupPrimitive.Root>
+          {message}
+        </RadioGroupStateContext.Provider>
+      )
+    }
 
     return (
       <RadioGroupStateContext.Provider value={fieldState}>
@@ -179,11 +204,7 @@ const RadioGroup = React.forwardRef<
               </p>
             )}
             <div className={cn('clear-left grid gap-3 pt-4', className)}>{children}</div>
-            {fieldState && messageId && (
-              <FieldStateMessage id={messageId} state={fieldState} className="mt-3">
-                {error || success}
-              </FieldStateMessage>
-            )}
+            {message}
           </fieldset>
         </RadioGroupPrimitive.Root>
       </RadioGroupStateContext.Provider>
