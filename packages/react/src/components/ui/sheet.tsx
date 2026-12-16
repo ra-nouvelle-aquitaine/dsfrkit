@@ -4,6 +4,7 @@ import * as SheetPrimitive from '@radix-ui/react-dialog'
 import { cva, type VariantProps } from 'class-variance-authority'
 import * as React from 'react'
 
+import { revealInViewport } from '../../lib/overlay-container'
 import { cn } from '../../lib/utils'
 import { buttonVariants } from './button'
 
@@ -49,17 +50,40 @@ const sheetVariants = cva(
   }
 )
 
-interface SheetContentProps
+export interface SheetContentProps
   extends React.ComponentPropsWithoutRef<typeof SheetPrimitive.Content>,
-    VariantProps<typeof sheetVariants> {}
+    VariantProps<typeof sheetVariants> {
+  /**
+   * Élément dans lequel ouvrir le tiroir, au lieu de la fenêtre entière (`document.body`).
+   * Le voile et le tiroir passent alors de `fixed` à `absolute` et se placent dans ce
+   * conteneur, qui doit être positionné et couper ce qui dépasse :
+   * `className="relative overflow-hidden"`. Le tiroir ne dépasse jamais sa largeur.
+   *
+   * Le tiroir reste modal : pendant l'ouverture, le défilement de la page est bloqué et
+   * le reste de la page est masqué aux technologies d'assistance (`aria-hidden`), comme
+   * pour un tiroir plein écran (comportement de Radix Dialog). Tant que le conteneur vaut
+   * `null` (ref pas encore attachée), le tiroir s'ouvre sur toute la fenêtre. À l'ouverture,
+   * s'il dépasse de l'écran, la page défile jusqu'à lui (prévoir `scroll-mt-*` sous un
+   * en-tête collant).
+   */
+  container?: React.ComponentPropsWithoutRef<typeof SheetPrimitive.Portal>['container']
+}
 
 const SheetContent = React.forwardRef<
   React.ComponentRef<typeof SheetPrimitive.Content>,
   SheetContentProps
->(({ side = 'right', className, children, ...props }, ref) => (
-  <SheetPortal>
-    <SheetOverlay />
-    <SheetPrimitive.Content ref={ref} className={cn(sheetVariants({ side }), className)} {...props}>
+>(({ side = 'right', className, children, container, onOpenAutoFocus, ...props }, ref) => (
+  <SheetPortal container={container}>
+    <SheetOverlay className={cn(container && 'absolute')} />
+    <SheetPrimitive.Content
+      ref={ref}
+      className={cn(sheetVariants({ side }), container && 'absolute max-w-full', className)}
+      onOpenAutoFocus={(event) => {
+        if (container) revealInViewport(event)
+        onOpenAutoFocus?.(event)
+      }}
+      {...props}
+    >
       {children}
       {/* Même bouton que la modale : un fond, et un survol visible en clair comme en sombre */}
       <SheetPrimitive.Close

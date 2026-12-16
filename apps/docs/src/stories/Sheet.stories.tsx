@@ -3,13 +3,16 @@ import {
   Button,
   Input,
   Sheet,
+  SheetClose,
   SheetContent,
   SheetDescription,
+  SheetFooter,
   SheetHeader,
   SheetTitle,
   SheetTrigger,
 } from '@dsfrkit/react'
 import type { Meta, StoryObj } from '@storybook/react-vite'
+import { useState } from 'react'
 
 const meta = {
   title: 'Utils/Sheet',
@@ -71,6 +74,7 @@ Sur grand écran, des filtres toujours visibles dans une colonne à côté de la
 - **Jamais de superposition dans une superposition** : pas de \`Modal\` ouverte depuis un \`Sheet\`. Une confirmation se fait dans le pied du tiroir, ou après avoir fermé le tiroir.
 - **Jamais à l'ouverture de la page.**
 - Largeur : trois quarts de l'écran sur mobile, 24 rem au plus au-delà ; l'élargir par \`className\` (par exemple \`sm:max-w-lg\`) pour un détail ou un formulaire. Le contenu ne défile pas de lui-même : pour un tiroir long, ajouter \`overflow-y-auto\` à \`SheetContent\`.
+- **Dans une zone de la page** (aperçu, maquette, panneau d'application intégré) : \`SheetContent container={element}\` ouvre le tiroir dans cet élément au lieu de la fenêtre ; il prend la hauteur du conteneur et ne dépasse pas sa largeur. Le conteneur doit être \`relative overflow-hidden\` ; le garder dans un état (\`const [zone, setZone] = useState<HTMLElement | null>(null)\` et \`ref={setZone}\`) pour qu'un nouveau rendu suive l'attache de la ref. Le tiroir reste modal : le défilement de la page est bloqué et le reste de la page masqué aux lecteurs d'écran pendant l'ouverture. Sur petit écran, préférer le rendu par défaut, sur tout l'écran.
 - Détail d'un élément : présenter les paires libellé / valeur avec \`DataList\`.
 `,
       },
@@ -133,4 +137,45 @@ export const Left: Story = {
       </SheetContent>
     </Sheet>
   ),
+}
+
+function SheetDansUnConteneur() {
+  const [zone, setZone] = useState<HTMLDivElement | null>(null)
+  return (
+    <div
+      ref={setZone}
+      className="relative flex h-[28rem] w-[40rem] max-w-full items-center justify-center overflow-hidden border border-border bg-background-alt"
+    >
+      <Sheet>
+        <SheetTrigger asChild>
+          <Button variant="secondary">Ouvrir les filtres</Button>
+        </SheetTrigger>
+        <SheetContent container={zone} side="right" className="overflow-y-auto">
+          <div className="flex h-full flex-col">
+            <SheetHeader className="pr-24">
+              <SheetTitle>Filtres</SheetTitle>
+              <SheetDescription>
+                Le tiroir et son voile restent dans le cadre grisé, pas sur toute la page.
+              </SheetDescription>
+            </SheetHeader>
+            <Box className="flex-1 py-6">
+              <Input id="filtre-nom" label="Nom de l'élève" />
+            </Box>
+            <SheetFooter>
+              <SheetClose asChild>
+                <Button variant="secondary">Annuler</Button>
+              </SheetClose>
+              <Button>Appliquer</Button>
+            </SheetFooter>
+          </div>
+        </SheetContent>
+      </Sheet>
+    </div>
+  )
+}
+
+/** Tiroir ouvert dans un élément de la page (`container`), et non sur toute la fenêtre. */
+export const DansUnConteneur: Story = {
+  name: 'Dans un conteneur',
+  render: () => <SheetDansUnConteneur />,
 }

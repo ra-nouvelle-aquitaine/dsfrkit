@@ -1,6 +1,7 @@
 import * as DialogPrimitive from '@radix-ui/react-dialog'
 import { cva, type VariantProps } from 'class-variance-authority'
 import * as React from 'react'
+import { revealInViewport } from '../../lib/overlay-container'
 import { cn } from '../../lib/utils'
 import { buttonVariants } from './button'
 
@@ -53,7 +54,23 @@ const modalContentVariants = cva(
 
 export interface ModalContentProps
   extends React.ComponentPropsWithoutRef<typeof DialogPrimitive.Content>,
-    VariantProps<typeof modalContentVariants> {}
+    VariantProps<typeof modalContentVariants> {
+  /**
+   * Élément dans lequel ouvrir la modale, au lieu de la fenêtre entière (`document.body`).
+   * Le voile et la fenêtre passent alors de `fixed` à `absolute` et se placent dans ce
+   * conteneur (centrés, ou en bas sous `md`), qui doit être positionné et couper ce qui
+   * dépasse : `className="relative overflow-hidden"`. La hauteur est limitée à celle du
+   * conteneur, au lieu de celle de l'écran.
+   *
+   * La modale reste modale : pendant l'ouverture, le défilement de la page est bloqué et
+   * le reste de la page est masqué aux technologies d'assistance (`aria-hidden`), comme
+   * pour une modale plein écran (comportement de Radix Dialog). Tant que le conteneur vaut
+   * `null` (ref pas encore attachée), la modale s'ouvre sur toute la fenêtre. À l'ouverture,
+   * si elle dépasse de l'écran, la page défile jusqu'à elle (prévoir `scroll-mt-*` sous un
+   * en-tête collant).
+   */
+  container?: React.ComponentPropsWithoutRef<typeof DialogPrimitive.Portal>['container']
+}
 
 /**
  * Une modale rendue conditionnellement (`{open && <Modal open>}`) est démontée d'un
@@ -78,15 +95,23 @@ function useRestoreFocusOnUnmount() {
 const ModalContent = React.forwardRef<
   React.ComponentRef<typeof DialogPrimitive.Content>,
   ModalContentProps
->(({ className, children, size, ...props }, ref) => {
+>(({ className, children, size, container, onOpenAutoFocus, ...props }, ref) => {
   useRestoreFocusOnUnmount()
   return (
-    <ModalPortal>
-      <ModalOverlay />
+    <ModalPortal container={container}>
+      <ModalOverlay className={cn(container && 'absolute')} />
       <DialogPrimitive.Content
         ref={ref}
         aria-modal="true"
-        className={cn(modalContentVariants({ size, className }))}
+        className={cn(
+          modalContentVariants({ size }),
+          container && 'absolute max-h-[calc(100%-2rem)] md:max-h-[calc(100%-2rem)]',
+          className
+        )}
+        onOpenAutoFocus={(event) => {
+          if (container) revealInViewport(event)
+          onOpenAutoFocus?.(event)
+        }}
         {...props}
       >
         {children}
