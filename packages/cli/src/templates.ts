@@ -15,11 +15,11 @@ const buttonVariants = cva(
       variant: {
         primary: 'bg-blue-france-main text-white hover:bg-blue-france-625 focus-visible:ring-blue-france-main',
         secondary: 'bg-red-marianne-main text-white hover:bg-red-marianne-625 focus-visible:ring-red-marianne-main',
-        tertiary: 'border-2 border-blue-france-main text-blue-france-main hover:bg-blue-france-50 focus-visible:ring-blue-france-main',
-        ghost: 'text-blue-france-main hover:bg-blue-france-50 focus-visible:ring-blue-france-main',
-        error: 'bg-error-main text-white hover:bg-error-625 focus-visible:ring-error-main',
-        success: 'bg-success-main text-white hover:bg-success-625 focus-visible:ring-success-main',
-        warning: 'bg-warning-main text-white hover:bg-warning-625 focus-visible:ring-warning-main',
+        tertiary: 'border-2 border-blue-france-main text-blue-france-main hover:bg-muted focus-visible:ring-blue-france-main',
+        ghost: 'text-blue-france-main hover:bg-muted focus-visible:ring-blue-france-main',
+        error: 'bg-error text-white hover:bg-error-hover focus-visible:ring-error',
+        success: 'bg-success text-white hover:bg-success-hover focus-visible:ring-success',
+        warning: 'bg-warning text-white hover:bg-warning-hover focus-visible:ring-warning',
       },
       size: {
         sm: 'h-9 px-3 text-sm',
@@ -69,10 +69,10 @@ const alertVariants = cva(
   {
     variants: {
       variant: {
-        info: 'border-info-main bg-info-50 text-info-main',
-        success: 'border-success-main bg-success-50 text-success-main',
-        warning: 'border-warning-main bg-warning-50 text-warning-main',
-        error: 'border-error-main bg-error-50 text-error-main',
+        info: 'border-info bg-info-background text-info',
+        success: 'border-success bg-success-background text-success',
+        warning: 'border-warning bg-warning-background text-warning',
+        error: 'border-error bg-error-background text-error',
       },
     },
     defaultVariants: {
@@ -191,7 +191,7 @@ const CardDescription = React.forwardRef<
 >(({ className, ...props }, ref) => (
   <p
     ref={ref}
-    className={cn('text-sm text-grey-500', className)}
+    className={cn('text-sm text-muted-foreground', className)}
     {...props}
   />
 ))
@@ -233,13 +233,13 @@ import { cva, type VariantProps } from 'class-variance-authority'
 import { cn } from '@/lib/utils'
 
 const inputVariants = cva(
-  'flex w-full rounded-md border font-marianne text-base transition-colors file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-grey-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50',
+  'flex w-full rounded-md border font-marianne text-base transition-colors file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50',
   {
     variants: {
       variant: {
-        default: 'border-grey-300 bg-white focus-visible:ring-blue-france-main',
-        error: 'border-error-main bg-error-50 focus-visible:ring-error-main',
-        success: 'border-success-main bg-success-50 focus-visible:ring-success-main',
+        default: 'border-input bg-white focus-visible:ring-blue-france-main',
+        error: 'border-error bg-error-background focus-visible:ring-error',
+        success: 'border-success bg-success-background focus-visible:ring-success',
       },
       inputSize: {
         sm: 'h-9 px-3 py-1 text-sm',
@@ -276,12 +276,12 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
             className="block text-sm font-medium text-grey-850"
           >
             {label}
-            {props.required && <span className="text-error-main ml-1">*</span>}
+            {props.required && <span className="text-error ml-1">*</span>}
           </label>
         )}
 
         {hint && !error && (
-          <p id={hintId} className="text-sm text-grey-500">
+          <p id={hintId} className="text-sm text-muted-foreground">
             {hint}
           </p>
         )}
@@ -300,7 +300,7 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
         />
 
         {error && (
-          <p id={errorId} className="text-sm text-error-main font-medium">
+          <p id={errorId} className="text-sm text-error font-medium">
             {error}
           </p>
         )}
@@ -312,13 +312,13 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
 Input.displayName = 'Input'
 
 const textareaVariants = cva(
-  'flex min-h-[80px] w-full rounded-md border font-marianne text-base transition-colors placeholder:text-grey-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 resize-y',
+  'flex min-h-[80px] w-full rounded-md border font-marianne text-base transition-colors placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 resize-y',
   {
     variants: {
       variant: {
-        default: 'border-grey-300 bg-white focus-visible:ring-blue-france-main',
-        error: 'border-error-main bg-error-50 focus-visible:ring-error-main',
-        success: 'border-success-main bg-success-50 focus-visible:ring-success-main',
+        default: 'border-input bg-white focus-visible:ring-blue-france-main',
+        error: 'border-error bg-error-background focus-visible:ring-error',
+        success: 'border-success bg-success-background focus-visible:ring-success',
       },
     },
     defaultVariants: {
@@ -349,12 +349,12 @@ const Textarea = React.forwardRef<HTMLTextAreaElement, TextareaProps>(
             className="block text-sm font-medium text-grey-850"
           >
             {label}
-            {props.required && <span className="text-error-main ml-1">*</span>}
+            {props.required && <span className="text-error ml-1">*</span>}
           </label>
         )}
 
         {hint && !error && (
-          <p id={hintId} className="text-sm text-grey-500">
+          <p id={hintId} className="text-sm text-muted-foreground">
             {hint}
           </p>
         )}
@@ -374,7 +374,7 @@ const Textarea = React.forwardRef<HTMLTextAreaElement, TextareaProps>(
         />
 
         {error && (
-          <p id={errorId} className="text-sm text-error-main font-medium">
+          <p id={errorId} className="text-sm text-error font-medium">
             {error}
           </p>
         )}
@@ -486,7 +486,7 @@ const ModalDescription = React.forwardRef<
 >(({ className, ...props }, ref) => (
   <DialogPrimitive.Description
     ref={ref}
-    className={cn('text-sm text-grey-500', className)}
+    className={cn('text-sm text-muted-foreground', className)}
     {...props}
   />
 ))
@@ -521,7 +521,7 @@ const SelectTrigger = React.forwardRef<
   <SelectPrimitive.Trigger
     ref={ref}
     className={cn(
-      'flex h-11 w-full items-center justify-between rounded-md border border-grey-300 bg-white px-4 py-2 text-base',
+      'flex h-11 w-full items-center justify-between rounded-md border border-input bg-white px-4 py-2 text-base',
       className
     )}
     {...props}
@@ -577,7 +577,7 @@ const SelectItem = React.forwardRef<
   <SelectPrimitive.Item
     ref={ref}
     className={cn(
-      'relative flex cursor-pointer select-none items-center rounded-sm py-1.5 pl-8 pr-2 text-sm outline-none focus:bg-blue-france-50',
+      'relative flex cursor-pointer select-none items-center rounded-sm py-1.5 pl-8 pr-2 text-sm outline-none focus:bg-background-overlap-hover',
       className
     )}
     {...props}

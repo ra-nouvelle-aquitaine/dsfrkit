@@ -64,7 +64,7 @@ const variantColors: Record<string, string> = {
 
 // Couleurs hover (identiques, utilisées quand le tag est interactif)
 const variantHoverColors: Record<string, string> = {
-  default: 'hover:bg-background-contrast-hover/80',
+  default: 'hover:bg-[var(--background-contrast-grey-hover)]',
   info: 'hover:bg-info/20',
   success: 'hover:bg-success/20',
   warning: 'hover:bg-warning/20',

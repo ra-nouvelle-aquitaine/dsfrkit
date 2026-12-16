@@ -144,9 +144,21 @@ const dsfrPreset: Partial<Config> = {
           '0%': { transform: 'translateX(-100%)' },
           '100%': { transform: 'translateX(100%)' },
         },
+        // Reflet qui traverse le segment de l'étape en cours du Stepper (`animated`).
+        // Le reflet couvre 45 % du segment : il part juste avant le bord et sort entièrement.
+        'stepper-shine': {
+          '0%': { transform: 'translateX(-110%)' },
+          '100%': { transform: 'translateX(250%)' },
+        },
+        'stepper-shine-vertical': {
+          '0%': { transform: 'translateY(-110%)' },
+          '100%': { transform: 'translateY(250%)' },
+        },
       },
       animation: {
         'skeleton-wave': 'skeleton-wave 2s infinite linear',
+        'stepper-shine': 'stepper-shine 1.6s ease-in-out infinite',
+        'stepper-shine-vertical': 'stepper-shine-vertical 1.6s ease-in-out infinite',
       },
     },
   },

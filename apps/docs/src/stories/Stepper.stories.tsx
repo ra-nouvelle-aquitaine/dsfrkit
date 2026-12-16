@@ -42,6 +42,19 @@ const meta = {
       description: "Index de l'étape courante (commence à 1)",
       table: { type: { summary: 'number' } },
     },
+    animated: {
+      control: 'boolean',
+      description:
+        "Anime le segment de l'étape courante d'un reflet qui le traverse, pour signaler une étape en train de se faire. Désactivé sous `prefers-reduced-motion: reduce`.",
+      table: { type: { summary: 'boolean' }, defaultValue: { summary: 'false' } },
+    },
+    currentStepVariant: {
+      control: 'select',
+      options: ['primary', 'success', 'error', 'warning', 'info'],
+      description:
+        "Couleur du segment de l'étape courante, par exemple `error` quand elle a échoué. Dites aussi l'état dans le texte : la couleur ne suffit pas.",
+      table: { type: { summary: 'string' }, defaultValue: { summary: 'primary' } },
+    },
   },
 } satisfies Meta<typeof Stepper>
 
@@ -100,6 +113,42 @@ export const MixedVariants: Story = {
       { title: 'Confirmation' },
     ],
     currentStep: 4,
+  },
+}
+
+export const AnimatedCurrentStep: Story = {
+  name: 'Étape en cours animée',
+  args: { steps, currentStep: 2, animated: true },
+  parameters: {
+    docs: {
+      description: {
+        story:
+          "Avec `animated`, un reflet traverse en boucle le segment de l'étape courante pour montrer qu'elle est en train de se faire (traitement, envoi, vérification). L'animation est purement décorative et ne se joue pas lorsque l'usager a demandé à réduire les animations.",
+      },
+    },
+  },
+}
+
+export const AnimatedCurrentStepVertical: Story = {
+  name: 'Étape en cours animée (verticale)',
+  args: { steps, currentStep: 3, orientation: 'vertical', animated: true },
+}
+
+export const FailedCurrentStep: Story = {
+  name: 'Étape en cours en échec',
+  args: {
+    steps: steps.map((step, index) => (index < 1 ? { ...step, variant: 'success' } : step)),
+    currentStep: 2,
+    currentStepVariant: 'error',
+    stepLabel: 'Étape 2 sur 4 : échec',
+  },
+  parameters: {
+    docs: {
+      description: {
+        story:
+          "`currentStepVariant` colore le segment de l'étape courante, ici en rouge après un échec. Le libellé dit aussi l'échec, pour ne pas porter l'information par la seule couleur.",
+      },
+    },
   },
 }
 
