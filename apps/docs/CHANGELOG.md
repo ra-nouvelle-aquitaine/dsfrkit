@@ -1,3 +1,24 @@
+# [v1.9.0](https://github.com/ra-nouvelle-aquitaine/dsfrkit/compare/docs@1.8.0...docs@1.9.0) (2026-12-16)
+
+## ✨ Nouvelles fonctionnalités
+- [`d69918d`](https://github.com/ra-nouvelle-aquitaine/dsfrkit/commit/d69918d)  sheet, modal : prop container pour ouvrir dans un conteneur 
+
+## 💄 Interface & style
+- [`8e46a1a`](https://github.com/ra-nouvelle-aquitaine/dsfrkit/commit/8e46a1a)  site : tiroirs et modale de l&#x27;aperçu ouverts dans la fenêtre 
+- [`c64fc6c`](https://github.com/ra-nouvelle-aquitaine/dsfrkit/commit/c64fc6c)  site : bouton de suppression de l&#x27;aperçu en variante danger 
+
+## 🐛 Corrections de bugs
+- [`9b3ab74`](https://github.com/ra-nouvelle-aquitaine/dsfrkit/commit/9b3ab74)  sheet, modal : hauteur plafonnée à l&#x27;écran dans un conteneur 
+
+## 📝 Documentation
+- [`a7e50ea`](https://github.com/ra-nouvelle-aquitaine/dsfrkit/commit/a7e50ea)  llms : fiches sheet et modal avec la prop container 
+
+
+
+### Dependencies
+
+* **@dsfrkit/react:** upgraded to 1.9.0
+
 # [v1.8.0](https://github.com/ra-nouvelle-aquitaine/dsfrkit/compare/docs@1.7.4...docs@1.8.0) (2026-12-16)
 
 ## ✨ Nouvelles fonctionnalités
