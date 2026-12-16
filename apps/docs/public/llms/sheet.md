@@ -5,6 +5,7 @@
 ## Import
 ```tsx
 import { Sheet, SheetClose, SheetContent, SheetDescription, SheetFooter, SheetHeader, SheetOverlay, SheetPortal, SheetTitle, SheetTrigger } from '@dsfrkit/react'
+import type { SheetContentProps } from '@dsfrkit/react'
 ```
 
 ## Usage recommandé
@@ -62,7 +63,30 @@ Sur grand écran, des filtres toujours visibles dans une colonne à côté de la
 - **Jamais de superposition dans une superposition** : pas de `Modal` ouverte depuis un `Sheet`. Une confirmation se fait dans le pied du tiroir, ou après avoir fermé le tiroir.
 - **Jamais à l'ouverture de la page.**
 - Largeur : trois quarts de l'écran sur mobile, 24 rem au plus au-delà ; l'élargir par `className` (par exemple `sm:max-w-lg`) pour un détail ou un formulaire. Le contenu ne défile pas de lui-même : pour un tiroir long, ajouter `overflow-y-auto` à `SheetContent`.
+- **Dans une zone de la page** (aperçu, maquette, panneau d'application intégré) : `SheetContent container={element}` ouvre le tiroir dans cet élément au lieu de la fenêtre ; il prend la hauteur du conteneur et ne dépasse pas sa largeur. Le conteneur doit être `relative overflow-hidden` ; le garder dans un état (`const [zone, setZone] = useState<HTMLElement | null>(null)` et `ref={setZone}`) pour qu'un nouveau rendu suive l'attache de la ref. Le tiroir reste modal : le défilement de la page est bloqué et le reste de la page masqué aux lecteurs d'écran pendant l'ouverture. Sur petit écran, préférer le rendu par défaut, sur tout l'écran.
 - Détail d'un élément : présenter les paires libellé / valeur avec `DataList`.
+
+## Props et types
+```ts
+export interface SheetContentProps
+  extends React.ComponentPropsWithoutRef<typeof SheetPrimitive.Content>,
+    VariantProps<typeof sheetVariants> {
+  /**
+   * Élément dans lequel ouvrir le tiroir, au lieu de la fenêtre entière (`document.body`).
+   * Le voile et le tiroir passent alors de `fixed` à `absolute` et se placent dans ce
+   * conteneur, qui doit être positionné et couper ce qui dépasse :
+   * `className="relative overflow-hidden"`. Le tiroir ne dépasse jamais sa largeur.
+   *
+   * Le tiroir reste modal : pendant l'ouverture, le défilement de la page est bloqué et
+   * le reste de la page est masqué aux technologies d'assistance (`aria-hidden`), comme
+   * pour un tiroir plein écran (comportement de Radix Dialog). Tant que le conteneur vaut
+   * `null` (ref pas encore attachée), le tiroir s'ouvre sur toute la fenêtre. À l'ouverture,
+   * s'il dépasse de l'écran, la page défile jusqu'à lui (prévoir `scroll-mt-*` sous un
+   * en-tête collant).
+   */
+  container?: React.ComponentPropsWithoutRef<typeof SheetPrimitive.Portal>['container']
+}
+```
 
 ## Storybook
 Rubrique : `Utils/Sheet`

@@ -45,6 +45,7 @@ La première question n'est pas « quelle superposition ? » mais « faut-il une
 - **Formulaire** : un `form` placé dans `ModalContent` englobe les champs **et** `ModalFooter` ; le bouton d'envoi est `type="submit"` (`loading` pendant l'appel), « Annuler » `type="button"`. Fermer après succès en passant `open` à `false`, pas avant la réponse ; les erreurs restent dans la modale, sur les champs (`error`), ou dans un `Alert` pour une erreur d'envoi. Les champs sont des `Input`, `Select`… avec leur `label`, sans `<label>` ajouté à côté. Une confirmation de succès peut suivre par `toast()`.
 - **Jamais de superposition dans une superposition** : pas de `Modal` ouverte depuis une `Modal` ou un `Sheet`. Une confirmation depuis un `Sheet` se fait dans le pied du tiroir, ou après avoir fermé le tiroir.
 - **Jamais à l'ouverture de la page.**
+- **Dans une zone de la page** (aperçu, maquette, panneau d'application intégré) : `ModalContent container={element}` ouvre la modale dans cet élément au lieu de la fenêtre. Le conteneur doit être `relative overflow-hidden` ; le garder dans un état (`const [zone, setZone] = useState<HTMLElement | null>(null)` et `ref={setZone}`) pour qu'un nouveau rendu suive l'attache de la ref. La modale reste modale : le défilement de la page est bloqué et le reste de la page masqué aux lecteurs d'écran pendant l'ouverture. Sur petit écran, préférer le rendu par défaut, sur tout l'écran.
 - **Taille et mobile** : en dessous de `md`, la fenêtre s'affiche en bas de l'écran, sur toute la largeur. Au-delà de 80 % de la hauteur de l'écran, le contenu défile : c'est le signe qu'une page ou un `Sheet` conviendrait mieux. `xl` et `full` sont à réserver aux cas rares.
 
 ## Documentation et exemples
@@ -56,7 +57,23 @@ Conforme au design system : https://www.systeme-de-design.gouv.fr/elements-d-int
 ```ts
 export interface ModalContentProps
   extends React.ComponentPropsWithoutRef<typeof DialogPrimitive.Content>,
-    VariantProps<typeof modalContentVariants> {}
+    VariantProps<typeof modalContentVariants> {
+  /**
+   * Élément dans lequel ouvrir la modale, au lieu de la fenêtre entière (`document.body`).
+   * Le voile et la fenêtre passent alors de `fixed` à `absolute` et se placent dans ce
+   * conteneur (centrés, ou en bas sous `md`), qui doit être positionné et couper ce qui
+   * dépasse : `className="relative overflow-hidden"`. La hauteur est limitée à celle du
+   * conteneur, au lieu de celle de l'écran.
+   *
+   * La modale reste modale : pendant l'ouverture, le défilement de la page est bloqué et
+   * le reste de la page est masqué aux technologies d'assistance (`aria-hidden`), comme
+   * pour une modale plein écran (comportement de Radix Dialog). Tant que le conteneur vaut
+   * `null` (ref pas encore attachée), la modale s'ouvre sur toute la fenêtre. À l'ouverture,
+   * si elle dépasse de l'écran, la page défile jusqu'à elle (prévoir `scroll-mt-*` sous un
+   * en-tête collant).
+   */
+  container?: React.ComponentPropsWithoutRef<typeof DialogPrimitive.Portal>['container']
+}
 ```
 
 ## Storybook
