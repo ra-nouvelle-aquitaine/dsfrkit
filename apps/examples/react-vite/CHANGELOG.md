@@ -1,3 +1,24 @@
+# [v1.6.0](https://github.com/ra-nouvelle-aquitaine/dsfrkit/compare/example-react-vite@1.5.8...example-react-vite@1.6.0) (2026-12-16)
+
+## ✨ Nouvelles fonctionnalités
+- [`1e45cbf`](https://github.com/ra-nouvelle-aquitaine/dsfrkit/commit/1e45cbf)  exemple : service fictif écoliance, écrans métier et démonstrations 
+
+## 💄 Interface & style
+- [`6b4ec51`](https://github.com/ra-nouvelle-aquitaine/dsfrkit/commit/6b4ec51)  exemple : accueil repensé, suivi de demande intégré à la grille 
+- [`158ec9e`](https://github.com/ra-nouvelle-aquitaine/dsfrkit/commit/158ec9e)  site, exemple : actions de suppression en rouge 
+
+## 🐛 Corrections de bugs
+- [`c43e53d`](https://github.com/ra-nouvelle-aquitaine/dsfrkit/commit/c43e53d)  exemple : ancres, recherche rapide, filtres et routes invalides 
+
+
+
+### Dependencies
+
+* **@dsfrkit/config:** upgraded to 1.5.0
+* **@dsfrkit/icons:** upgraded to 1.3.3
+* **@dsfrkit/react:** upgraded to 1.8.0
+* **@dsfrkit/tokens:** upgraded to 1.5.2
+
 # [v1.5.8](https://github.com/ra-nouvelle-aquitaine/dsfrkit/compare/example-react-vite@1.5.7...example-react-vite@1.5.8) (2026-12-04)
 
 ## 📦 Dépendances
