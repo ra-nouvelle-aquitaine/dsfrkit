@@ -34,33 +34,49 @@ export interface TooltipContentProps
 const TooltipContent = React.forwardRef<
   React.ComponentRef<typeof TooltipPrimitive.Content>,
   TooltipContentProps
->(({ className, sideOffset = 6, size = 'md', showArrow = true, children, ...props }, ref) => (
-  <TooltipPrimitive.Portal>
-    <TooltipPrimitive.Content
-      ref={ref}
-      sideOffset={sideOffset}
-      className={cn(
-        // DSFR : fond élevé, ombre, texte par défaut
-        // drop-shadow (≠ box-shadow) suit le contour SVG de la flèche → bordure continue autour du tooltip ET de la flèche
-        'z-[100] overflow-visible bg-background-overlap text-foreground border border-border elevation-overlap',
-        'animate-in fade-in-0 zoom-in-95 motion-reduce:animate-none',
-        'data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95',
-        'data-[side=bottom]:slide-in-from-top-2',
-        'data-[side=left]:slide-in-from-right-2',
-        'data-[side=right]:slide-in-from-left-2',
-        'data-[side=top]:slide-in-from-bottom-2',
-        size === 'sm' && 'px-2 py-1 text-xs max-w-[12.5rem]',
-        size === 'md' && 'px-2 py-2 text-xs max-w-[min(24rem,calc((100vw-2rem)*2/3))]',
-        size === 'lg' && 'px-4 py-2 text-base max-w-[22.5rem]',
-        className
-      )}
-      {...props}
-    >
-      {children}
-      {showArrow && <TooltipArrow />}
-    </TooltipPrimitive.Content>
-  </TooltipPrimitive.Portal>
-))
+>(
+  (
+    {
+      className,
+      sideOffset = 6,
+      collisionPadding = 8,
+      size = 'md',
+      showArrow = true,
+      children,
+      ...props
+    },
+    ref
+  ) => (
+    <TooltipPrimitive.Portal>
+      <TooltipPrimitive.Content
+        ref={ref}
+        sideOffset={sideOffset}
+        // Marge gardée avec les bords de l'écran : près du haut (outils d'un en-tête),
+        // l'infobulle passe dessous au lieu d'être collée ou coupée contre le bord.
+        collisionPadding={collisionPadding}
+        className={cn(
+          // DSFR : fond élevé, ombre, texte par défaut
+          // drop-shadow (≠ box-shadow) suit le contour SVG de la flèche → bordure continue autour du tooltip ET de la flèche
+          'z-[100] overflow-visible bg-background-overlap text-foreground border border-border elevation-overlap',
+          'animate-in fade-in-0 zoom-in-95 motion-reduce:animate-none',
+          'data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95',
+          'data-[side=bottom]:slide-in-from-top-2',
+          'data-[side=left]:slide-in-from-right-2',
+          'data-[side=right]:slide-in-from-left-2',
+          'data-[side=top]:slide-in-from-bottom-2',
+          size === 'sm' && 'px-2 py-1 text-xs max-w-[12.5rem]',
+          size === 'md' && 'px-2 py-2 text-xs max-w-[min(24rem,calc((100vw-2rem)*2/3))]',
+          size === 'lg' && 'px-4 py-2 text-base max-w-[22.5rem]',
+          className
+        )}
+        {...props}
+      >
+        {children}
+        {showArrow && <TooltipArrow />}
+      </TooltipPrimitive.Content>
+    </TooltipPrimitive.Portal>
+  )
+)
 TooltipContent.displayName = TooltipPrimitive.Content.displayName
 
 const TooltipArrow = React.forwardRef<
