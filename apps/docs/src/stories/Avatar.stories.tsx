@@ -21,7 +21,26 @@ const meta = {
   parameters: {
     docs: {
       description: {
-        component: `Affiche une image de profil, des initiales ou une icône représentant un utilisateur ou une entité.`,
+        component: `Avatar : image de profil d'une personne ou d'une entité, avec des initiales en repli.
+
+**Aussi appelé :** avatar (shadcn, MUI), photo de profil, vignette utilisateur.
+
+**Quand l'utiliser ?**
+- Identifier l'auteur d'un commentaire, le titulaire d'un compte, la personne affectée à un dossier.
+- Montrer les membres d'une équipe : \`AvatarGroup\` avec \`max\` (le surplus s'affiche en « +N »).
+
+**Ne pas l'utiliser pour :**
+- Une illustration : \`Artwork\`.
+- Un compteur de notifications seul : \`Indicator\`.
+- Un statut textuel : \`Badge\`.
+
+**Composition :** \`Avatar\` (\`size\` : \`sm\`, \`md\`, \`lg\`, \`xl\` ; \`shape\` : \`circle\`, \`square\`, \`rounded\`) > \`AvatarImage\` + \`AvatarFallback\` (affiché si l'image manque ou ne se charge pas) ; \`AvatarBadge\` ajoute une pastille d'état (\`Indicator\`).
+
+**Bonnes pratiques :**
+- \`alt\` de \`AvatarImage\` : vide (\`alt=""\`) si le nom est écrit à côté, sinon le nom de la personne.
+- Toujours un \`AvatarFallback\` (initiales) ; \`autoColor\` lui donne une couleur d'accentuation stable, calculée à partir du texte.
+- La pastille d'\`AvatarBadge\` est purement visuelle : dire aussi le statut en texte (« En ligne »).
+`,
       },
     },
     layout: 'centered',

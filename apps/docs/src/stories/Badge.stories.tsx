@@ -7,11 +7,26 @@ const meta = {
   parameters: {
     docs: {
       description: {
-        component: `Met en évidence une caractéristique visuelle ou un état (ex: "Nouveau", "En cours", "Succès").
+        component: `Badge : étiquette non cliquable qui indique le statut ou une caractéristique d'un élément.
 
-**Quand l'utiliser ?** Pour afficher un simple indicateur visuel (statut métier) **strictement non conventionnel et non cliquable**.
+**Aussi appelé :** status badge, pastille, label de statut, chip de statut (MUI), \`fr-badge\`.
 
-**Alternative :** S'il s'agit d'un filtre interactif ou d'un lien catégoriel cliquable, utilisez obligatoirement un \`Tag\`.
+**Quand l'utiliser ?**
+- Le statut d'un dossier ou d'une ligne de tableau : Brouillon, Validé, En retard.
+- La mention « Nouveau » sur un contenu.
+- Une caractéristique dans une carte ou un en-tête de page.
+
+**Ne pas l'utiliser pour :**
+- Une catégorie, un mot-clé, un filtre activable ou supprimable : \`Tag\`.
+- Un nombre de notifications, un élément non lu : \`Indicator\`.
+- Un message : \`Alert\`.
+
+**Bonnes pratiques :**
+- \`variant\` selon le sens : \`success\`, \`error\`, \`warning\`, \`info\` (icône ajoutée automatiquement, \`noIcon\` pour la retirer, \`icon\` pour la remplacer), \`new\`, \`default\`.
+- \`primary\`, \`secondary\` et les couleurs d'accentuation (\`green-emeraude\`, \`purple-glycine\`…) servent à catégoriser sans porter de sens d'état.
+- Libellé court : le badge tient sur une ligne et le texte trop long est tronqué.
+- La couleur ne suffit jamais : c'est le texte qui porte le statut.
+- \`size="sm"\` dans un tableau dense.
 `,
       },
     },

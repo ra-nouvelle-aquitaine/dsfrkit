@@ -59,7 +59,25 @@ const meta = {
   parameters: {
     docs: {
       description: {
-        component: `Tuile cliquable (généralement rectangulaire) avec une grande surface d'activation redirigeant vers une autre page.
+        component: `Tuile DSFR : surface entièrement cliquable, avec titre, description et pictogramme ou image, qui mène à une rubrique, une démarche ou un fichier.
+
+**Aussi appelé :** tile, tuile, raccourci, carte de navigation (react-dsfr \`Tile\`, DSFR \`fr-tile\`).
+
+**Quand l'utiliser ?**
+- Accès aux rubriques ou aux démarches d'un service, en grille (\`TileGrid\`), par exemple sur une page d'accueil.
+- Téléchargement d'un document : \`variant="download"\` avec \`detail\` (format et poids).
+
+**Ne pas l'utiliser pour :**
+- une liste de contenus avec image, résumé et date (actualités, ressources) : \`Card\` dans une \`Grid\` ;
+- une action (envoyer, ouvrir une superposition) : \`Button\` ;
+- un choix de formulaire illustré : \`RadioGroupItem\` avec \`pictogram\` (radio riche) ;
+- comparer des éléments selon des colonnes : \`Table\`.
+
+**Bonnes pratiques :**
+- \`title\` est rendu en \`h3\` : placer les tuiles sous un titre de niveau 2. C'est aussi le nom du lien, donc court et explicite.
+- \`href\` rend toute la tuile cliquable (une adresse interne passe par le routeur) ; sans \`href\`, la tuile est statique. \`target="_blank"\` ajoute \`rel="noopener noreferrer"\` et la mention « nouvelle fenêtre » pour les lecteurs d'écran.
+- \`icon\` pour un pictogramme (\`<Artwork name="…" />\`), \`imageSrc\` et \`imageAlt\` pour une photo, \`badge\` pour un \`Badge\` ou un \`Tag\` ; \`variant="horizontal"\` pour une présentation en ligne ; \`size\` : \`sm\`, \`md\`, \`lg\`.
+- \`TileGrid columns={3}\` (2, 3 ou 4) aligne les tuiles, une seule colonne sur mobile.
 `,
       },
     },

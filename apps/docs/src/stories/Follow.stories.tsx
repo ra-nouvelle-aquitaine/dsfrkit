@@ -15,7 +15,15 @@ const meta = {
   parameters: {
     docs: {
       description: {
-        component: `Lettre d'information et réseaux sociaux (\`fr-follow\`) : bandeau bleu clair placé en bas de page, avant le pied de page, qui invite à suivre l'actualité du site.
+        component: `Bloc « Lettre d'information et réseaux sociaux » du DSFR (\`fr-follow\`) : bandeau bleu clair placé en bas de page, avant le pied de page, qui invite à suivre l'actualité du site.
+
+**Aussi appelé :** newsletter, abonnement, « Suivez-nous », liens vers les réseaux sociaux, \`fr-follow\`, \`Follow\` (react-dsfr).
+
+**Quand l'utiliser ?** Sur un site qui propose une lettre d'information ou des comptes sur les réseaux sociaux : une seule fois par page, juste avant \`Footer\`.
+
+**Ne pas l'utiliser pour :**
+- les liens institutionnels et légaux → \`Footer\` ;
+- un formulaire d'inscription de plusieurs champs → une page dédiée, avec \`FollowNewsletter\` qui y mène par un bouton.
 
 **Composition :**
 - \`FollowNewsletter\` — titre, accroche et action : un bouton vers une page d'inscription, ou \`FollowNewsletterForm\` pour s'inscrire directement ;
@@ -24,6 +32,11 @@ const meta = {
 Les deux blocs côte à côte occupent 8 et 4 colonnes, séparés par un filet. Seul, un bloc prend toute la largeur avec l'accroche à gauche et l'action à droite.
 
 **Titre des réseaux sociaux :** \`FollowSocial\` ajoute « Suivez-nous sur les réseaux sociaux » quand ses enfants sont des \`FollowSocialLink\` (\`title\` pour le changer, \`title={null}\` pour le retirer). Une composition libre (titre et boutons fournis en enfants, comme en 1.2) est rendue telle quelle.
+
+**Bonnes pratiques :**
+- \`FollowNewsletterForm\` : \`onSubmit(email, event)\` reçoit l'adresse ; afficher le résultat par \`error\` ou \`success\` sur le formulaire, et la mention sur l'usage des données dans \`hint\`.
+- \`FollowSocialLink\` : \`network\` et \`href\` suffisent, le libellé accessible vient du réseau (\`label\` pour le changer).
+- \`titleAs\` (sur \`FollowNewsletter\` et \`FollowSocial\`) règle le niveau des titres pour respecter la hiérarchie de la page.
 `,
       },
     },

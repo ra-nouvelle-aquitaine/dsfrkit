@@ -7,7 +7,13 @@ const meta = {
   parameters: {
     docs: {
       description: {
-        component: `Conteneur sémantique correspondant à une partie de page, incluant par défaut des espacements verticaux cohérents.
+        component: `Bande verticale de page (élément \`section\`) avec des espacements haut et bas cohérents.
+
+**Quand l'utiliser ?** Découper une page en grandes bandes (présentation, chiffres clés, actualités), en général avec un \`Container\` à l'intérieur pour limiter la largeur.
+
+**Ne pas l'utiliser pour :** limiter la largeur (\`Container\`), placer des colonnes (\`Grid\`) ou aligner des éléments (\`Flex\`).
+
+**Bonnes pratiques :** \`size\` règle les marges internes verticales (\`sm\`, \`md\` par défaut, \`lg\`, \`none\`). Une section commence par un titre (\`Heading\`). \`asChild\` applique les espacements à l'élément enfant (\`article\`, \`aside\`…).
 `,
       },
     },

@@ -26,16 +26,29 @@ const meta = {
   parameters: {
     docs: {
       description: {
-        component: `Boîte de recherche avancée filtrable (type Palette de commandes / Spotlight), navigable intégralement au clavier.
+        component: `Palette de commandes : champ de recherche suivi d'une liste filtrée d'actions et de destinations, navigable au clavier.
 
-**Quand l'utiliser ?** Pour rechercher très rapidement dans de grandes listes d'éléments (ex: une très longue liste de pays, un référentiel métier complet), ou pour offrir une arborescence de navigation rapide au clavier entre toutes les pages de l'application.
+**Aussi appelé :** command palette, Spotlight, Ctrl+K / ⌘K, cmdk, lanceur rapide.
 
-**Alternative :** Pour une simple liste de quelques dizaines d'options maximum au sein d'un formulaire strict, privilégiez le \`Select\`.
+**Quand l'utiliser ?**
+- Une recherche globale d'actions et de pages dans une application métier : \`CommandDialog\`, ouverte par Ctrl+K et par un bouton visible.
+- Une liste d'actions filtrable intégrée à un panneau : \`Command\`.
+
+**Ne pas l'utiliser pour :**
+- Remplir un champ de formulaire (pays, département, personne) : \`Autocomplete\`.
+- Choisir une option parmi une quinzaine : \`Select\`.
+- Proposer des actions sur un élément : \`DropdownMenu\`.
+- Une barre de recherche de contenu : \`Input type="search"\` dans un \`form role="search"\`.
+
+**Composition :** \`Command\` (ou \`CommandDialog\` avec \`open\` / \`onOpenChange\`, \`title\` et \`description\`) > \`CommandInput\` + \`CommandList\` > \`CommandEmpty\` + \`CommandGroup heading="…"\` > \`CommandItem\` (\`onSelect\`) ; \`CommandSeparator\` entre deux groupes, \`CommandShortcut\` pour afficher un raccourci.
 
 **Bonnes pratiques :**
-- \`CommandDialog\` reçoit un \`title\` (par défaut « Palette de commandes ») et une \`description\` facultative : ils sont masqués à l'écran mais lus à l'ouverture, et donnent son nom accessible au dialogue. Nommez-le d'après ce qu'il cherche (« Rechercher une page »).
-- Ne passez pas de \`ModalTitle\` en enfant en plus de \`title\` : le dialogue aurait deux titres.
-- Le bouton « Fermer » reste en haut à droite, centré dans la bande du champ de recherche, qui lui réserve sa place.`,
+- Donner un \`title\` à \`CommandDialog\`, nommé d'après ce qu'il cherche (« Rechercher une page ») : masqué à l'écran mais lu à l'ouverture, il donne son nom accessible au dialogue (« Palette de commandes » par défaut). \`description\` facultative, lue elle aussi.
+- Pas de \`ModalTitle\` en enfant en plus de \`title\` : le dialogue aurait deux titres.
+- Le raccourci Ctrl+K n'est pas fourni : écouter \`keydown\` sur le document et piloter \`open\`. Un bouton visible doit aussi ouvrir la palette.
+- Toujours un \`CommandEmpty\` (« Aucun résultat »).
+- Le bouton « Fermer » reste en haut à droite, dans la bande du champ de recherche, qui lui réserve sa place.
+`,
       },
     },
     layout: 'centered',

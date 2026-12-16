@@ -27,13 +27,26 @@ const meta: Meta<typeof DatePicker> = {
       description: {
         component: `Sélecteur de date : champ de saisie au format JJ/MM/AAAA et calendrier dans une fenêtre, pour une date ou une plage de dates.
 
+**Aussi appelé :** datepicker, date range picker, champ date, sélecteur de date, \`input type="date"\`.
+
 **Quand l'utiliser ?**
 - Pour toute saisie de date : il remplace \`<input type="date">\`, dont le calendrier natif ne suit pas le DSFR et change selon le navigateur.
+- Pour une plage de dates : \`mode="range"\` (\`numberOfMonths={2}\` pour voir deux mois).
+- Pour une date de naissance : \`captionLayout="dropdown"\` (menus mois / année) et \`maxDate\`.
 
-**Comportement**
+**Ne pas l'utiliser pour :** un calendrier toujours visible dans la page : \`Calendar\`.
+
+**Comportement :**
 - La saisie au clavier est complétée au fil de la frappe (barres, séparateur de plage) : le clavier numérique des mobiles suffit.
 - La saisie est lue et validée : format, date existante, bornes \`minDate\` / \`maxDate\`, ordre de la plage. Le message s'affiche à la sortie du champ ; la prop \`error\` reste prioritaire.
-- \`onValueChange\` reçoit la date (ou la plage) et \`{ inputValue, error }\` ; la date vaut \`undefined\` tant que la saisie est incomplète ou invalide.`,
+- \`onValueChange\` reçoit la date (ou la plage) et \`{ inputValue, error }\` ; la date vaut \`undefined\` tant que la saisie est incomplète ou invalide.
+
+**Bonnes pratiques :**
+- Toujours un \`label\` ; \`hint\` pour rappeler le format attendu ; \`error\` pour une erreur venant du formulaire.
+- \`errorMessages\` pour adapter les messages de validation intégrés.
+- \`calendarLabel\` nomme le bouton qui ouvre le calendrier et la fenêtre du calendrier.
+- Valeur contrôlée : \`value\` (\`Date\`, plage ou \`null\`) / \`onValueChange\`.
+`,
       },
     },
     layout: 'padded',

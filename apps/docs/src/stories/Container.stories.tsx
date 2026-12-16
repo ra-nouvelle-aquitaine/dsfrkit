@@ -7,7 +7,11 @@ const meta = {
   parameters: {
     docs: {
       description: {
-        component: `Limite la largeur maximale du contenu et le centre, assurant une lisibilité optimale sur les grands écrans.
+        component: `Conteneur centré qui limite la largeur du contenu et applique les marges latérales de la page.
+
+**Quand l'utiliser ?** Pour envelopper le contenu principal d'une page ou d'une section. \`size\` : \`sm\`, \`md\`, \`lg\`, \`xl\` (par défaut), \`2xl\`, \`full\` ; \`asChild\` pour l'appliquer à \`main\` ou à une autre balise.
+
+**Ne pas l'utiliser pour :** une bande verticale avec ses espacements (\`Section\`, avec un \`Container\` à l'intérieur) ni des colonnes (\`Grid\`).
 `,
       },
     },

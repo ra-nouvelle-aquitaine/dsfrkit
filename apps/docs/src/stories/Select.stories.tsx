@@ -19,16 +19,26 @@ const meta: Meta = {
   parameters: {
     docs: {
       description: {
-        component: `Menu déroulant pour la sélection d'une option parmi une liste fermée.
+        component: `Liste déroulante DSFR pour choisir une seule valeur dans une liste fermée et courte, de cinq à une quinzaine d'options.
 
-**Quand l'utiliser ?** Typiquement au sein des formulaires HTML ou applicatifs standards où une valeur précise doit être sélectionnée par l'utilisateur parmi une liste d'états (ex: Civilite, Département).
+**Aussi appelé :** liste déroulante, select, dropdown de formulaire (shadcn \`Select\`, MUI \`Select\`, react-dsfr \`Select\`, DSFR \`fr-select\`).
 
-**Alternatives :** Pour déclencher des *actions* applicatives (Dupliquer, Supprimer, Mettre en veille) depuis un bouton menu, utilisez plutôt \`DropdownMenu\`.
+**Quand l'utiliser ?** Une option parmi cinq à une quinzaine, aux libellés courts et distincts : mois, type de demande, statut, niveau, catégorie.
+
+**Ne pas l'utiliser pour :**
+- deux à quatre options à voir d'un coup d'œil : \`RadioGroup\` ;
+- une liste longue (départements, communes, établissements, personnes), chargée depuis une API, ou des options qui se ressemblent : \`Autocomplete\` ;
+- plusieurs valeurs : \`Autocomplete\` avec \`multiple\`, ou une \`Checkbox\` par option dans un \`fieldset\` ;
+- déclencher des actions (Dupliquer, Supprimer) : \`DropdownMenu\` ;
+- une date : \`DatePicker\`.
+
+**Composition :** \`Select\` > \`SelectTrigger\` (qui contient \`SelectValue placeholder="…"\`) et \`SelectContent\` > \`SelectItem value="…"\`. \`SelectGroup\`, \`SelectLabel\` et \`SelectSeparator\` regroupent les options.
 
 **Bonnes pratiques :**
-- Passez le libellé, l'aide et la validation à \`SelectTrigger\` avec \`label\`, \`hint\`, \`error\` et \`success\`, comme sur \`Input\` : le libellé est relié au déclencheur, l'aide et le message par \`aria-describedby\`, et \`error\` passe le champ en \`aria-invalid\`. N'écrivez pas de \`<label>\` ni de \`<p>\` d'erreur à la main.
-- \`required\` se pose sur \`Select\` : validation native, \`aria-required\` et astérisque du libellé.
-- Sans ces props, \`SelectTrigger\` reste un simple déclencheur, à nommer vous-même (\`<label htmlFor>\` + \`id\`).
+- Libellé, aide et validation sur \`SelectTrigger\` avec \`label\`, \`hint\`, \`error\` et \`success\`, comme sur \`Input\` : le libellé est relié au déclencheur, l'aide et le message par \`aria-describedby\`, et \`error\` passe le champ en \`aria-invalid\`. Pas de \`<label>\` ni de \`<p>\` d'erreur écrits à la main.
+- Sans ces props, \`SelectTrigger\` reste un simple déclencheur, à nommer soi-même (\`<label htmlFor>\` et le même \`id\` sur \`SelectTrigger\`).
+- \`name\` et \`required\` sur \`Select\` pour un envoi de formulaire natif (\`required\` ajoute aussi \`aria-required\` et l'astérisque du libellé) ; \`value\` / \`onValueChange\` pour un état contrôlé, \`defaultValue\` pour une valeur préremplie.
+- Le \`value\` d'un \`SelectItem\` ne peut pas être une chaîne vide (contrainte Radix) : l'absence de choix passe par le \`placeholder\` de \`SelectValue\`.
 `,
       },
     },

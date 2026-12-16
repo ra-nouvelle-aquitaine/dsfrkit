@@ -21,7 +21,25 @@ const meta = {
   parameters: {
     docs: {
       description: {
-        component: `Bulle d'aide affichée au survol (ou focus) qui décrit ou précise la fonction de l'élément ciblé.
+        component: `Infobulle DSFR : courte précision affichée au survol ou au focus d'un élément, sans contenu interactif.
+
+**Aussi appelé :** tooltip, infobulle, bulle d'aide (shadcn \`Tooltip\`, MUI \`Tooltip\`, DSFR \`fr-tooltip\`).
+
+**Quand l'utiliser ?** Libellé d'un bouton à icône seule, précision courte sur un terme ou une abréviation.
+
+**Ne pas l'utiliser pour :**
+- un lien, un bouton ou tout contenu interactif : \`Popover\` ;
+- un aperçu au survol d'un lien ou d'un avatar : \`HoverCard\` ;
+- une information indispensable, puisque rien ne s'affiche au tactile : un texte visible, la prop \`hint\` du champ ou un \`Alert\`.
+
+**Mise en place :** un \`TooltipProvider\` doit englober les infobulles ; un seul à la racine de l'application suffit. Il règle le délai d'apparition (\`delayDuration\`, 300 ms par défaut).
+
+**Composition :** \`Tooltip\` > \`TooltipTrigger asChild\` (autour d'un \`Button\`) et \`TooltipContent\`.
+
+**Bonnes pratiques :**
+- Le texte de l'infobulle figure aussi dans l'\`aria-label\` du bouton à icône seule.
+- La flèche est incluse (\`showArrow\`, vrai par défaut) : ne pas ajouter de \`TooltipArrow\` dans \`TooltipContent\`, elle serait doublée.
+- \`size\` (\`sm\`, \`md\`, \`lg\`) et \`side\` (\`top\` par défaut) ajustent la bulle.
 `,
       },
     },

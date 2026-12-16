@@ -33,9 +33,26 @@ const meta = {
   parameters: {
     docs: {
       description: {
-        component: `Mise en exergue (mise en avant) d'un contenu important au sein du texte pour attirer l'œil du lecteur.
+        component: `Mise en avant : encadré qui fait ressortir un point clé dans un contenu, avec un titre et éventuellement un bouton.
 
-**Quand l'utiliser ?** Dans le corps d'un article ou d'une documentation pour surligner une astuce technique (\`tip\`), une note importante (\`important\`) ou un fait annexe, sans pour autant qu'il s'agisse d'un message en rapport avec l'état de l'application utilisateur (où l'on préfère l' \`Alert\`).
+**Aussi appelé :** callout, mise en avant, encadré, admonition, note, \`fr-callout\`.
+
+**Quand l'utiliser ?**
+- Le point clé d'un article ou d'une page de démarche.
+- Un rappel : pièces à fournir, date limite.
+- Un renvoi vers une action, avec un bouton (\`action\`).
+
+**Ne pas l'utiliser pour :**
+- Le résultat d'une action ou un état de l'application : \`Alert\`.
+- Une phrase courte mise en valeur dans un texte : \`Highlight\`.
+- Une information temporaire qui concerne tout le site : \`Notice\`.
+- Une citation : \`Quote\`.
+
+**Bonnes pratiques :**
+- \`title\` court ; son niveau se règle avec \`titleMarkup\` (\`h3\` par défaut, \`h2\` à \`h6\`, ou \`p\`, \`div\`, \`span\`) selon la hiérarchie de la page.
+- \`action\` reçoit un \`Button\` (ou \`Button asChild\` avec un lien).
+- \`accent\` : \`default\` (bleu France), \`info\`, \`success\`, \`warning\`, \`error\`, ou une couleur d'accentuation (\`green-emeraude\`, \`purple-glycine\`…).
+- \`icon\` est décoratif ; \`size\` (\`sm\`, \`md\`, \`lg\`) règle la taille du texte et les marges.
 `,
       },
     },

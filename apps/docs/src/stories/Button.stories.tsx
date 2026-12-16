@@ -7,7 +7,26 @@ const meta = {
   parameters: {
     docs: {
       description: {
-        component: `Permet d'effectuer une action ou une soumission de formulaire. Ne doit pas être utilisé pour de la simple navigation (utiliser Link).
+        component: `Bouton : déclenche une action (envoyer un formulaire, enregistrer, ouvrir une superposition).
+
+**Aussi appelé :** button, CTA, bouton d'action, \`fr-btn\`.
+
+**Quand l'utiliser ?** Pour toute action sur la page : envoyer, enregistrer, supprimer, ouvrir une \`Modal\` ou un \`Sheet\`, charger la suite d'une liste.
+
+**Ne pas l'utiliser pour :**
+- Aller vers une autre page ou une ancre : \`Link\` (\`href\`). Si le lien doit ressembler à un bouton : \`Button asChild\` avec le lien en enfant.
+- Choisir une valeur parmi plusieurs : \`RadioGroup\`, \`Select\` ou \`ButtonGroup\` (mode d'affichage).
+- Activer un réglage immédiatement : \`Toggle\`.
+- Proposer une liste d'actions sur un élément : \`DropdownMenu\`.
+
+**Bonnes pratiques :**
+- Un seul bouton \`variant="primary"\` (par défaut) par écran ; les autres en \`secondary\` ou \`tertiary\` ; \`ghost\` est le tertiaire sans contour.
+- \`destructive\` (alias \`danger\`), \`success\`, \`warning\` et \`link\` existent mais sortent des boutons du DSFR : les réserver aux cas qui l'exigent.
+- \`type\` toujours explicite : \`type="submit"\` pour envoyer un formulaire, \`type="button"\` sinon (un bouton sans \`type\` dans un \`form\` l'envoie).
+- Icône : \`icon\` et \`iconPosition\` (\`start\` par défaut, \`end\`). Bouton à icône seule : \`icon\` sans texte, avec un \`aria-label\` (et un \`Tooltip\` qui reprend ce texte).
+- \`loading\` pendant un envoi : affiche un indicateur, désactive le bouton et pose \`aria-busy\`.
+- \`size\` (\`sm\`, \`md\`, \`lg\`) et \`fullWidth\` (pleine largeur, utile sur mobile).
+- Plusieurs boutons côte à côte : un \`Flex\` avec \`className="gap-4"\`, ou \`ModalFooter\` / \`SheetFooter\` dans une superposition.
 `,
       },
     },

@@ -7,11 +7,17 @@ const meta = {
   parameters: {
     docs: {
       description: {
-        component: `Composant standard de base pour l'affichage de la grande majorité des textes, paragraphes, mentions ou labels.
+        component: `Texte courant (paragraphe ou texte en ligne) aux tailles et graisses du DSFR.
 
-**Quand l'utiliser ?** Pour tout texte continu dans les interfaces. Sémantiquement, il rendra une balise \`p\` (paragraphe) ou \`span\` (texte en ligne) afin de respecter la sémantique HTML sans casser l'accessibilité.
+**Quand l'utiliser ?** Tout texte qui n'est pas un titre : paragraphe (\`p\`, par défaut), texte en ligne (\`span\`), mention, légende.
 
-**Alternative :** Surtout, ne l'utilisez jamais pour faire des titres simulés avec un texte gros et gras. Pour concevoir la hiérarchie logique et titrer la page, utilisez impérativement le composant \`Heading\`.
+**Ne pas l'utiliser pour :**
+- un titre, même petit : \`Heading\` (jamais un texte gros et gras à la place d'un titre) ;
+- un lien : \`Link\` ;
+- le libellé d'un champ qui a une prop \`label\` (\`Input\`, \`Checkbox\`, \`Upload\`…) : cette prop ;
+- une phrase mise en valeur : \`Highlight\` ; une citation : \`Quote\`.
+
+**Bonnes pratiques :** \`as\` choisit l'élément (\`p\`, \`span\`, \`div\`, \`label\`, \`strong\`, \`em\`, \`b\`, \`i\`) selon le sens, pas l'apparence ; avec \`as="label"\`, toujours un \`htmlFor\`. \`size\` de \`1\` à \`9\` (\`3\` par défaut, 16 px) et \`weight\` (\`regular\`, \`medium\`, \`bold\`).
 `,
       },
     },
@@ -61,7 +67,7 @@ export const Default: Story = {
     size: '3',
     weight: 'regular',
     children:
-      "Le texte est le fondement de la transmission de connaissances. En utilisant dsfrkit, nous garantissons l'accessibilité pour tous les usagers.",
+      "Le texte est le fondement de la transmission de connaissances. En utilisant DSFRKit, nous garantissons l'accessibilité pour tous les usagers.",
   },
 }
 

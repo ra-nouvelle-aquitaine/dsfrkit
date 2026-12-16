@@ -85,7 +85,6 @@ TooltipArrow.displayName = TooltipPrimitive.Arrow.displayName
  *     </TooltipTrigger>
  *     <TooltipContent>
  *       <p>Information utile</p>
- *       <TooltipArrow />
  *     </TooltipContent>
  *   </Tooltip>
  * </TooltipProvider>
