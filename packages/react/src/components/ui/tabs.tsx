@@ -84,11 +84,15 @@ const TabsList = React.forwardRef<
     [forwardedRef]
   )
 
-  // Ombres de bord : recalculées au défilement et au redimensionnement.
+  // Ombres de bord : recalculées au défilement, au redimensionnement de la liste
+  // ou d'un onglet (chargement des polices, libellé modifié), à l'ajout ou au
+  // retrait d'un onglet et une fois les polices chargées.
   React.useEffect(() => {
     const list = listRef.current
     if (!list) return
+    let active = true
     const update = () => {
+      if (!active) return
       const max = list.scrollWidth - list.clientWidth
       const scrolled = Math.abs(list.scrollLeft)
       const isRtl = getComputedStyle(list).direction === 'rtl'
@@ -99,33 +103,80 @@ const TabsList = React.forwardRef<
     }
     update()
     list.addEventListener('scroll', update, { passive: true })
-    const observer = typeof ResizeObserver === 'function' ? new ResizeObserver(update) : null
-    observer?.observe(list)
+
+    const resizeObserver = typeof ResizeObserver === 'function' ? new ResizeObserver(update) : null
+    const observeChildren = () => {
+      if (!resizeObserver) return
+      // Observer deux fois le même élément est sans effet ; un onglet retiré du
+      // DOM ne déclenche plus rien et sera libéré au `disconnect`.
+      for (const child of Array.from(list.children)) resizeObserver.observe(child)
+    }
+    resizeObserver?.observe(list)
+    observeChildren()
+
+    const mutationObserver =
+      typeof MutationObserver === 'function'
+        ? new MutationObserver(() => {
+            observeChildren()
+            update()
+          })
+        : null
+    mutationObserver?.observe(list, { childList: true })
+
+    // Les polices web changent la largeur des onglets après le premier rendu.
+    // `document.fonts` est absent côté serveur et dans jsdom.
+    if (typeof document !== 'undefined') document.fonts?.ready?.then(update, () => {})
+
     return () => {
+      active = false
       list.removeEventListener('scroll', update)
-      observer?.disconnect()
+      resizeObserver?.disconnect()
+      mutationObserver?.disconnect()
     }
   }, [])
 
-  // Onglet actif ramené dans la vue : au montage (sans animation), puis à chaque
+  // Onglet actif ramené dans la vue : au montage (sans animation), une fois les
+  // polices chargées, à l'ajout ou au retrait d'un onglet, puis à chaque
   // changement d'onglet. L'observation du DOM couvre les modes contrôlé et non contrôlé.
   React.useEffect(() => {
     const list = listRef.current
     if (!list || list.getAttribute('data-orientation') === 'vertical') return
+    let mounted = true
     const active = () => list.querySelector<HTMLElement>('[role="tab"][data-state="active"]')
-    const initial = active()
-    if (initial) focalize(list, initial, 'auto')
-    if (typeof MutationObserver !== 'function') return
+    const focalizeActive = () => {
+      const tab = mounted ? active() : null
+      if (tab) focalize(list, tab, 'auto')
+    }
+    focalizeActive()
+    if (typeof document !== 'undefined') document.fonts?.ready?.then(focalizeActive, () => {})
+    if (typeof MutationObserver !== 'function') {
+      return () => {
+        mounted = false
+      }
+    }
     const observer = new MutationObserver((records) => {
-      const tab = records.some(
-        (r) => (r.target as HTMLElement).getAttribute?.('data-state') === 'active'
+      const selected = records.some(
+        (r) =>
+          r.type === 'attributes' &&
+          (r.target as HTMLElement).getAttribute?.('data-state') === 'active'
       )
-        ? active()
-        : null
-      if (tab) focalize(list, tab, prefersReducedMotion() ? 'auto' : 'smooth')
+      if (selected) {
+        const tab = active()
+        if (tab) focalize(list, tab, prefersReducedMotion() ? 'auto' : 'smooth')
+      } else if (records.some((r) => r.type === 'childList' && r.target === list)) {
+        focalizeActive()
+      }
     })
-    observer.observe(list, { subtree: true, attributes: true, attributeFilter: ['data-state'] })
-    return () => observer.disconnect()
+    observer.observe(list, {
+      subtree: true,
+      childList: true,
+      attributes: true,
+      attributeFilter: ['data-state'],
+    })
+    return () => {
+      mounted = false
+      observer.disconnect()
+    }
   }, [])
 
   const handleFocus = (event: React.FocusEvent<HTMLDivElement>) => {
