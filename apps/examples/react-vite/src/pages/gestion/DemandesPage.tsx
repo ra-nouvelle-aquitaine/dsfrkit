@@ -339,6 +339,7 @@ export function DemandesPage({ route }: { route: string }) {
             variant="secondary"
             size="sm"
             icon={<RiDeleteBinLineIcon />}
+            className="text-destructive hover:bg-background-contrast"
             onClick={(event) => {
               triggerRef.current = event.currentTarget
               setPendingDelete(demandes.filter((d) => selected.has(d.id)))
@@ -463,6 +464,7 @@ export function DemandesPage({ route }: { route: string }) {
                                 variant="tertiary"
                                 size="sm"
                                 icon={<RiDeleteBinLineIcon />}
+                                className="text-destructive"
                                 aria-label={`Supprimer la demande ${demande.reference}`}
                                 onClick={(event) => {
                                   triggerRef.current = event.currentTarget

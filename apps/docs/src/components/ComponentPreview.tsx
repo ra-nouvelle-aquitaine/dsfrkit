@@ -257,6 +257,7 @@ function ListePreview({
                   variant="tertiary"
                   size="sm"
                   icon={<RiDeleteBinLineIcon />}
+                  className="text-destructive"
                   aria-label={`Supprimer le dossier ${dossier.numero}`}
                   onClick={() => onDelete(dossier)}
                 />
