@@ -1,3 +1,8 @@
+# [v1.3.3](https://github.com/ra-nouvelle-aquitaine/dsfrkit/compare/@dsfrkit/icons@1.3.2...@dsfrkit/icons@1.3.3) (2026-12-16)
+
+## 📝 Documentation
+- [`e269f98`](https://github.com/ra-nouvelle-aquitaine/dsfrkit/commit/e269f98)  paquets : métadonnées npm, readme et usage avec un assistant ia
+
 # [v1.3.2](https://github.com/ra-nouvelle-aquitaine/dsfrkit/compare/@dsfrkit/icons@1.3.1...@dsfrkit/icons@1.3.2) (2026-09-14)
 
 ## 📝 Documentation
