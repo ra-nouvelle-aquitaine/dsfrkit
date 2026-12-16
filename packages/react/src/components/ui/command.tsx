@@ -5,7 +5,7 @@ import { Command as CommandPrimitive } from 'cmdk'
 import * as React from 'react'
 
 import { cn } from '../../lib/utils'
-import { Modal, ModalContent } from './modal'
+import { Modal, ModalContent, ModalDescription, ModalTitle } from './modal'
 
 const Command = React.forwardRef<
   React.ComponentRef<typeof CommandPrimitive>,
@@ -22,13 +22,62 @@ const Command = React.forwardRef<
 ))
 Command.displayName = CommandPrimitive.displayName
 
-interface CommandDialogProps extends DialogProps {}
+export interface CommandDialogProps extends DialogProps {
+  /**
+   * Titre du dialogue, lu par les lecteurs d'écran à l'ouverture (nom accessible) et masqué
+   * à l'écran. Radix exige un titre : il avertit dans la console quand il manque.
+   * @default 'Palette de commandes'
+   */
+  title?: React.ReactNode
+  /**
+   * Description facultative du dialogue, lue après le titre (par exemple le raccourci clavier
+   * qui l'ouvre ou ce que la recherche couvre). Masquée à l'écran, comme le titre.
+   */
+  description?: React.ReactNode
+}
 
-const CommandDialog = ({ children, ...props }: CommandDialogProps) => {
+/**
+ * Palette de commandes dans une modale (raccourci ⌘K / Ctrl+K le plus souvent).
+ *
+ * Le titre et la description sont rendus en `sr-only` : la palette garde son allure compacte
+ * tout en ayant un nom accessible. Ne passez pas de `ModalTitle` en enfant en plus de `title` :
+ * le dialogue aurait deux titres.
+ *
+ * Le bouton « Fermer » de la modale reste en haut à droite, centré dans la bande du champ
+ * de recherche, qui lui réserve sa place pour que le texte saisi ne passe pas dessous.
+ *
+ * @example
+ * ```tsx
+ * <CommandDialog open={open} onOpenChange={setOpen} title="Rechercher une page">
+ *   <CommandInput placeholder="Tapez une commande ou effectuez une recherche..." />
+ *   <CommandList>...</CommandList>
+ * </CommandDialog>
+ * ```
+ */
+const CommandDialog = ({
+  children,
+  title = 'Palette de commandes',
+  description,
+  ...props
+}: CommandDialogProps) => {
   return (
     <Modal {...props}>
-      <ModalContent className="overflow-hidden p-0 elevation-lifted sm:max-w-[500px]">
-        <Command className="[&_[cmdk-group-heading]]:px-2 [&_[cmdk-group-heading]]:font-medium [&_[cmdk-group-heading]]:text-foreground-muted [&_[cmdk-group]:not([hidden])_~[cmdk-group]]:pt-0 [&_[cmdk-group]]:px-2 [&_[cmdk-input-wrapper]_svg]:h-5 [&_[cmdk-input-wrapper]_svg]:w-5 [&_[cmdk-input-wrapper]]:pr-28 [&_[cmdk-input]]:h-12 [&_[cmdk-item]]:px-2 [&_[cmdk-item]]:py-3 [&_[cmdk-item]_svg]:h-5 [&_[cmdk-item]_svg]:w-5">
+      {/*
+        La modale garde son bouton « Fermer » (dernier enfant de ModalContent) : on le recentre
+        verticalement dans la bande du champ de recherche (48 px) et le champ lui réserve
+        112 px à droite (`pr-28`) pour que le texte saisi ne passe jamais dessous.
+        `md:p-0` annule le `md:p-8` de la modale, qui décalait le champ sous le bouton.
+      */}
+      <ModalContent
+        className="overflow-hidden p-0 elevation-lifted sm:max-w-[500px] md:p-0 [&>button:last-child]:right-2 [&>button:last-child]:top-2"
+        // Sans description, on le dit explicitement à Radix pour éviter son avertissement.
+        {...(description === undefined ? { 'aria-describedby': undefined } : {})}
+      >
+        <ModalTitle className="sr-only">{title}</ModalTitle>
+        {description !== undefined && (
+          <ModalDescription className="sr-only">{description}</ModalDescription>
+        )}
+        <Command className="border-0 [&_[cmdk-group-heading]]:px-2 [&_[cmdk-group-heading]]:font-medium [&_[cmdk-group-heading]]:text-foreground-muted [&_[cmdk-group]:not([hidden])_~[cmdk-group]]:pt-0 [&_[cmdk-group]]:px-2 [&_[cmdk-input-wrapper]_svg]:h-5 [&_[cmdk-input-wrapper]_svg]:w-5 [&_[cmdk-input-wrapper]]:pr-28 [&_[cmdk-input]]:h-12 [&_[cmdk-item]]:px-2 [&_[cmdk-item]]:py-3 [&_[cmdk-item]_svg]:h-5 [&_[cmdk-item]_svg]:w-5">
           {children}
         </Command>
       </ModalContent>

@@ -16,6 +16,12 @@ export interface StepperProps extends React.HTMLAttributes<HTMLDivElement> {
   currentStep: number
   /** Titre optionnel de l'étape courante */
   stepLabel?: string
+  /**
+   * Niveau du titre de l'étape courante, à adapter à la hiérarchie de la page (par exemple
+   * `h3` sous un `h2` de section). Le style visuel reste le même quel que soit le niveau.
+   * @default 'h2'
+   */
+  titleAs?: 'h2' | 'h3' | 'h4' | 'h5' | 'h6' | 'p'
   /** Orientation de la barre de progression (par défaut: horizontal) */
   orientation?: 'horizontal' | 'vertical'
   /**
@@ -72,6 +78,7 @@ const shineClasses = {
  *   { title: 'Confirmation' },
  * ]
  * <Stepper steps={steps} currentStep={3} />
+ * <Stepper steps={steps} currentStep={1} titleAs="h3" />
  * <Stepper steps={steps} currentStep={2} animated />
  * <Stepper steps={steps} currentStep={2} currentStepVariant="error" />
  * ```
@@ -83,6 +90,7 @@ const Stepper = React.forwardRef<HTMLDivElement, StepperProps>(
       steps,
       currentStep,
       stepLabel,
+      titleAs: Title = 'h2',
       orientation = 'horizontal',
       animated = false,
       currentStepVariant = 'primary',
@@ -109,12 +117,12 @@ const Stepper = React.forwardRef<HTMLDivElement, StepperProps>(
         {/* Contenu textuel */}
         <div className={cn('flex flex-col', orientation === 'vertical' && 'order-2')}>
           {currentStepData && (
-            <h2 className="mb-3 flex flex-col text-lg font-bold leading-6 text-foreground-title">
+            <Title className="mb-3 flex flex-col text-lg font-bold leading-6 text-foreground-title">
               {currentStepData.title}
               <span className="order-first mb-1 text-sm font-normal leading-6 text-muted-foreground">
                 {stepLabel ?? `Étape ${current} sur ${total}`}
               </span>
-            </h2>
+            </Title>
           )}
         </div>
 
