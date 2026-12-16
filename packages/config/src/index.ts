@@ -40,8 +40,10 @@ const toSolidColor = (color: unknown) =>
  * @see https://www.systeme-de-design.gouv.fr/fondamentaux/systeme-d-ombres-et-d-elevation
  */
 const dsfrPreset: Partial<Config> = {
-  // Mode sombre via classe 'dark' sur <html>, data-theme="dark" ou data-fr-theme="dark" (DSFR natif)
-  darkMode: ['selector', '&:is(.dark, [data-theme="dark"], [data-fr-theme="dark"])'],
+  // Mode sombre via classe 'dark' sur <html>, data-theme="dark" ou data-fr-theme="dark" (DSFR natif).
+  // Sélecteur sans `&` : Tailwind génère `:where(<sel>, <sel> *)`, donc `dark:` s'applique aux
+  // descendants de l'élément qui porte le thème (avec `&`, seul cet élément était ciblé).
+  darkMode: ['selector', ':is(.dark, [data-theme="dark"], [data-fr-theme="dark"])'],
   theme: {
     // Breakpoints DSFR (surcharge complète)
     screens,
