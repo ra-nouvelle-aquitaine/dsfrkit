@@ -14,6 +14,8 @@ const meta = {
 
 **Structure :** un titre en gras (obligatoire), une description facultative (\`children\`) et un lien de consultation facultatif (\`link\`). Le bouton « Masquer le message » s'affiche avec \`closable\`.
 
+**Niveau de titre :** depuis le DSFR 1.15.3, le titre du bandeau est un titre de section. Passez \`titleAs="h2"\` (ou le niveau adapté au plan de la page) pour suivre le DSFR ; sans cette prop, le titre reste un \`<div>\` pour ne pas modifier le plan des pages existantes.
+
 **Types :**
 - génériques : \`info\` (défaut), \`warning\`, \`alert\` ;
 - vigilance météo : \`weather-orange\`, \`weather-red\`, \`weather-purple\` ;
@@ -47,6 +49,16 @@ const meta = {
       control: 'text',
       description: 'Titre du bandeau, en gras.',
       table: { type: { summary: 'ReactNode' } },
+    },
+    titleAs: {
+      control: 'select',
+      options: ['div', 'p', 'h2', 'h3', 'h4', 'h5', 'h6'],
+      description:
+        'Balise du titre. `h2` (ou le niveau adapté) est recommandé pour suivre le DSFR 1.15.3 ; `div` conserve le rendu historique.',
+      table: {
+        type: { summary: "'div' | 'p' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6'" },
+        defaultValue: { summary: 'div' },
+      },
     },
     children: {
       control: 'text',

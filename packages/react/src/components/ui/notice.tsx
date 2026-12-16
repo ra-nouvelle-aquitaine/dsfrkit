@@ -162,6 +162,14 @@ export interface NoticeProps extends Omit<React.HTMLAttributes<HTMLDivElement>, 
   variant?: NoticeVariant
   /** Titre du bandeau, en gras. Obligatoire dans le DSFR. */
   title?: React.ReactNode
+  /**
+   * Balise du titre (`fr-notice__title`). Depuis le DSFR 1.15.3, le titre du
+   * bandeau est un titre de section (`h2` par défaut côté DSFR) dont le niveau
+   * s'adapte au contexte de la page : passez `titleAs="h2"` (ou le niveau
+   * adapté) pour suivre le DSFR. Le défaut `div` conserve le rendu historique.
+   * @default 'div'
+   */
+  titleAs?: 'div' | 'p' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6'
   /** Description (`fr-notice__desc`), affichée à la suite du titre. */
   children?: React.ReactNode
   /** Lien de consultation (`fr-notice__link`), affiché après la description. */
@@ -186,7 +194,7 @@ export interface NoticeProps extends Omit<React.HTMLAttributes<HTMLDivElement>, 
  *
  * @example
  * ```tsx
- * <Notice title="Maintenance prévue">
+ * <Notice title="Maintenance prévue" titleAs="h2">
  *   Le service sera indisponible dimanche de 2h à 6h.
  * </Notice>
  *
@@ -207,6 +215,8 @@ const Notice = React.forwardRef<HTMLDivElement, NoticeProps>(
       variant = 'info',
       closable,
       title,
+      // TODO(prochaine version majeure) : passer à 'h2' par défaut, comme le DSFR 1.15.3.
+      titleAs: Title = 'div',
       link,
       onClose,
       closeLabel = 'Masquer le message',
@@ -251,7 +261,13 @@ const Notice = React.forwardRef<HTMLDivElement, NoticeProps>(
                 en blocs (<p>, listes) sans imbrication invalide ni échec d'hydratation. */}
             <div className="m-0 text-sm leading-6 md:text-base">
               {title && (
-                <div className={cn('mr-1 block font-bold sm:inline', hasBar && 'uppercase')}>
+                <Title
+                  className={cn(
+                    'mr-1 block font-bold sm:inline',
+                    Title !== 'div' && 'm-0 text-[length:inherit] leading-[inherit]',
+                    hasBar && 'uppercase'
+                  )}
+                >
                   {displayIcon && (
                     <span
                       className="mr-2 inline-block size-6 [&>svg]:size-6"
@@ -262,7 +278,7 @@ const Notice = React.forwardRef<HTMLDivElement, NoticeProps>(
                     </span>
                   )}
                   {title}
-                </div>
+                </Title>
               )}{' '}
               {children && <div className="mr-1 block sm:inline">{children}</div>}{' '}
               {link && (

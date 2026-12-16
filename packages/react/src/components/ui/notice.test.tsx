@@ -76,4 +76,31 @@ describe('Component: Notice (fr-notice)', () => {
     expect(screen.getByText('Alerte attentat')).toHaveClass('uppercase')
     expect(container.firstElementChild).toHaveClass('pt-[1.375rem]')
   })
+
+  it('should keep a <div> title by default and accept a heading level (DSFR 1.15.3)', () => {
+    const { rerender } = render(<Notice title="Maintenance">Dimanche.</Notice>)
+    const title = screen.getByText('Maintenance')
+    expect(title.tagName).toBe('DIV')
+    expect(title).toHaveClass('mr-1 block font-bold sm:inline')
+    expect(title).not.toHaveClass('m-0')
+    expect(screen.queryByRole('heading')).not.toBeInTheDocument()
+
+    rerender(
+      <Notice title="Maintenance" titleAs="h2">
+        Dimanche.
+      </Notice>
+    )
+    expect(screen.getByRole('heading', { level: 2, name: 'Maintenance' })).toHaveClass('m-0')
+
+    rerender(<Notice title="Maintenance" titleAs="h3" />)
+    expect(screen.getByRole('heading', { level: 3, name: 'Maintenance' })).toBeInTheDocument()
+
+    rerender(<Notice title="Maintenance" titleAs="p" />)
+    expect(screen.getByText('Maintenance').tagName).toBe('P')
+  })
+
+  it('should not carry a live region role, reserved to dynamic insertion (DSFR 1.15.3)', () => {
+    const { container } = render(<Notice title="Maintenance" />)
+    expect(container.firstElementChild).not.toHaveAttribute('role')
+  })
 })
