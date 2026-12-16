@@ -1,3 +1,15 @@
+# [v1.10.0](https://github.com/ra-nouvelle-aquitaine/dsfrkit/compare/@dsfrkit/react@1.9.1...@dsfrkit/react@1.10.0) (2026-12-16)
+
+## ♿ Accessibilité
+- [`66c7c0e`](https://github.com/ra-nouvelle-aquitaine/dsfrkit/commit/66c7c0e)  navigation : section active fermée signalée sans couleur seule 
+
+## 🐛 Corrections de bugs
+- [`aa22106`](https://github.com/ra-nouvelle-aquitaine/dsfrkit/commit/aa22106)  indicateur : pastille centrée sur le coin de l&#x27;élément 
+- [`c884b15`](https://github.com/ra-nouvelle-aquitaine/dsfrkit/commit/c884b15)  infobulle : marge de 8 px avec les bords de l&#x27;écran 
+- [`7165438`](https://github.com/ra-nouvelle-aquitaine/dsfrkit/commit/7165438)  navigation : un seul élément actif dans le menu latéral 
+- [`a07d46f`](https://github.com/ra-nouvelle-aquitaine/dsfrkit/commit/a07d46f)  command : bouton fermer au-dessus du champ de recherche 
+- [`e82d826`](https://github.com/ra-nouvelle-aquitaine/dsfrkit/commit/e82d826)  indicator : positionnement par défaut rétabli, centrage sur le coin en option
+
 # [v1.9.1](https://github.com/ra-nouvelle-aquitaine/dsfrkit/compare/@dsfrkit/react@1.9.0...@dsfrkit/react@1.9.1) (2026-12-16)
 
 ## 📝 Documentation
