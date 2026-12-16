@@ -14,10 +14,13 @@ export default defineConfig({
     'src/primitives/index.ts',
     // Navigation
     'src/components/navigation/index.ts',
-    // UI Components
+    // UI Components : chaque composant exporté par l'index doit avoir son entrée, sinon son code
+    // est copié dans dist/index.mjs et esbuild ne peut plus l'écarter d'un import partiel.
     'src/components/ui/accordion.tsx',
     'src/components/ui/alert.tsx',
     'src/components/ui/artwork.tsx',
+    'src/components/ui/aspect-ratio.tsx',
+    'src/components/ui/autocomplete.tsx',
     'src/components/ui/avatar.tsx',
     'src/components/ui/badge.tsx',
     'src/components/ui/pictograms.ts',
@@ -56,6 +59,7 @@ export default defineConfig({
     'src/components/ui/quote.tsx',
     'src/components/ui/radio.tsx',
     'src/components/ui/range.tsx',
+    'src/components/ui/scroll-area.tsx',
     'src/components/ui/section.tsx',
     'src/components/ui/select.tsx',
     'src/components/ui/separator.tsx',
