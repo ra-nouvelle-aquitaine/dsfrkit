@@ -355,7 +355,12 @@ function DemandeActions({ demande }: { demande: Demande }) {
 
       <Modal>
         <ModalTrigger asChild>
-          <Button type="button" variant="tertiary" icon={<RiDeleteBinLineIcon />}>
+          <Button
+            type="button"
+            variant="tertiary"
+            icon={<RiDeleteBinLineIcon />}
+            className="text-destructive"
+          >
             Supprimer
           </Button>
         </ModalTrigger>
