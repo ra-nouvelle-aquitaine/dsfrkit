@@ -1,3 +1,20 @@
+# [v1.6.3](https://github.com/ra-nouvelle-aquitaine/dsfrkit/compare/example-react-vite@1.6.2...example-react-vite@1.6.3) (2026-12-16)
+
+## 💄 Interface & style
+- [`eea997f`](https://github.com/ra-nouvelle-aquitaine/dsfrkit/commit/eea997f)  exemple : tuiles de chiffres et avatar de l&#x27;en-tête 
+- [`89df576`](https://github.com/ra-nouvelle-aquitaine/dsfrkit/commit/89df576)  exemple : tuiles de chiffres sans trait bas clair 
+
+## 🐛 Corrections de bugs
+- [`aa22106`](https://github.com/ra-nouvelle-aquitaine/dsfrkit/commit/aa22106)  indicateur : pastille centrée sur le coin de l&#x27;élément 
+- [`c884b15`](https://github.com/ra-nouvelle-aquitaine/dsfrkit/commit/c884b15)  infobulle : marge de 8 px avec les bords de l&#x27;écran 
+- [`e82d826`](https://github.com/ra-nouvelle-aquitaine/dsfrkit/commit/e82d826)  indicator : positionnement par défaut rétabli, centrage sur le coin en option 
+
+
+
+### Dependencies
+
+* **@dsfrkit/react:** upgraded to 1.10.0
+
 # [v1.6.2](https://github.com/ra-nouvelle-aquitaine/dsfrkit/compare/example-react-vite@1.6.1...example-react-vite@1.6.2) (2026-12-16)
 
 
