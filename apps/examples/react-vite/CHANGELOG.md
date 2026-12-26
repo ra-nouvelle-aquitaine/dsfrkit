@@ -1,3 +1,17 @@
+# [v1.6.5](https://github.com/ra-nouvelle-aquitaine/dsfrkit/compare/example-react-vite@1.6.4...example-react-vite@1.6.5) (2026-12-26)
+
+## 📦 Dépendances
+- [`13285ec`](https://github.com/ra-nouvelle-aquitaine/dsfrkit/commit/13285ec) ️ dépendances : Radix, Storybook 11.1, tsup 9 et audit sans exception 
+
+
+
+### Dependencies
+
+* **@dsfrkit/config:** upgraded to 1.5.2
+* **@dsfrkit/icons:** upgraded to 1.3.5
+* **@dsfrkit/react:** upgraded to 1.11.1
+* **@dsfrkit/tokens:** upgraded to 1.5.4
+
 # [v1.6.4](https://github.com/ra-nouvelle-aquitaine/dsfrkit/compare/example-react-vite@1.6.3...example-react-vite@1.6.4) (2026-12-26)
 
 
