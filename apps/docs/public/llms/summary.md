@@ -24,6 +24,8 @@ Sommaire (`fr-summary`) : liste numérotée des sections d'une page longue, plac
 
 **Bonnes pratiques :** chaque titre de section visé porte un `id` égal à l'ancre de son `href`, sans le `#`. Les libellés reprennent les titres des sections.
 
+**Suivre la lecture :** quand le sommaire reste visible à côté du contenu (`sticky`), `trackSection` met en évidence la section en cours au défilement. Si l'application connaît déjà l'entrée en cours, passer plutôt son `href` à `currentHref`. Ce repère n'existe pas dans le DSFR : il est désactivé par défaut.
+
 ## Documentation et exemples
 Composant Summary (Sommaire) DSFR — `fr-summary`
 Conforme : https://www.systeme-de-design.gouv.fr/elements-d-interface/composants/sommaire
@@ -32,6 +34,9 @@ Liste numérotée des sections d'une page longue, placée en haut du contenu.
 Fond `--background-contrast-grey`, texte 12px, titre en capitales, sous-sections
 numérotées à la suite de leur parent (1., 1.1., 1.2.). Les liens pointent vers les
 ancres des titres de la page ; une adresse interne (`/…`) passe par le routeur.
+
+`trackSection` ajoute un repère de lecture, hors DSFR : utile quand le sommaire reste
+visible à côté du contenu (`sticky`).
 
 @example
 ```tsx
@@ -49,6 +54,13 @@ ancres des titres de la page ; une adresse interne (`/…`) passe par le routeur
     { label: 'Recours', href: '#recours' },
   ]}
 />
+```
+
+@example Sommaire qui suit la lecture
+```tsx
+<div className="lg:sticky lg:top-6">
+  <Summary items={items} trackSection />
+</div>
 ```
 
 ## Props et types
@@ -69,6 +81,16 @@ export interface SummaryProps extends Omit<React.HTMLAttributes<HTMLElement>, 't
   title?: React.ReactNode
   /** Niveau du titre, à adapter à la hiérarchie de la page. @default 'h2' */
   titleAs?: 'h2' | 'h3' | 'h4' | 'h5' | 'h6' | 'p'
+  /**
+   * Suit la lecture : la section en cours est mise en évidence au défilement
+   * (`aria-current="location"`) et un filet se remplit jusqu'à elle. @default false
+   */
+  trackSection?: boolean
+  /**
+   * `href` de l'entrée en cours, quand c'est l'application qui la connaît (route, étape).
+   * Remplace le suivi automatique de `trackSection`.
+   */
+  currentHref?: string
 }
 ```
 
