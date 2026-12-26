@@ -1,3 +1,8 @@
+# [v1.12.1](https://github.com/ra-nouvelle-aquitaine/dsfrkit/compare/@dsfrkit/react@1.12.0...@dsfrkit/react@1.12.1) (2026-12-26)
+
+## 🐛 Corrections de bugs
+- [`75015d3`](https://github.com/ra-nouvelle-aquitaine/dsfrkit/commit/75015d3)  sommaire : entrée en cours visible dans un sommaire qui défile
+
 # [v1.12.0](https://github.com/ra-nouvelle-aquitaine/dsfrkit/compare/@dsfrkit/react@1.11.1...@dsfrkit/react@1.12.0) (2026-12-26)
 
 ## ✨ Nouvelles fonctionnalités
