@@ -1,5 +1,6 @@
-import { render, screen, within } from '@testing-library/react'
-import { describe, expect, it } from 'vitest'
+import { act, fireEvent, render, screen, within } from '@testing-library/react'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import { findCurrentSection } from '../../lib/use-current-section'
 import { Summary } from './summary'
 
 const items = [
@@ -48,5 +49,119 @@ describe('Component: Summary (fr-summary)', () => {
 
     expect(screen.getByRole('heading', { level: 3, name: 'Sur cette page' })).toBeInTheDocument()
     expect(screen.getByRole('navigation', { name: 'Sur cette page' })).toBeInTheDocument()
+  })
+})
+
+const currentLinks = () =>
+  screen
+    .getAllByRole('link')
+    .filter((link) => link.getAttribute('aria-current') === 'location')
+    .map((link) => link.getAttribute('href'))
+
+describe('Summary: section en cours', () => {
+  it('should not mark any entry by default', () => {
+    render(<Summary items={items} />)
+
+    expect(currentLinks()).toEqual([])
+    expect(document.querySelector('[data-state]')).toBeNull()
+  })
+
+  it('should mark the entry given by currentHref and the ones before it', () => {
+    render(<Summary items={items} currentHref="#documents" />)
+
+    expect(currentLinks()).toEqual(['#documents'])
+    const states = Array.from(document.querySelectorAll('[data-state]')).map((row) =>
+      row.getAttribute('data-state')
+    )
+    expect(states).toEqual(['read', 'read', 'current', 'unread'])
+  })
+
+  it('should mark nothing when currentHref is unknown', () => {
+    render(<Summary items={items} currentHref="#ailleurs" />)
+
+    expect(currentLinks()).toEqual([])
+  })
+})
+
+describe('Summary: trackSection', () => {
+  const ids = ['conditions', 'demarche', 'documents', 'delais']
+  let scrolled = 0
+
+  beforeEach(() => {
+    scrolled = 0
+    vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout', 'requestAnimationFrame'] })
+    vi.spyOn(document.documentElement, 'clientHeight', 'get').mockReturnValue(600)
+    vi.spyOn(document.documentElement, 'scrollHeight', 'get').mockReturnValue(2000)
+    vi.spyOn(document.documentElement, 'scrollTop', 'get').mockImplementation(() => scrolled)
+    // Un titre tous les 400 px à partir de 200
+    vi.spyOn(HTMLElement.prototype, 'getBoundingClientRect').mockImplementation(function (
+      this: HTMLElement
+    ) {
+      return { top: 200 + ids.indexOf(this.id) * 400 - scrolled } as DOMRect
+    })
+  })
+
+  afterEach(() => {
+    vi.useRealTimers()
+    vi.restoreAllMocks()
+  })
+
+  const setup = () =>
+    render(
+      <>
+        <Summary items={items} trackSection />
+        {ids.map((id) => (
+          <h2 key={id} id={id}>
+            Titre {id}
+          </h2>
+        ))}
+      </>
+    )
+
+  const scrollTo = (top: number) =>
+    act(() => {
+      scrolled = top
+      fireEvent.scroll(document)
+      vi.advanceTimersByTime(200)
+    })
+
+  it('should follow the reading position, down to the last section', () => {
+    setup()
+    expect(currentLinks()).toEqual(['#conditions'])
+
+    scrollTo(550)
+    expect(currentLinks()).toEqual(['#demarche'])
+
+    scrollTo(1400)
+    expect(currentLinks()).toEqual(['#delais'])
+  })
+
+  it('should keep the clicked section until the reader scrolls again', () => {
+    setup()
+
+    act(() => {
+      fireEvent.click(screen.getByRole('link', { name: 'Documents' }))
+      vi.advanceTimersByTime(20)
+    })
+    expect(currentLinks()).toEqual(['#documents'])
+
+    // Défilement provoqué par le lien, puis par le lecteur
+    scrollTo(1400)
+    expect(currentLinks()).toEqual(['#documents'])
+    scrollTo(0)
+    expect(currentLinks()).toEqual(['#conditions'])
+  })
+})
+
+describe('findCurrentSection', () => {
+  it('should give their turn to last sections too short to reach the top', () => {
+    const tops = [-900, 200, 450, 700]
+    const at = (offset: number) =>
+      findCurrentSection(
+        tops.map((top) => top + 500 - offset),
+        { height: 800, remaining: 500 - offset }
+      )
+
+    expect([0, 250, 400, 500].map(at)).toEqual([0, 1, 2, 3])
   })
 })

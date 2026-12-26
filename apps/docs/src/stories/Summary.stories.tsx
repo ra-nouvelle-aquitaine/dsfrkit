@@ -21,6 +21,8 @@ const meta = {
 **Structure :** \`items\` décrit les entrées ; chaque entrée peut porter des \`items\` numérotés à sa suite (1.1, 1.2…). Le titre est un \`h2\` par défaut (\`titleAs\` pour l'adapter à la hiérarchie de la page).
 
 **Bonnes pratiques :** chaque titre de section visé porte un \`id\` égal à l'ancre de son \`href\`, sans le \`#\`. Les libellés reprennent les titres des sections.
+
+**Suivre la lecture :** quand le sommaire reste visible à côté du contenu (\`sticky\`), \`trackSection\` met en évidence la section en cours au défilement. Si l'application connaît déjà l'entrée en cours, passer plutôt son \`href\` à \`currentHref\`. Ce repère n'existe pas dans le DSFR : il est désactivé par défaut.
 `,
       },
     },
@@ -43,6 +45,16 @@ const meta = {
       options: ['h2', 'h3', 'h4', 'h5', 'h6', 'p'],
       description: 'Niveau du titre.',
       table: { type: { summary: 'string' }, defaultValue: { summary: 'h2' } },
+    },
+    trackSection: {
+      control: 'boolean',
+      description: 'Met en évidence la section en cours au défilement.',
+      table: { type: { summary: 'boolean' }, defaultValue: { summary: 'false' } },
+    },
+    currentHref: {
+      control: 'text',
+      description: "`href` de l'entrée en cours, à la place du suivi automatique.",
+      table: { type: { summary: 'string' } },
     },
   },
   decorators: [
@@ -166,4 +178,60 @@ export const WithPageContent: Story = {
       </article>
     </div>
   ),
+}
+
+const longText = Array.from(
+  { length: 4 },
+  () =>
+    'Cette section est volontairement longue pour faire défiler la page. Le sommaire reste visible et ' +
+    'indique à tout moment où vous en êtes dans la lecture.'
+)
+
+/**
+ * Le sommaire reste visible à côté du contenu et met en évidence la section en cours.
+ * Faites défiler la page, ou suivez un lien.
+ */
+export const TrackSection: Story = {
+  name: 'Suivi de la lecture',
+  args: { ...WithPageContent.args, trackSection: true },
+  render: (args) => (
+    <div className="grid w-full gap-8 md:grid-cols-12">
+      <div className="md:col-span-4">
+        <div className="md:sticky md:top-4">
+          <Summary {...args} />
+        </div>
+      </div>
+      <article className="md:col-span-8">
+        {sections
+          .flatMap((section) => [
+            { ...section, level: 'h2' as const },
+            ...(section.children ?? []).map((child) => ({ ...child, level: 'h3' as const })),
+          ])
+          .map((section) => (
+            <section key={section.id} className="mb-8">
+              <Heading
+                as={section.level}
+                size={section.level === 'h2' ? '4' : '3'}
+                id={section.id}
+                className="mb-3 scroll-mt-4"
+              >
+                {section.title}
+              </Heading>
+              <Text>{section.text}</Text>
+              {longText.map((text, index) => (
+                <Text key={index} className="mt-4">
+                  {text}
+                </Text>
+              ))}
+            </section>
+          ))}
+      </article>
+    </div>
+  ),
+}
+
+/** L'application indique elle-même l'entrée en cours, par exemple d'après sa route. */
+export const CurrentHref: Story = {
+  name: 'Section en cours imposée',
+  args: { ...Default.args, currentHref: '#mineur' },
 }
