@@ -1,65 +1,79 @@
 <div align="center">
-  <img src=".github/assets/logo.svg" width="400" alt="DSFRKit Logo" style="border-radius: 24px;" />
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset=".github/assets/logo-dark.svg" />
+  <img src=".github/assets/logo-light.svg" width="360" alt="DSFRKit" />
+</picture>
+
+### Le Système de Design de l'État, prêt à l'emploi pour React
+
+Plus de 60 composants accessibles, en clair comme en sombre, dont le code vous appartient.<br />
+Construisez votre service public, pas ses boutons.
+
+[**Commencer**](#démarrer-en-deux-minutes) · [**Voir les composants**](https://ra-nouvelle-aquitaine.github.io/dsfrkit/storybook/) · [Essayer la démo](https://ra-nouvelle-aquitaine.github.io/dsfrkit/example/) · [Documentation](https://ra-nouvelle-aquitaine.github.io/dsfrkit/) · [Nouveautés](https://ra-nouvelle-aquitaine.github.io/dsfrkit/nouveautes/)
+
+[![npm](https://img.shields.io/npm/v/@dsfrkit/react.svg?label=%40dsfrkit%2Freact&color=000091)](https://www.npmjs.com/package/@dsfrkit/react)
+[![CI](https://github.com/ra-nouvelle-aquitaine/dsfrkit/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/ra-nouvelle-aquitaine/dsfrkit/actions/workflows/ci.yml)
+[![DSFR 1.15.4](https://img.shields.io/badge/DSFR-1.15.4-000091)](https://www.systeme-de-design.gouv.fr/)
+[![React 18 et 19](https://img.shields.io/badge/React-18%20%7C%2019-000091)](https://react.dev/)
+[![Licence etalab-2.0](https://img.shields.io/badge/licence-etalab--2.0-000091)](./LICENSE.md)
+
+<a href="https://ra-nouvelle-aquitaine.github.io/dsfrkit/example/#/gestion">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset=".github/assets/apercu-gestion-sombre.png" />
+    <img src=".github/assets/apercu-gestion-clair.png" width="880" alt="Tableau de bord d'un service fictif construit avec DSFRKit : menu latéral, indicateurs et tableau des demandes" />
+  </picture>
+</a>
+
+<sub>Un tableau de bord complet, assemblé uniquement avec des composants DSFRKit. <a href="https://ra-nouvelle-aquitaine.github.io/dsfrkit/example/#/gestion">Ouvrez-le</a>, tout fonctionne.</sub>
+
 </div>
-
-**DSFRKit** est une bibliothèque de composants React accessibles et conformes au [Système de Design de l'État français (DSFR)](https://www.systeme-de-design.gouv.fr/), construite avec [Radix UI](https://www.radix-ui.com/) et [Tailwind CSS](https://tailwindcss.com/) : en-tête et pied de page officiels, menus et méga-menus, formulaires, modales, tableaux, notifications… pour créer des services publics numériques en React et TypeScript, avec thème sombre et accessibilité RGAA / WCAG prise en compte dès la conception. Elle est éditée par la DSI de la Région académique Nouvelle-Aquitaine.
-
-[Documentation](https://ra-nouvelle-aquitaine.github.io/dsfrkit/) · [Storybook](https://ra-nouvelle-aquitaine.github.io/dsfrkit/storybook/) · [Exemple en ligne](https://ra-nouvelle-aquitaine.github.io/dsfrkit/example/) · [llms.txt](https://ra-nouvelle-aquitaine.github.io/dsfrkit/llms.txt)
-
-[![npm @dsfrkit/react](https://img.shields.io/npm/v/@dsfrkit/react.svg?label=%40dsfrkit%2Freact)](https://www.npmjs.com/package/@dsfrkit/react)
-[![npm @dsfrkit/tokens](https://img.shields.io/npm/v/@dsfrkit/tokens.svg?label=%40dsfrkit%2Ftokens)](https://www.npmjs.com/package/@dsfrkit/tokens)
-[![npm @dsfrkit/config](https://img.shields.io/npm/v/@dsfrkit/config.svg?label=%40dsfrkit%2Fconfig)](https://www.npmjs.com/package/@dsfrkit/config)
-[![npm @dsfrkit/icons](https://img.shields.io/npm/v/@dsfrkit/icons.svg?label=%40dsfrkit%2Ficons)](https://www.npmjs.com/package/@dsfrkit/icons)
-[![npm @dsfrkit/cli](https://img.shields.io/npm/v/@dsfrkit/cli.svg?label=%40dsfrkit%2Fcli)](https://www.npmjs.com/package/@dsfrkit/cli)
-[![Licence](https://img.shields.io/npm/l/@dsfrkit/react.svg)](./LICENSE.md)
-
----
 
 ## Pourquoi DSFRKit ?
 
-- **Conforme DSFR 1.15.4** — Couleurs, typographies, espacements et composants du Système de Design de l'État, synchronisés sur la dernière version stable du DSFR.
-- **Accessible** — Primitives [Radix UI](https://www.radix-ui.com/) pour une conformité WAI-ARIA native (clavier, lecteurs d'écran, focus).
-- **Tailwind CSS** — Styling utilitaire avec des design tokens DSFR mappés sur les variables Tailwind (`bg-primary`, `text-destructive`, etc.).
-- **Dark Mode** — Support natif et automatisé du thème sombre.
-- **Approche Shadcn** — Copiez les composants dans votre projet via la CLI. Vous êtes propriétaire du code.
-- **TypeScript** — Typage complet pour chaque composant et chaque prop.
+Respecter le DSFR ne devrait pas coûter des semaines de CSS. DSFRKit fournit les écrans courants d'un service public, déjà fidèles à la charte, et vous laisse la main sur le code.
 
----
+| Ce que vous obtenez | Concrètement |
+|---|---|
+| 🇫🇷 **Fidèle au DSFR 1.15.4** | Couleurs, police Marianne, espacements, 102 pictogrammes officiels et plus de 3 000 icônes Remix, la famille d'icônes du DSFR. |
+| ♿ **Pensé pour l'accessibilité** | Clavier, focus et lecteurs d'écran reposent sur les primitives [Radix UI](https://www.radix-ui.com/), pour viser le RGAA 4.1 et le niveau AA des WCAG 2.1. |
+| 🧩 **Votre code, pas une boîte noire** | À la manière de [shadcn/ui](https://ui.shadcn.com/), la CLI copie les composants dans votre projet. Vous préférez une dépendance ? Le paquet npm est là aussi. |
+| 🎨 **Tailwind CSS** | `bg-primary`, `text-destructive`… Les jetons du DSFR deviennent des classes, et suivent le thème. |
+| 🌙 **Thème sombre inclus** | Clair, sombre ou préférence du système, sans une ligne de CSS en plus. |
+| 🪶 **Léger** | Seuls les composants importés comptent : environ 12 ko compressés pour `Button`, 55 ko pour dix composants. |
+| 🤖 **Prêt pour les assistants IA** | Un [`llms.txt`](https://ra-nouvelle-aquitaine.github.io/dsfrkit/llms.txt) et une fiche par module, générés depuis le code, pour que l'assistant écrive des écrans conformes. |
 
-## Démo
+<div align="center">
+<a href="https://ra-nouvelle-aquitaine.github.io/dsfrkit/example/">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset=".github/assets/apercu-public-sombre.png" />
+    <img src=".github/assets/apercu-public-clair.png" width="880" alt="Page d'accueil d'un service fictif construite avec DSFRKit : en-tête officiel, menu, bandeau d'information et suivi d'une demande" />
+  </picture>
+</a>
 
-| | Lien |
-|---|------|
-| Documentation | [ra-nouvelle-aquitaine.github.io/dsfrkit](https://ra-nouvelle-aquitaine.github.io/dsfrkit/) |
-| Storybook | [ra-nouvelle-aquitaine.github.io/dsfrkit/storybook](https://ra-nouvelle-aquitaine.github.io/dsfrkit/storybook/) |
-| Exemple React + Vite | [ra-nouvelle-aquitaine.github.io/dsfrkit/example](https://ra-nouvelle-aquitaine.github.io/dsfrkit/example/) |
+<sub>Le même kit, côté site public : en-tête officiel, menu, bandeau d'information, étapes.</sub>
+</div>
 
----
+## Démarrer en deux minutes
 
-## Installation
+**Avec la CLI**, qui prépare le projet et copie le code des composants dans `src/components/ui` :
 
-### Méthode 1 : CLI (recommandée)
 ```bash
-# 1. Initialiser le projet (tailwind.config.js, src/index.css, src/lib/utils.ts, dépendances)
 pnpm dlx @dsfrkit/cli init
-
-# 2. Copier des composants dans src/components/ui
 pnpm dlx @dsfrkit/cli add button alert card modal
 ```
 
-> La commande `add` propose pour l'instant `button`, `alert`, `card`, `input`, `modal`, `select` et `themetoggle`. Les autres composants s'utilisent depuis le paquet `@dsfrkit/react` (méthode 2), que les deux approches peuvent combiner.
+> La commande `add` propose pour l'instant `button`, `alert`, `card`, `input`, `modal`, `select` et `themetoggle`. Tous les autres composants sont dans le paquet `@dsfrkit/react`, et les deux approches se combinent.
 
-### Méthode 2 : paquet npm
+**Avec le paquet npm**, pour tout avoir d'un coup :
+
 ```bash
-# Preset Tailwind et thème (variables CSS et polices)
-pnpm add -D @dsfrkit/config tailwindcss
-pnpm add @dsfrkit/tokens
-
-# Tous les composants et les icônes
-pnpm add @dsfrkit/react @dsfrkit/icons
+pnpm add @dsfrkit/react @dsfrkit/icons @dsfrkit/tokens
+pnpm add -D @dsfrkit/config tailwindcss@3
 ```
 
-### Configuration Tailwind
+<details>
+<summary><b>Configurer Tailwind CSS</b> (deux fichiers, déjà faits par <code>init</code>)</summary>
 
 ```js
 // tailwind.config.js
@@ -91,57 +105,26 @@ export default {
 }
 ```
 
----
+</details>
 
-## Utilisation
-
-Un seul point d'entrée monte les fournisseurs, puis les composants s'utilisent partout :
+Puis utilisez les composants :
 
 ```tsx
-import {
-  Alert,
-  Button,
-  Link,
-  RouterProvider,
-  ThemeProvider,
-  Toaster,
-  useToast,
-} from '@dsfrkit/react'
-import { BrowserRouter, Link as RouterLink } from 'react-router-dom'
+import { Alert, Button, ThemeProvider, Toaster, toast } from '@dsfrkit/react'
 
-function Page() {
-  const { toast } = useToast()
-
+export function App() {
   return (
-    <>
+    <ThemeProvider defaultTheme="system">
       <Alert variant="success" title="Demande enregistrée">
         Vous pouvez suivre son avancement depuis votre espace.
       </Alert>
 
-      {/* Adresse interne : navigation confiée au routeur, sans rechargement */}
-      <Link href="/mes-demarches">Voir mes démarches</Link>
-
       <Button onClick={() => toast({ title: 'Brouillon enregistré', variant: 'success' })}>
         Enregistrer le brouillon
       </Button>
-    </>
-  )
-}
 
-export function App() {
-  return (
-    <BrowserRouter>
-      <RouterProvider
-        Link={RouterLink}
-        linkPropsAdapter={({ href, ...rest }) => ({ to: href, ...rest })}
-      >
-        <ThemeProvider defaultTheme="system">
-          <Page />
-          {/* Une seule fois, à la racine : sans lui, toast() n'affiche rien */}
-          <Toaster />
-        </ThemeProvider>
-      </RouterProvider>
-    </BrowserRouter>
+      <Toaster />
+    </ThemeProvider>
   )
 }
 ```
@@ -152,11 +135,29 @@ export function App() {
 | `Toaster` | Affiche les notifications de `toast()` / `useToast()` | Si l'application utilise des toasts |
 | `RouterProvider` | Navigation sans rechargement pour les liens internes | Non |
 
----
-
-## Intégration avec les routeurs
+<details>
+<summary><b>React Router, TanStack Router, Next.js</b> : brancher votre routeur</summary>
 
 Avec le `RouterProvider`, les adresses internes (`/…`) de tous les composants — `Link`, `NavigationItem`, `Breadcrumb`, `Pagination`, `Summary`, `Tile`, `Footer`… — passent par le routeur, sans `asChild`. Les URL absolues, ancres `#`, protocoles (`mailto:`, `tel:`) et liens `target="_blank"` restent des liens natifs.
+
+```tsx
+import { Link, RouterProvider } from '@dsfrkit/react'
+import { BrowserRouter, Link as RouterLink } from 'react-router-dom'
+
+export function App() {
+  return (
+    <BrowserRouter>
+      <RouterProvider
+        Link={RouterLink}
+        linkPropsAdapter={({ href, ...rest }) => ({ to: href, ...rest })}
+      >
+        {/* Adresse interne : navigation confiée au routeur, sans rechargement */}
+        <Link href="/mes-demarches">Voir mes démarches</Link>
+      </RouterProvider>
+    </BrowserRouter>
+  )
+}
+```
 
 | Routeur | Configuration |
 |---------|---------------|
@@ -166,21 +167,9 @@ Avec le `RouterProvider`, les adresses internes (`/…`) de tous les composants 
 
 Voir le [guide d'installation et de routage](https://ra-nouvelle-aquitaine.github.io/dsfrkit/storybook/?path=/docs/installation--docs) pour les détails.
 
----
+</details>
 
-## Packages
-
-| Package | Description |
-|---------|-------------|
-| [`@dsfrkit/react`](./packages/react) | Composants React (60+), fournisseurs de thème et de routage |
-| [`@dsfrkit/tokens`](./packages/tokens) | Design tokens DSFR (couleurs, typographie, espacements) et `theme.css` (variables, polices) |
-| [`@dsfrkit/config`](./packages/config) | Preset Tailwind CSS pour le DSFR |
-| [`@dsfrkit/icons`](./packages/icons) | Icônes React (Remix Icon, standard du DSFR) |
-| [`@dsfrkit/cli`](./packages/cli) | CLI : initialisation du projet, copie de composants, pictogrammes |
-
----
-
-## Composants
+## Tout ce qu'il faut pour un service complet
 
 | Catégorie | Composants |
 |-----------|-----------|
@@ -194,41 +183,34 @@ Voir le [guide d'installation et de routage](https://ra-nouvelle-aquitaine.githu
 | **Branding** | Artwork, ConsentBanner, Follow, Logo, ThemeToggle, Translate |
 | **Fournisseurs et utilitaires** | RouterProvider, ThemeProvider, ThemeScript, useMediaQuery (et variantes), cn |
 
-> Consultez le [Storybook](https://ra-nouvelle-aquitaine.github.io/dsfrkit/storybook/) pour voir chaque composant en action avec ses variantes et ses props.
+Chaque composant a sa page dans le [Storybook](https://ra-nouvelle-aquitaine.github.io/dsfrkit/storybook/) : variantes, props, quand l'utiliser et quand en choisir un autre.
 
----
+## Construire avec une IA
 
-## Utiliser DSFRKit avec un assistant IA
+Donnez [`llms.txt`](https://ra-nouvelle-aquitaine.github.io/dsfrkit/llms.txt) à votre assistant : il y trouve les exports, une fiche par module ([exemple avec `Modal`](https://ra-nouvelle-aquitaine.github.io/dsfrkit/llms/modal.md)), les bons usages et les props exactes. Il compose des écrans avec de vrais composants, au lieu d'inventer des classes.
 
-[`llms.txt`](https://ra-nouvelle-aquitaine.github.io/dsfrkit/llms.txt) recense tous les exports publics de `@dsfrkit/react`, avec une fiche par module (`llms/<module>.md`, par exemple [`llms/modal.md`](https://ra-nouvelle-aquitaine.github.io/dsfrkit/llms/modal.md)) : import exact, recommandations d'usage, exemples et interface des props.
+`dsfrkit init` peut écrire les fichiers d'instructions de votre projet pour Copilot, Claude Code, Cursor, Windsurf ou Codex.
 
-- Ajoutez le lien vers `llms.txt` dans l'`AGENTS.md` (ou le fichier d'instructions équivalent) de votre projet, pour que l'assistant le consulte avant d'écrire une interface. `dsfrkit init` peut écrire ces fichiers pour vous (Copilot, Claude Code, Cursor, Windsurf, Codex).
+## Les paquets
 
-Ces fiches sont générées depuis le code et les stories : relancez `pnpm generate:llms` après avoir modifié l'API d'un composant.
+| Package | Description |
+|---------|-------------|
+| [`@dsfrkit/react`](./packages/react) | Composants React (60+), fournisseurs de thème et de routage |
+| [`@dsfrkit/tokens`](./packages/tokens) | Design tokens DSFR (couleurs, typographie, espacements) et `theme.css` (variables, polices) |
+| [`@dsfrkit/config`](./packages/config) | Preset Tailwind CSS pour le DSFR |
+| [`@dsfrkit/icons`](./packages/icons) | Icônes React (Remix Icon, standard du DSFR) |
+| [`@dsfrkit/cli`](./packages/cli) | CLI : initialisation du projet, copie de composants, pictogrammes |
 
----
+## Contribuer
 
-## Contribution
+Une idée, un composant manquant, un défaut ? [Ouvrez un ticket](https://github.com/ra-nouvelle-aquitaine/dsfrkit/issues) ou proposez une demande de fusion : [CONTRIBUTING.md](./CONTRIBUTING.md) explique comment faire, [DEVELOPMENT.md](./DEVELOPMENT.md) présente le dépôt.
 
-Les contributions sont les bienvenues ! Consultez [CONTRIBUTING.md](./CONTRIBUTING.md) et [DEVELOPMENT.md](./DEVELOPMENT.md) pour les détails techniques.
-
-1. Forker le repo
-2. Créer une branche : `git checkout -b feat/nouveau-composant main`
-3. Commiter avec un gitmoji : `git commit -m "✨ ajouter composant Slider"`
-4. Pousser et ouvrir une PR vers `main`
-
-Le versioning sémantique est automatisé via [semantic-release-gitmoji](https://github.com/momocow/semantic-release-gitmoji). Consultez `.releaserc.yml` pour les règles complètes.
-
----
-
-## Liens
-
-- [DSFR Officiel](https://www.systeme-de-design.gouv.fr/)
-- [Storybook](https://ra-nouvelle-aquitaine.github.io/dsfrkit/storybook/)
-- [GitHub](https://github.com/ra-nouvelle-aquitaine/dsfrkit)
-
----
+Vous utilisez DSFRKit dans votre service ? Une étoile ⭐ aide les autres équipes publiques à le trouver.
 
 ## Licence
 
-[Licence Ouverte 2.0](./LICENSE.md) (`etalab-2.0`), à l'exception de la fonte Marianne.
+[Licence Ouverte 2.0](./LICENSE.md) (`etalab-2.0`), à l'exception de la fonte Marianne. Le DSFR, lui, est réservé aux sites et applications de l'État : vérifiez que votre service entre dans son [périmètre](https://www.systeme-de-design.gouv.fr/) avant de l'utiliser.
+
+<div align="center">
+<sub>Édité par la DSI de la Région académique Nouvelle-Aquitaine.</sub>
+</div>
