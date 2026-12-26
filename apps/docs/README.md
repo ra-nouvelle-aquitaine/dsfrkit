@@ -3,6 +3,7 @@
 Site de documentation de DSFRKit, publié sur [ra-nouvelle-aquitaine.github.io/dsfrkit](https://ra-nouvelle-aquitaine.github.io/dsfrkit/). Il réunit :
 
 - une **page d'accueil** (Vite + React) : présentation, guides d'installation et de routage, aperçu des composants ;
+- une page **Nouveautés** (`/nouveautes/`), tirée des notes `nouveautes/*.md` ;
 - le **Storybook** (`src/stories`) : une page par composant avec ses variantes, ses props, la commande d'installation et des exemples d'usage ;
 - les fichiers **`llms.txt`** et **`llms/*.md`** (`public/`) : la documentation des exports de `@dsfrkit/react` pour les assistants IA.
 
@@ -36,8 +37,15 @@ Pour GitHub Pages, `VITE_BASE_URL` fixe le chemin de base (voir `.github/workflo
 ## Tests
 
 ```bash
+pnpm test                # lecture des notes de nouveautés
 pnpm test-storybook:ci   # rend chaque story dans Chromium (Vitest + Playwright) et exécute ses tests
 ```
+
+## Nouveautés
+
+Chaque fichier `nouveautes/*.md` est une note, lue au build par `scripts/nouveautes.mjs`. Quand et comment en écrire une : [CONTRIBUTING.md](../../CONTRIBUTING.md#annoncer-une-nouveauté).
+
+La version affichée est le premier tag du paquet (`@dsfrkit/react@x.y.z`, ou celui de `paquet`) qui contient le commit de la note. Sans tag, la note est rangée sous « Prochaine version » : c'est normal en local avant une publication, ou avec un clone sans tags.
 
 ## Documentation pour les IA
 

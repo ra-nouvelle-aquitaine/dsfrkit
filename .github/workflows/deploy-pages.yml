@@ -36,6 +36,8 @@ jobs:
         uses: actions/checkout@v6
         with:
           ref: ${{ github.event.workflow_run.head_branch || github.ref_name }}
+          # Historique et tags : la page « Nouveautés » en tire la version de chaque note.
+          fetch-depth: 0
 
       - name: Setup pnpm
         uses: pnpm/action-setup@v4

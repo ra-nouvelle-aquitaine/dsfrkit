@@ -102,7 +102,8 @@ Ce projet utilise [semantic-release-gitmoji](https://github.com/momocow/semantic
 4. Créer la story dans `apps/docs/src/stories/MonComposant.stories.tsx`, avec `component` et `parameters.docs.description.component` dans la méta (reprise dans `llms.txt`)
 5. Ajouter les tests dans `packages/react/src/components/ui/mon-composant.test.tsx`
 6. Régénérer la documentation pour les IA : `pnpm generate:llms`
-7. Vérifier que le lint, le typecheck, les tests et le build passent
+7. Écrire la note de nouveauté (voir [Annoncer une nouveauté](#annoncer-une-nouveauté))
+8. Vérifier que le lint, le typecheck, les tests et le build passent
 
 ### Conventions pour les composants
 
@@ -112,6 +113,48 @@ Ce projet utilise [semantic-release-gitmoji](https://github.com/momocow/semantic
 - Les icônes importées doivent se terminer par `Icon` (ex: `CloseIcon`, `InfoIcon`)
 - Les commentaires `biome-ignore` doivent être rédigés en français
 - Suivre les patterns DSFR pour les couleurs, espacements et typographies
+
+## Annoncer une nouveauté
+
+La page [Nouveautés](https://ra-nouvelle-aquitaine.github.io/dsfrkit/nouveautes/) du site présente ce que chaque version apporte aux projets qui utilisent DSFRKit. Elle est rédigée à la main, contrairement aux `CHANGELOG.md`, générés depuis les commits.
+
+**Écrire une note** quand le changement se voit dans un projet :
+- un composant, une prop ou une commande de plus ;
+- un rendu, une accessibilité ou un poids nettement meilleurs ;
+- un changement à prévoir : rendu différent, prop dépréciée, rupture.
+
+**Ne pas en écrire** pour une correction de bug ordinaire, une mise à jour de dépendances, de la documentation, des tests, la CI ou un remaniement interne : le `CHANGELOG.md` suffit.
+
+La note est un fichier `apps/docs/nouveautes/<nom-court>.md`, ajouté dans la même demande de fusion que le code :
+
+````md
+---
+titre: Le sommaire suit la lecture
+type: nouveau
+composants: Summary
+---
+
+Avec `trackSection`, `Summary` met en évidence la section en cours de lecture.
+
+```tsx
+<Summary trackSection items={items} />
+```
+````
+
+| Champ | Valeur |
+|-------|--------|
+| `titre` | Ce que l'on peut faire maintenant, en une ligne, sans jargon ni nom de fichier |
+| `type` | `nouveau`, `ameliore` ou `a-adapter` |
+| `composants` | Facultatif. Noms de stories séparés par des virgules (`Modal, Sheet`), pour les liens vers Storybook |
+| `paquet` | Facultatif. `cli`, `config`, `icons` ou `tokens` si la nouveauté ne concerne que ce paquet ; sinon `react`, par défaut |
+| `version` | À ne pas remplir : elle vient du tag du paquet publié avec la note. Utile seulement pour une note écrite après coup, ou renommée une fois publiée |
+
+- Une à trois phrases, du point de vue de qui utilise le composant, puis un exemple court si une prop ou un composant s'ajoute.
+- Une note `a-adapter` se termine par une section `## À faire` : quoi vérifier ou changer, et comment.
+- Le format se limite aux paragraphes, aux listes `- `, au code et à `## À faire`. Une note mal formée fait échouer le build.
+- Une nouveauté par note. Si une branche complète une nouveauté pas encore publiée, compléter sa note plutôt qu'en ajouter une.
+
+La CI affiche un avertissement, sans bloquer, quand un commit `✨` ou `💥` touche un paquet sans note.
 
 ## Signaler un bug
 

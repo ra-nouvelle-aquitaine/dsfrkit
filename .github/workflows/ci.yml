@@ -39,6 +39,29 @@ jobs:
       - name: Test
         run: pnpm test
 
+  nouveautes:
+    name: Note de nouveauté
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+
+    steps:
+      # Tout l'historique : les commits de la branche sont comparés à sa base.
+      - name: Checkout
+        uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: lts/*
+
+      # Avertit sans bloquer quand une nouveauté n'a pas de note ; une note mal formée échoue.
+      - name: Check release notes
+        run: node apps/docs/scripts/check-nouveautes.mjs "origin/$BASE_REF"
+        env:
+          BASE_REF: ${{ github.base_ref }}
+
   react-19:
     name: Composants sous React 19
     runs-on: ubuntu-latest

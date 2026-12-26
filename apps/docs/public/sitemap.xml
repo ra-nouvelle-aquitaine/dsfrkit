@@ -6,6 +6,11 @@
     <priority>1.0</priority>
   </url>
   <url>
+    <loc>https://ra-nouvelle-aquitaine.github.io/dsfrkit/nouveautes/</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://ra-nouvelle-aquitaine.github.io/dsfrkit/storybook/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
