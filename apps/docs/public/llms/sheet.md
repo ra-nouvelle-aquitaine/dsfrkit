@@ -4,7 +4,7 @@
 
 ## Import
 ```tsx
-import { Sheet, SheetClose, SheetContent, SheetDescription, SheetFooter, SheetHeader, SheetOverlay, SheetPortal, SheetTitle, SheetTrigger } from '@dsfrkit/react'
+import { Sheet, SheetBody, SheetClose, SheetContent, SheetDescription, SheetFooter, SheetHeader, SheetOverlay, SheetPortal, SheetTitle, SheetTrigger } from '@dsfrkit/react'
 import type { SheetContentProps } from '@dsfrkit/react'
 ```
 
@@ -62,15 +62,26 @@ Sur grand écran, des filtres toujours visibles dans une colonne à côté de la
 - **Formulaire** : le `form` englobe les champs et `SheetFooter`, le bouton d'envoi est `type="submit"` ; fermer (`open` à `false`) après la réponse réussie, pas avant. Les erreurs s'affichent dans le tiroir, sur les champs (`error`).
 - **Jamais de superposition dans une superposition** : pas de `Modal` ouverte depuis un `Sheet`. Une confirmation se fait dans le pied du tiroir, ou après avoir fermé le tiroir.
 - **Jamais à l'ouverture de la page.**
-- Largeur : trois quarts de l'écran sur mobile, 24 rem au plus au-delà ; l'élargir par `className` (par exemple `sm:max-w-lg`) pour un détail ou un formulaire. Le contenu ne défile pas de lui-même : pour un tiroir long, ajouter `overflow-y-auto` à `SheetContent`.
+- Largeur : `size="sm"` par défaut (trois quarts de l'écran sur mobile, 24 rem au plus au-delà) ; `md` (600 px) pour un détail, `lg` (704 px) pour un formulaire, tous deux en pleine largeur sur mobile.
+- **Formulaire long** : `SheetContent size="lg" fixedActions`, champs dans `SheetBody`. L'en-tête et le pied restent visibles, seul le corps défile. Le `form` qui englobe `SheetBody` et `SheetFooter` prend `className="flex min-h-0 flex-1 flex-col"`. Sans `fixedActions`, le contenu ne défile pas de lui-même : ajouter `overflow-y-auto` à `SheetContent`.
 - **Dans une zone de la page** (aperçu, maquette, panneau d'application intégré) : `SheetContent container={element}` ouvre le tiroir dans cet élément au lieu de la fenêtre ; il prend la hauteur du conteneur et ne dépasse pas sa largeur. Le conteneur doit être `relative overflow-hidden` ; le garder dans un état (`const [zone, setZone] = useState<HTMLElement | null>(null)` et `ref={setZone}`) pour qu'un nouveau rendu suive l'attache de la ref. Le tiroir reste modal : le défilement de la page est bloqué et le reste de la page masqué aux lecteurs d'écran pendant l'ouverture. Sur petit écran, préférer le rendu par défaut, sur tout l'écran.
 - Détail d'un élément : présenter les paires libellé / valeur avec `DataList`.
+
+## Documentation et exemples
+ Contenu défilant d'un tiroir `fixedActions`, entre l'en-tête et le pied.
 
 ## Props et types
 ```ts
 export interface SheetContentProps
   extends React.ComponentPropsWithoutRef<typeof SheetPrimitive.Content>,
     VariantProps<typeof sheetVariants> {
+  /**
+   * Garde `SheetHeader` et `SheetFooter` visibles : seul `SheetBody` défile. Pour un
+   * formulaire plus long que l'écran. Si un `<form>` englobe `SheetBody` et `SheetFooter`,
+   * lui donner `className="flex min-h-0 flex-1 flex-col"`.
+   * @default false
+   */
+  fixedActions?: boolean
   /**
    * Élément dans lequel ouvrir le tiroir, au lieu de la fenêtre entière (`document.body`).
    * Le voile et le tiroir passent alors de `fixed` à `absolute` et se placent dans ce

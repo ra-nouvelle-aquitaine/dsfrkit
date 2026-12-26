@@ -184,7 +184,7 @@ Voir le [guide d'installation et de routage](https://ra-nouvelle-aquitaine.githu
 
 | Catégorie | Composants |
 |-----------|-----------|
-| **Formulaires** | Autocomplete, Button, ButtonGroup, Calendar, Checkbox, Input (Textarea, PasswordInput), InputOTP, Radio (dont radio riche à pictogramme), Range, Select, Toggle, Upload |
+| **Formulaires** | Autocomplete, Button, ButtonGroup, Calendar, Checkbox, FormGrid, Input (Textarea, PasswordInput), InputOTP, Radio (dont radio riche à pictogramme), Range, Select, Toggle, Upload |
 | **Feedback** | Alert, Notice, Progress, Toast |
 | **Data Display** | Accordion, Avatar, Badge, Callout, Card, DataList, Indicator, Skeleton, Table, Tag, Tile |
 | **Overlay** | Command, DropdownMenu, HoverCard, Modal, Popover, Sheet, Tooltip |

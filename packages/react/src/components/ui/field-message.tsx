@@ -129,6 +129,7 @@ export function FieldStateMessage({
   return (
     <p
       id={id}
+      data-field-part="message"
       className={cn('text-xs leading-5', className, 'flex items-center space-x-1', extraClassName)}
       role={role}
     >
