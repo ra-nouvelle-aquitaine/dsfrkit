@@ -145,11 +145,69 @@ describe('Summary: trackSection', () => {
     })
     expect(currentLinks()).toEqual(['#documents'])
 
-    // Défilement provoqué par le lien, puis par le lecteur
+    // Défilement provoqué par le lien, puis du sommaire lui-même, puis par le lecteur
     scrollTo(1400)
+    expect(currentLinks()).toEqual(['#documents'])
+    act(() => {
+      fireEvent.scroll(screen.getByRole('navigation'))
+      vi.advanceTimersByTime(200)
+    })
     expect(currentLinks()).toEqual(['#documents'])
     scrollTo(0)
     expect(currentLinks()).toEqual(['#conditions'])
+  })
+})
+
+describe('Summary: entrée en cours visible', () => {
+  const summaryHeight = 200
+
+  // Une entrée tous les 100 px, dans une zone de 200 px de haut
+  const mockLayout = (area: () => HTMLElement) => {
+    vi.spyOn(HTMLElement.prototype, 'scrollHeight', 'get').mockReturnValue(400)
+    vi.spyOn(HTMLElement.prototype, 'clientHeight', 'get').mockReturnValue(summaryHeight)
+    vi.spyOn(HTMLElement.prototype, 'getBoundingClientRect').mockImplementation(function (
+      this: HTMLElement
+    ) {
+      if (this === area()) return { top: 0, bottom: summaryHeight } as DOMRect
+      const rank = ['#conditions', '#demarche', '#documents', '#delais'].indexOf(
+        this.getAttribute('href') ?? ''
+      )
+      const top = rank * 100 - area().scrollTop
+      return { top, bottom: top + 20 } as DOMRect
+    })
+  }
+
+  afterEach(() => vi.restoreAllMocks())
+
+  it('should scroll its own area to the current entry, both ways', () => {
+    mockLayout(() => screen.getByRole('navigation'))
+    const style = { overflowY: 'auto' } as const
+    const { rerender } = render(<Summary items={items} currentHref="#conditions" style={style} />)
+    const nav = screen.getByRole('navigation')
+    expect(nav.scrollTop).toBe(0)
+
+    rerender(<Summary items={items} currentHref="#delais" style={style} />)
+    expect(nav.scrollTop).toBe(136)
+
+    rerender(<Summary items={items} currentHref="#demarche" style={style} />)
+    expect(nav.scrollTop).toBe(84)
+  })
+
+  it('should never scroll an area that also holds the section', () => {
+    mockLayout(() => screen.getByTestId('zone'))
+    render(
+      <div data-testid="zone" style={{ overflowY: 'auto' }}>
+        <Summary items={items} currentHref="#delais" />
+        <h2 id="delais">Délais</h2>
+      </div>
+    )
+    expect(screen.getByTestId('zone').scrollTop).toBe(0)
+  })
+
+  it('should still forward its ref', () => {
+    const ref = { current: null as HTMLElement | null }
+    render(<Summary ref={ref} items={items} />)
+    expect(ref.current).toBe(screen.getByRole('navigation'))
   })
 })
 

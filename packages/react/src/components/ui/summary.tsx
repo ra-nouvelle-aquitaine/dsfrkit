@@ -2,7 +2,7 @@
 
 import * as React from 'react'
 import { RouterAnchor } from '../../lib/router-anchor'
-import { useCurrentSection } from '../../lib/use-current-section'
+import { keepEntryVisible, useCurrentSection } from '../../lib/use-current-section'
 import { cn } from '../../lib/utils'
 
 export interface SummaryItem {
@@ -152,7 +152,8 @@ function SummaryList({ items, prefix, depth, progress }: SummaryListProps) {
  * ancres des titres de la page ; une adresse interne (`/…`) passe par le routeur.
  *
  * `trackSection` ajoute un repère de lecture, hors DSFR : utile quand le sommaire reste
- * visible à côté du contenu (`sticky`).
+ * visible à côté du contenu (`sticky`). S'il défile de lui-même (`overflow-y-auto`),
+ * l'entrée en cours y reste visible.
  *
  * @example
  * ```tsx
@@ -196,14 +197,19 @@ const Summary = React.forwardRef<HTMLElement, SummaryProps>(
     const hrefs = flattenHrefs(items)
     const isControlled = currentHref !== undefined
     const trackedHref = useCurrentSection(hrefs, trackSection && !isControlled)
+    const activeHref = currentHref ?? trackedHref
     const progress =
-      trackSection || isControlled
-        ? { hrefs, current: hrefs.indexOf(currentHref ?? trackedHref ?? '') }
-        : undefined
+      trackSection || isControlled ? { hrefs, current: hrefs.indexOf(activeHref ?? '') } : undefined
+
+    const navRef = React.useRef<HTMLElement>(null)
+    React.useImperativeHandle(ref, () => navRef.current as HTMLElement, [])
+    React.useEffect(() => {
+      if (navRef.current && activeHref) keepEntryVisible(navRef.current, activeHref)
+    }, [activeHref])
 
     return (
       <nav
-        ref={ref}
+        ref={navRef}
         aria-labelledby={titleId}
         className={cn(
           'bg-[var(--background-contrast-grey)] p-6 text-xs leading-5 md:p-8',

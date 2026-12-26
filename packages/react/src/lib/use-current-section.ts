@@ -35,16 +35,46 @@ function targetOf(href: string): HTMLElement | null {
   }
 }
 
+/** L'élément a-t-il son propre défilement vertical, avec du contenu à faire défiler ? */
+function scrolls(element: HTMLElement): boolean {
+  return (
+    element.scrollHeight > element.clientHeight + 1 &&
+    /auto|scroll/.test(getComputedStyle(element).overflowY)
+  )
+}
+
+/** Marge laissée entre l'entrée en cours et le bord du sommaire. */
+const ENTRY_MARGIN = 16
+
+/**
+ * Garde l'entrée en cours visible quand le sommaire défile de lui-même (colonne `sticky`
+ * plus haute que l'écran). Ne fait jamais défiler la page, ni une zone qui contient aussi
+ * la section : la lecture bougerait toute seule.
+ */
+export function keepEntryVisible(summary: HTMLElement, href: string): void {
+  const link = Array.from(summary.querySelectorAll('a')).find(
+    (anchor) => anchor.getAttribute('href') === href
+  )
+  if (!link) return
+  const section = targetOf(href)
+  for (let area: HTMLElement | null = summary; area; area = area.parentElement) {
+    if (area === document.body || (section && area.contains(section))) return
+    if (!scrolls(area)) continue
+    const entry = link.getBoundingClientRect()
+    const frame = area.getBoundingClientRect()
+    if (entry.top < frame.top) area.scrollTop -= frame.top - entry.top + ENTRY_MARGIN
+    else if (entry.bottom > frame.bottom) {
+      area.scrollTop += entry.bottom - frame.bottom + ENTRY_MARGIN
+    }
+    return
+  }
+}
+
 /** Ancêtre qui défile réellement, ou la page entière. */
 function scrollAreaOf(element: HTMLElement): HTMLElement {
   for (let parent = element.parentElement; parent; parent = parent.parentElement) {
     if (parent === document.body || parent === document.documentElement) break
-    if (
-      parent.scrollHeight > parent.clientHeight + 1 &&
-      /auto|scroll/.test(getComputedStyle(parent).overflowY)
-    ) {
-      return parent
-    }
+    if (scrolls(parent)) return parent
   }
   return document.documentElement
 }
@@ -102,7 +132,10 @@ export function useCurrentSection(hrefs: string[], enabled: boolean): string | u
       schedule()
     }
 
-    const handleScroll = () => {
+    const handleScroll = (event: Event) => {
+      // Une zone sans section, comme le sommaire lui-même, ne dit rien de la lecture
+      const area = event.target
+      if (area instanceof Element && !anchors.some((href) => area.contains(targetOf(href)))) return
       if (requested) {
         // Le premier défilement mène à la section demandée ; le suivant vient du lecteur
         if (arrived) requested = undefined
