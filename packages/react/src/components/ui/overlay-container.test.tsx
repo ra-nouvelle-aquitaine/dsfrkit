@@ -76,7 +76,7 @@ describe('Modal : prop container', () => {
     expect(screen.getByTestId('conteneur')).toContainElement(dialog)
     expect(dialog).toHaveClass(
       'absolute',
-      'max-w-sm',
+      'max-w-[25rem]',
       'max-h-[min(calc(100%-2rem),calc(100dvh-2rem))]'
     )
     expect(dialog).not.toHaveClass('fixed', 'max-h-[calc(100vh-2rem)]')

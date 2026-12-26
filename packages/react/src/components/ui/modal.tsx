@@ -39,9 +39,10 @@ const modalContentVariants = cva(
   {
     variants: {
       size: {
-        sm: 'max-w-sm',
-        md: 'max-w-lg',
-        lg: 'max-w-2xl',
+        // Largeurs du DSFR : 4, 6 et 8 colonnes de la grille (400, 600 et 800 px).
+        sm: 'max-w-[25rem]',
+        md: 'max-w-[37.5rem]',
+        lg: 'max-w-[50rem]',
         xl: 'max-w-4xl',
         full: 'max-w-[95vw] max-h-[95vh]',
       },
