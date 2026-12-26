@@ -187,6 +187,7 @@ const SelectTrigger = React.forwardRef<
 
     return (
       <div
+        data-field="root"
         className={cn(
           'w-full space-y-2 relative transition-colors',
           fieldStateBarClassName(fieldState)
@@ -196,6 +197,7 @@ const SelectTrigger = React.forwardRef<
           // biome-ignore lint/a11y/useKeyWithClickEvents: un libellé ne reçoit pas le focus clavier, le déclencheur garde ses propres touches.
           <label
             htmlFor={triggerId}
+            data-field-part="label"
             className="block text-base leading-6 text-foreground"
             // Comme pour un <select> natif, le libellé donne le focus sans ouvrir la liste.
             onClick={(event) => {
@@ -212,7 +214,7 @@ const SelectTrigger = React.forwardRef<
           </label>
         )}
         {hint && (
-          <p id={hintId} className="text-xs leading-5 text-muted-foreground">
+          <p id={hintId} data-field-part="hint" className="text-xs leading-5 text-muted-foreground">
             {hint}
           </p>
         )}

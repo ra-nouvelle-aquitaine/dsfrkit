@@ -179,6 +179,7 @@ const RadioGroup = React.forwardRef<
           {...props}
         >
           <fieldset
+            data-field="root"
             className={cn(
               'relative m-0 min-w-0 border-0 p-0 transition-colors',
               fieldStateBarClassName(fieldState)
@@ -187,6 +188,7 @@ const RadioGroup = React.forwardRef<
             {legend && (
               <legend
                 id={legendId}
+                data-field-part="label"
                 // Flottante, la légende rejoint le flux du fieldset : la barre d'état la couvre aussi.
                 className="float-left w-full p-0 text-base leading-6 text-foreground"
               >
@@ -199,11 +201,17 @@ const RadioGroup = React.forwardRef<
               </legend>
             )}
             {hint && (
-              <p id={hintId} className="clear-left pt-1 text-xs leading-5 text-muted-foreground">
+              <p
+                id={hintId}
+                data-field-part="hint"
+                className="clear-left pt-1 text-xs leading-5 text-muted-foreground"
+              >
                 {hint}
               </p>
             )}
-            <div className={cn('clear-left grid gap-3 pt-4', className)}>{children}</div>
+            <div data-field-part="options" className={cn('clear-left grid gap-3 pt-4', className)}>
+              {children}
+            </div>
             {message}
           </fieldset>
         </RadioGroupPrimitive.Root>

@@ -602,9 +602,14 @@ const Autocomplete = React.forwardRef<HTMLInputElement, AutocompleteProps>((rawP
   return (
     // Pas de `label` sur Command : cmdk ajouterait un second <label for> au champ,
     // déjà nommé par celui de l'Input (nom accessible doublé « Pays Pays »).
-    <Command className="overflow-visible bg-transparent border-0" shouldFilter={false}>
+    <Command
+      data-field="wrapper"
+      // Hauteur du contenu : à 100 %, prévue pour une palette, elle figeait celle du formulaire.
+      className="h-auto overflow-visible bg-transparent border-0"
+      shouldFilter={false}
+    >
       <Popover open={open} onOpenChange={setOpen}>
-        <div ref={rootRef} className="relative w-full">
+        <div ref={rootRef} data-field="wrapper" className="relative w-full">
           {name ? (
             isMultiple ? (
               activeSelection.map((v) => (

@@ -117,7 +117,7 @@ Les composants suivent l'API de Radix : les composants composés s'assemblent pa
 
 | Catégorie | Composants |
 |-----------|-----------|
-| **Formulaires** | Autocomplete, Button, ButtonGroup, Calendar, Checkbox, Input (Textarea, PasswordInput), InputOTP, RadioGroup, Range, Select, Toggle, Upload |
+| **Formulaires** | Autocomplete, Button, ButtonGroup, Calendar, Checkbox, FormGrid, Input (Textarea, PasswordInput), InputOTP, RadioGroup, Range, Select, Toggle, Upload |
 | **Feedback** | Alert, Notice, Progress, Toast (Toaster, useToast) |
 | **Data Display** | Accordion, Avatar, Badge, Callout, Card, DataList, Indicator, Skeleton, Table, Tag, Tile |
 | **Overlay** | Command, DropdownMenu, HoverCard, Modal, Popover, Sheet, Tooltip |

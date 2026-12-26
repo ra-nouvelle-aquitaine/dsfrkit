@@ -154,6 +154,7 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
 
     return (
       <div
+        data-field="root"
         className={cn(
           'w-full space-y-2 relative transition-colors',
           (isError || isSuccess || isWarning || isInfo) &&
@@ -170,7 +171,11 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
         )}
       >
         {label && (
-          <label htmlFor={inputId} className="block text-base leading-6 text-foreground">
+          <label
+            htmlFor={inputId}
+            data-field-part="label"
+            className="block text-base leading-6 text-foreground"
+          >
             {label}
             {props.required && (
               <span className="text-error ml-1" aria-hidden="true">
@@ -181,7 +186,7 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
         )}
 
         {hint && (
-          <p id={hintId} className="text-xs leading-5 text-muted-foreground">
+          <p id={hintId} data-field-part="hint" className="text-xs leading-5 text-muted-foreground">
             {hint}
           </p>
         )}
@@ -346,6 +351,7 @@ const Textarea = React.forwardRef<HTMLTextAreaElement, TextareaProps>(
 
     return (
       <div
+        data-field="root"
         className={cn(
           'w-full space-y-2 relative transition-colors',
           (isError || isSuccess || isWarning || isInfo) &&
@@ -362,7 +368,11 @@ const Textarea = React.forwardRef<HTMLTextAreaElement, TextareaProps>(
         )}
       >
         {label && (
-          <label htmlFor={textareaId} className="block text-base leading-6 text-foreground">
+          <label
+            htmlFor={textareaId}
+            data-field-part="label"
+            className="block text-base leading-6 text-foreground"
+          >
             {label}
             {props.required && (
               <span className="text-error ml-1" aria-hidden="true">
@@ -373,7 +383,7 @@ const Textarea = React.forwardRef<HTMLTextAreaElement, TextareaProps>(
         )}
 
         {hint && (
-          <p id={hintId} className="text-xs leading-5 text-muted-foreground">
+          <p id={hintId} data-field-part="hint" className="text-xs leading-5 text-muted-foreground">
             {hint}
           </p>
         )}
@@ -465,6 +475,7 @@ const PasswordInput = React.forwardRef<HTMLInputElement, PasswordInputProps>(
 
     return (
       <div
+        data-field="root"
         className={cn(
           'w-full space-y-2 relative transition-colors',
           (isError || isSuccess || isWarning || isInfo) &&
@@ -480,7 +491,7 @@ const PasswordInput = React.forwardRef<HTMLInputElement, PasswordInputProps>(
                   : ''
         )}
       >
-        <div className="flex items-end gap-4">
+        <div data-field-part="label" className="flex items-end gap-4">
           {label && (
             <label
               htmlFor={inputId}
@@ -511,7 +522,7 @@ const PasswordInput = React.forwardRef<HTMLInputElement, PasswordInputProps>(
         </div>
 
         {hint && (
-          <p id={hintId} className="text-xs leading-5 text-muted-foreground">
+          <p id={hintId} data-field-part="hint" className="text-xs leading-5 text-muted-foreground">
             {hint}
           </p>
         )}

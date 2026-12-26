@@ -41,6 +41,7 @@ export default defineConfig({
     'src/components/ui/dropdown-menu.tsx',
     'src/components/ui/flex.tsx',
     'src/components/ui/follow.tsx',
+    'src/components/ui/form-grid.tsx',
     'src/components/ui/grid.tsx',
     'src/components/ui/heading.tsx',
     'src/components/ui/highlight.tsx',
