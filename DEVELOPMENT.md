@@ -44,7 +44,7 @@ pnpm generate:llms      # Régénérer llms.txt après un changement d'API
 
 | Workflow | Déclencheur | Description |
 |----------|-------------|-------------|
-| **CI** | Push / PR | Lint, typecheck, build, tests |
+| **CI** | Push / PR | Lint, typecheck, build, tests ; avertissement si une nouveauté n'a pas de note |
 | **Release** | Push sur `main` ou `beta` | Semantic release avec gitmoji |
 | **Deploy Pages** | Push sur `main` ou `beta` | Déploiement docs + storybook + exemple sur GitHub Pages |
 

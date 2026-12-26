@@ -170,7 +170,8 @@
 }
 
 /* Ancres des sections : sous l'en-tête collant, pas dessous. */
-.docs-site section[id] {
+.docs-site section[id],
+.docs-site article[id] {
   scroll-margin-top: calc(var(--docs-header-h, 0px) + 1rem);
 }
 
@@ -253,6 +254,56 @@
 @media (prefers-reduced-motion: reduce) {
   .docs-site .docs-mini-logo {
     transition: none;
+  }
+}
+
+/*
+ * Icônes du menu : un petit geste propre à chacune au survol, et une impulsion
+ * quand leur section devient active. Transitions plutôt qu'animations, pour
+ * repartir de la position en cours si le pointeur ressort.
+ */
+@media (min-width: 62em) and (max-width: 68.75em) {
+  /* Place comptée : les libellés seuls tiennent sur une ligne. */
+  .docs-site .docs-header nav a > span:has(> .nav-icon) {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .docs-site .docs-header a[data-active] .nav-icon {
+    animation: docs-pop 250ms cubic-bezier(0.23, 1, 0.32, 1);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .docs-site .nav-icon {
+      transition: transform 200ms cubic-bezier(0.23, 1, 0.32, 1);
+    }
+    .docs-site a:hover > span > .nav-icon {
+      transform: translateY(-2px);
+    }
+    .docs-site a:hover > span > .nav-icon[data-geste='lueur'] {
+      transform: scale(1.15);
+    }
+    .docs-site a:hover > span > .nav-icon[data-geste='ouvre'] {
+      transform: scaleX(1.2);
+    }
+    .docs-site a:hover > span > .nav-icon[data-geste='decolle'] {
+      transform: translate(2px, -3px);
+    }
+    .docs-site a:hover > span > .nav-icon[data-geste='scintille'] {
+      transform: rotate(45deg) scale(1.1);
+    }
+    .docs-site a:hover > span > .nav-icon[data-geste='cligne'] {
+      transform: none;
+      animation: docs-cligne 260ms ease-in-out;
+    }
+    .docs-site a:hover > span > .nav-icon[data-geste='annonce'] {
+      transform: rotate(-12deg);
+    }
+  }
+}
+
+@keyframes docs-cligne {
+  50% {
+    transform: scaleY(0.15);
   }
 }
 

@@ -14,39 +14,24 @@ import {
   Button,
   Callout,
   Container,
-  Footer,
-  FooterBody,
-  FooterBottom,
-  FooterBrand,
-  FooterContent,
-  FooterLegalLinks,
-  Header,
-  HeaderActions,
-  HeaderBody,
-  HeaderBrand,
-  HeaderNav,
   Heading,
-  Navigation,
-  NavigationItem,
-  SkipLinks,
   Tabs,
   TabsContent,
   TabsList,
   TabsTrigger,
   Text,
   ThemeProvider,
-  ThemeToggle,
   Tile,
   TileGrid,
   Toaster,
 } from '@dsfrkit/react'
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { AiSection } from './components/AiSection'
 import { ComponentPreview } from './components/ComponentPreview'
-import { DSFRKitLogo } from './components/DSFRKitLogo'
 import { HeroShowcase } from './components/HeroShowcase'
 import { IconLink } from './components/IconLink'
 import { CountUp, useScrollReveal } from './components/motion'
+import { links, SiteFooter, SiteHeader, sections } from './components/SiteLayout'
 import { VotreCode } from './components/VotreCode'
 import { InstallationGuide, NpmGuide, RoutingGuide } from './Guides'
 
@@ -59,50 +44,6 @@ declare const __DSFRKIT_ICONS__: number
 declare const __DSFR_VERSION__: string
 
 const VERSION = __DSFRKIT_VERSION__
-const BASE = import.meta.env.BASE_URL
-const isDev = import.meta.env.DEV
-
-const links = {
-  storybook: isDev ? 'http://localhost:6006' : `${BASE}storybook/`,
-  example: isDev ? 'http://localhost:5173' : `${BASE}example/`,
-  github: 'https://github.com/ra-nouvelle-aquitaine/dsfrkit',
-  npm: 'https://www.npmjs.com/package/@dsfrkit/react',
-  changelog:
-    'https://github.com/ra-nouvelle-aquitaine/dsfrkit/blob/main/packages/react/CHANGELOG.md',
-  dsfr: 'https://www.systeme-de-design.gouv.fr/',
-  licence: 'https://github.com/ra-nouvelle-aquitaine/dsfrkit/blob/main/LICENSE.md',
-}
-
-/**
- * Bloc-marque neutre, sans Marianne : logo DSFRKit, nom en taille de titre et
- * sous-titre dessous. Tout le bloc est le lien vers l'accueil.
- */
-function Brand({ size = 'md' }: { size?: 'md' | 'lg' }) {
-  const lg = size === 'lg'
-  return (
-    <span className="brand flex items-center gap-3 md:gap-4">
-      <DSFRKitLogo
-        animated
-        className={lg ? 'h-16 w-16 md:h-20 md:w-20' : 'h-11 w-11 md:h-14 md:w-14'}
-      />
-      <span className="flex flex-col">
-        <span
-          className={
-            lg
-              ? 'text-h3 font-bold leading-none text-foreground-title md:text-h3-desktop'
-              : 'text-h4 font-bold leading-none text-foreground-title md:text-h4-desktop'
-          }
-        >
-          DSFR<span className="text-primary">Kit</span>
-        </span>
-        <span className="mt-1 hidden text-sm font-normal text-foreground-muted sm:block">
-          Composants React conformes au DSFR
-        </span>
-      </span>
-    </span>
-  )
-}
-
 const atouts = [
   {
     title: 'Accessible dès la conception',
@@ -148,74 +89,6 @@ const chiffres = [
   { value: 102, label: `pictogrammes officiels du DSFR ${__DSFR_VERSION__}` },
   { value: __DSFRKIT_ICONS__, label: 'icônes Remix, la famille d’icônes du DSFR' },
 ].filter((chiffre) => chiffre.value > 0)
-
-/**
- * En-tête compact au défilement, sans toucher à la bibliothèque.
- *
- * À partir de `lg`, l'en-tête est collant avec un `top` négatif égal à la
- * hauteur de sa rangée de marque : celle-ci défile normalement et seule la
- * barre de navigation (≈ 56 px) reste en haut. Le logo réduit qui apparaît
- * alors dans cette barre occupe une place réservée dès le départ (retrait
- * gauche du menu) : aucun lien ne bouge. Sous `lg`, l'en-tête entier (marque
- * et bouton du menu) reste collant.
- *
- * Expose aussi `--docs-header-h`, la hauteur réellement collée, pour que les
- * ancres des sections ne passent pas dessous.
- */
-function useCompactHeader() {
-  const ref = useRef<HTMLElement>(null)
-  const [compact, setCompact] = useState(false)
-
-  useEffect(() => {
-    const header = ref.current
-    if (!header) return
-    const brandRow = header.querySelector<HTMLElement>(':scope > div > div')
-    const desktop = window.matchMedia('(min-width: 992px)')
-    let brandHeight = 0
-    let frame = 0
-
-    const measure = () => {
-      brandHeight = brandRow?.offsetHeight ?? 0
-      const root = document.documentElement.style
-      root.setProperty('--docs-brand-h', `${brandHeight}px`)
-      root.setProperty(
-        '--docs-header-h',
-        `${desktop.matches ? header.offsetHeight - brandHeight : header.offsetHeight}px`
-      )
-      onScroll()
-    }
-    const onScroll = () => {
-      cancelAnimationFrame(frame)
-      frame = requestAnimationFrame(() =>
-        setCompact(desktop.matches && window.scrollY >= brandHeight - 1)
-      )
-    }
-
-    measure()
-    const observer = new ResizeObserver(measure)
-    observer.observe(header)
-    window.addEventListener('scroll', onScroll, { passive: true })
-    desktop.addEventListener('change', measure)
-    return () => {
-      observer.disconnect()
-      window.removeEventListener('scroll', onScroll)
-      desktop.removeEventListener('change', measure)
-      cancelAnimationFrame(frame)
-    }
-  }, [])
-
-  return { ref, compact }
-}
-
-/** Sections du menu principal, dans l'ordre de la page. */
-const sections = [
-  { id: 'pourquoi', label: 'Pourquoi DSFRKit' },
-  { id: 'votre-code', label: 'Votre code' },
-  { id: 'demarrer', label: 'Démarrer' },
-  { id: 'ia', label: 'Avec une IA' },
-  { id: 'apercu', label: 'Aperçu' },
-  { id: 'exemples', label: 'Exemples' },
-]
 
 /**
  * Suivi de défilement : la section active est la dernière dont le haut a
@@ -266,85 +139,25 @@ function useActiveSection() {
 
 function AppContent() {
   useScrollReveal()
-  const { ref: headerRef, compact } = useCompactHeader()
   const active = useActiveSection()
 
   return (
     <Box className="docs-site flex min-h-screen flex-col">
-      <SkipLinks />
-
-      {/* En-tête collant et compact au défilement, sous les superpositions (z-50). */}
-      <Header
-        ref={headerRef}
-        data-compact={compact || undefined}
-        className="docs-header sticky top-0 z-40 lg:top-[calc(-1*var(--docs-brand-h,0px))]"
-      >
-        <HeaderBody>
-          <HeaderBrand logo={<Brand />} href={BASE} />
-          {/* Accès rapides : sous lg, le bouton de thème passe dans le menu burger */}
-          <HeaderActions className="hidden lg:flex">
-            <Button asChild variant="tertiary" size="sm" icon={<RiBookOpenLineIcon />}>
-              <a href={links.storybook}>Storybook</a>
-            </Button>
-            <Button asChild variant="tertiary" size="sm" icon={<RiGithubLineIcon />}>
-              <a href={links.github}>GitHub</a>
-            </Button>
-            <ThemeToggle iconOnly variant="tertiary" size="sm" />
-          </HeaderActions>
-          <HeaderNav>
-            {/* Retrait gauche à partir de lg : place réservée au logo réduit. */}
-            <Navigation aria-label="Menu principal" className="lg:pl-16">
-              {sections.map((section) => (
-                <NavigationItem
-                  key={section.id}
-                  href={`#${section.id}`}
-                  isActive={active === section.id}
-                  // Ancre de la même page : « location » plutôt que « page ».
-                  aria-current={active === section.id ? 'location' : undefined}
-                >
-                  {section.label}
-                </NavigationItem>
-              ))}
-            </Navigation>
-            <Box className="flex flex-wrap gap-4 border-t border-border py-4 lg:hidden">
-              <Button asChild variant="tertiary" size="sm" icon={<RiBookOpenLineIcon />}>
-                <a href={links.storybook}>Storybook</a>
-              </Button>
-              <ThemeToggle variant="tertiary" size="sm" />
-              <Button asChild variant="tertiary" size="sm" icon={<RiGithubLineIcon />}>
-                <a href={links.github}>GitHub</a>
-              </Button>
-            </Box>
-          </HeaderNav>
-        </HeaderBody>
-        {/* Logo réduit de la barre compacte, posé dans la place réservée du menu. */}
-        <div className="pointer-events-none absolute inset-x-0 bottom-0 hidden h-[var(--docs-header-h)] lg:block">
-          <div className="fr-container flex h-full items-center">
-            <button
-              type="button"
-              onClick={() => {
-                window.scrollTo({ top: 0 })
-                document.getElementById('main-content')?.focus({ preventScroll: true })
-              }}
-              tabIndex={compact ? 0 : -1}
-              aria-hidden={!compact}
-              className="docs-mini-logo brand pointer-events-auto -ml-1 p-1"
-            >
-              <DSFRKitLogo animated className="h-10 w-10" />
-              <span className="sr-only">DSFRKit, revenir en haut de la page</span>
-            </button>
-          </div>
-        </div>
-      </Header>
+      <SiteHeader page="accueil" active={active} />
 
       <main id="main-content" tabIndex={-1} className="flex-1 outline-none">
         {/* Bandeau d'introduction : promesse, actions, et une vraie interface DSFRKit */}
         <section className="overflow-hidden bg-background-alt-blue-france">
           <Container className="grid items-center gap-12 py-10 lg:grid-cols-12 lg:py-12">
             <Box className="lg:col-span-6">
-              <Badge variant="info" noIcon className="hero-in mb-6">
-                Version {VERSION} · DSFR {__DSFR_VERSION__}
-              </Badge>
+              <Box className="hero-in mb-6 flex flex-wrap items-center gap-x-4 gap-y-2">
+                <Badge variant="info" noIcon>
+                  Version {VERSION} · DSFR {__DSFR_VERSION__}
+                </Badge>
+                <IconLink href={links.nouveautes} iconEnd={<RiArrowRightLineIcon />}>
+                  Voir les nouveautés
+                </IconLink>
+              </Box>
               <Heading
                 as="h1"
                 className="hero-in mb-6 text-4xl leading-tight md:text-5xl md:leading-tight"
@@ -586,45 +399,7 @@ function AppContent() {
         </section>
       </main>
 
-      <Footer>
-        <FooterBody>
-          <FooterBrand
-            logo={<Brand size="lg" />}
-            href={BASE}
-            linkTitle="Retour à l’accueil du site - DSFRKit"
-          />
-          <FooterContent
-            description="DSFRKit est une bibliothèque libre de composants React accessibles et conformes au Système de Design de l’État, éditée par la DSI de la Région académique Nouvelle-Aquitaine."
-            links={[
-              { label: 'systeme-de-design.gouv.fr', href: links.dsfr, external: true },
-              { label: 'github.com', href: links.github, external: true },
-              { label: 'npmjs.com', href: links.npm, external: true },
-            ]}
-          />
-        </FooterBody>
-        <FooterBottom
-          copyright={
-            <p className="m-0">
-              Sauf mention explicite de propriété intellectuelle détenue par des tiers, les contenus
-              de ce site et le code de DSFRKit sont proposés sous{' '}
-              <a
-                href={links.licence}
-                target="_blank"
-                rel="noopener external"
-                title="Licence etalab-2.0 - nouvelle fenêtre"
-              >
-                licence etalab-2.0
-              </a>
-            </p>
-          }
-        >
-          <FooterLegalLinks>
-            <a href={`${links.github}/issues`}>Accessibilité&nbsp;: non conforme</a>
-            <a href={links.changelog}>Notes de version</a>
-            <a href={`${BASE}llms.txt`}>llms.txt</a>
-          </FooterLegalLinks>
-        </FooterBottom>
-      </Footer>
+      <SiteFooter />
     </Box>
   )
 }

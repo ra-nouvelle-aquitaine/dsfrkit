@@ -20,4 +20,5 @@
 - [ ] Mon code respecte les standards de DSFRKit (composants accessibles, sans tailwind brut si on surpasse le standard, respect strict des couleurs gouvernementales, etc.).
 - [ ] Le projet compile correctement avec mon changement (\`pnpm build\`).
 - [ ] Si j'ai modifié un composant (nouvelle prop, etc.), j'ai mis à jour sa description JSDoc.
+- [ ] Si le changement se voit dans un projet qui utilise DSFRKit, j'ai ajouté une note dans \`apps/docs/nouveautes\` (voir « Annoncer une nouveauté » dans \`CONTRIBUTING.md\`).
 - [ ] Mon code passe les validations de lint et formatage via Biome (\`pnpm format\`).
