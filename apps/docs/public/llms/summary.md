@@ -36,7 +36,8 @@ numérotées à la suite de leur parent (1., 1.1., 1.2.). Les liens pointent ver
 ancres des titres de la page ; une adresse interne (`/…`) passe par le routeur.
 
 `trackSection` ajoute un repère de lecture, hors DSFR : utile quand le sommaire reste
-visible à côté du contenu (`sticky`).
+visible à côté du contenu (`sticky`). S'il défile de lui-même (`overflow-y-auto`),
+l'entrée en cours y reste visible.
 
 @example
 ```tsx
