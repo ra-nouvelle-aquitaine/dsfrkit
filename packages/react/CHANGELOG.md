@@ -1,3 +1,8 @@
+# [v1.12.0](https://github.com/ra-nouvelle-aquitaine/dsfrkit/compare/@dsfrkit/react@1.11.1...@dsfrkit/react@1.12.0) (2026-12-26)
+
+## ✨ Nouvelles fonctionnalités
+- [`bdeb89c`](https://github.com/ra-nouvelle-aquitaine/dsfrkit/commit/bdeb89c)  sommaire : suivi de la section en cours
+
 # [v1.11.1](https://github.com/ra-nouvelle-aquitaine/dsfrkit/compare/@dsfrkit/react@1.11.0...@dsfrkit/react@1.11.1) (2026-12-26)
 
 ## 📦 Dépendances
