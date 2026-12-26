@@ -1,3 +1,14 @@
+# [v1.11.0](https://github.com/ra-nouvelle-aquitaine/dsfrkit/compare/@dsfrkit/react@1.10.0...@dsfrkit/react@1.11.0) (2026-12-26)
+
+## ✨ Nouvelles fonctionnalités
+- [`3ec11f6`](https://github.com/ra-nouvelle-aquitaine/dsfrkit/commit/3ec11f6)  formulaires : grille FormGrid et tiroir à actions fixes 
+
+## 💄 Interface & style
+- [`608ad69`](https://github.com/ra-nouvelle-aquitaine/dsfrkit/commit/608ad69)  modal : largeurs du DSFR (400, 600 et 800 px) 
+
+## 🐛 Corrections de bugs
+- [`8e7dd4a`](https://github.com/ra-nouvelle-aquitaine/dsfrkit/commit/8e7dd4a)  formulaires : FormGrid stable sous Safari
+
 # [v1.10.0](https://github.com/ra-nouvelle-aquitaine/dsfrkit/compare/@dsfrkit/react@1.9.1...@dsfrkit/react@1.10.0) (2026-12-16)
 
 ## ♿ Accessibilité
