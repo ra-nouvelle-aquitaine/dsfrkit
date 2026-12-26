@@ -1,3 +1,8 @@
+# [v1.4.2](https://github.com/ra-nouvelle-aquitaine/dsfrkit/compare/@dsfrkit/cli@1.4.1...@dsfrkit/cli@1.4.2) (2026-12-26)
+
+## 📦 Dépendances
+- [`13285ec`](https://github.com/ra-nouvelle-aquitaine/dsfrkit/commit/13285ec) ️ dépendances : Radix, Storybook 11.1, tsup 9 et audit sans exception
+
 # [v1.4.1](https://github.com/ra-nouvelle-aquitaine/dsfrkit/compare/@dsfrkit/cli@1.4.0...@dsfrkit/cli@1.4.1) (2026-12-16)
 
 ## 📝 Documentation
