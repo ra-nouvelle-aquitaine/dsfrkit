@@ -35,7 +35,7 @@ export type FormGridItemProps = React.HTMLAttributes<HTMLDivElement>
 /**
  * Grille de formulaire : les champs d'une même ligne partagent leurs rangées.
  *
- * Chaque champ occupe quatre rangées (libellé, aide, saisie, message). Les zones de saisie
+ * Chaque champ occupe cinq rangées (libellé, aide, saisie, message, écart). Les zones de saisie
  * restent donc alignées quand une seule aide passe sur deux lignes, ou quand un seul champ
  * affiche une erreur. `Input`, `Textarea`, `PasswordInput`, `Select` (avec `label`),
  * `Autocomplete`, `DatePicker` et `RadioGroup` (avec `legend`) s'y placent sans réglage.
