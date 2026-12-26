@@ -61,7 +61,7 @@
   "devDependencies": {
     "@dsfrkit/tokens": "workspace:*",
     "tailwindcss": "^3.4.19",
-    "tsup": "^8.5.1",
+    "tsup": "^9.0.0",
     "typescript": "^5.9.3"
   }
 }
