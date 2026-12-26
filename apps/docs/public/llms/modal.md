@@ -33,7 +33,7 @@ La première question n'est pas « quelle superposition ? » mais « faut-il une
 **Composition :**
 - `Modal` — racine : `open`, `defaultOpen`, `onOpenChange` ;
 - `ModalTrigger` — bouton d'ouverture (`asChild` + `Button`) ;
-- `ModalContent` — fenêtre, avec `size` (`sm`, `md` par défaut, `lg`, `xl`, `full`). Elle inclut déjà le portail, le voile (`ModalPortal`, `ModalOverlay` : ne pas les ajouter) et le bouton « Fermer » en haut à droite ;
+- `ModalContent` — fenêtre, avec `size` (`sm` 400 px, `md` 600 px par défaut, `lg` 800 px, comme les modales du DSFR ; `xl` et `full` au-delà). Elle inclut déjà le portail, le voile (`ModalPortal`, `ModalOverlay` : ne pas les ajouter) et le bouton « Fermer » en haut à droite ;
 - `ModalHeader` > `ModalTitle` + `ModalDescription` ; contenu libre ; `ModalFooter` pour les actions ; `ModalClose` pour un bouton qui ferme.
 
 **Bonnes pratiques :**
