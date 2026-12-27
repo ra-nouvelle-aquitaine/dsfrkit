@@ -1,3 +1,8 @@
+# [v1.13.1](https://github.com/ra-nouvelle-aquitaine/dsfrkit/compare/@dsfrkit/react@1.13.0...@dsfrkit/react@1.13.1) (2026-12-27)
+
+## 💄 Interface & style
+- [`410a5f5`](https://github.com/ra-nouvelle-aquitaine/dsfrkit/commit/410a5f5)  bloc de code : bouton de copie réduit à l&#x27;icône sur petit écran
+
 # [v1.13.0](https://github.com/ra-nouvelle-aquitaine/dsfrkit/compare/@dsfrkit/react@1.12.1...@dsfrkit/react@1.13.0) (2026-12-27)
 
 ## ✨ Nouvelles fonctionnalités
