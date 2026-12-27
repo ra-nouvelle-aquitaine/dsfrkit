@@ -1,3 +1,11 @@
+# [v1.14.1](https://github.com/ra-nouvelle-aquitaine/dsfrkit/compare/docs@1.14.0...docs@1.14.1) (2026-12-27)
+
+
+
+### Dependencies
+
+* **@dsfrkit/react:** upgraded to 1.13.1
+
 # [v1.14.0](https://github.com/ra-nouvelle-aquitaine/dsfrkit/compare/docs@1.13.0...docs@1.14.0) (2026-12-27)
 
 ## ✨ Nouvelles fonctionnalités
