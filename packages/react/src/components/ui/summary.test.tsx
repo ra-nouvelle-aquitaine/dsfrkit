@@ -156,6 +156,43 @@ describe('Summary: trackSection', () => {
     scrollTo(0)
     expect(currentLinks()).toEqual(['#conditions'])
   })
+
+  it.each([
+    ['wheel', () => fireEvent.wheel(document.body)],
+    ['touch', () => fireEvent.touchMove(document.body)],
+    ['keyboard', () => fireEvent.keyDown(document.body, { key: 'Home' })],
+  ])('should release a clicked section that did not move the page (%s)', (_name, gesture) => {
+    setup()
+    scrollTo(1400)
+
+    // Déjà en bas : le lien vers la dernière section ne provoque aucun défilement
+    act(() => {
+      fireEvent.click(screen.getByRole('link', { name: 'Délais' }))
+      vi.advanceTimersByTime(200)
+    })
+    expect(currentLinks()).toEqual(['#delais'])
+
+    // Un seul geste continu, sans pause
+    act(() => {
+      gesture()
+      for (const top of [1000, 500, 0]) {
+        scrolled = top
+        fireEvent.scroll(document)
+        vi.advanceTimersByTime(20)
+      }
+    })
+    expect(currentLinks()).toEqual(['#conditions'])
+  })
+
+  it('should keep the clicked section when the page takes time to scroll to it', () => {
+    setup()
+    act(() => {
+      fireEvent.click(screen.getByRole('link', { name: 'Documents' }))
+      vi.advanceTimersByTime(500)
+    })
+    scrollTo(1400)
+    expect(currentLinks()).toEqual(['#documents'])
+  })
 })
 
 describe('Summary: entrée en cours visible', () => {
@@ -213,13 +250,22 @@ describe('Summary: entrée en cours visible', () => {
 
 describe('findCurrentSection', () => {
   it('should give their turn to last sections too short to reach the top', () => {
+    // Fin d'une longue page : 1000 px sont déjà défilés, il en reste 500
     const tops = [-900, 200, 450, 700]
     const at = (offset: number) =>
       findCurrentSection(
         tops.map((top) => top + 500 - offset),
-        { height: 800, remaining: 500 - offset }
+        { height: 800, scrolled: 1000 + offset, remaining: 500 - offset }
       )
 
     expect([0, 250, 400, 500].map(at)).toEqual([0, 1, 2, 3])
+  })
+
+  it('should start on the first section, however little there is to scroll', () => {
+    const tops = [200, 450, 700]
+    const atTop = (remaining: number) =>
+      findCurrentSection(tops, { height: 800, scrolled: 0, remaining })
+
+    expect([2000, 500, 100, 0].map(atTop)).toEqual([0, 0, 0, 0])
   })
 })

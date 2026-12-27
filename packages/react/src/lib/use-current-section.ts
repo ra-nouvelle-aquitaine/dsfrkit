@@ -3,9 +3,15 @@ import * as React from 'react'
 /** Marge sous le haut de la zone visible à partir de laquelle une section est considérée comme lue. */
 const READING_OFFSET = 96
 
+/** Gestes par lesquels le lecteur fait lui-même défiler la page. */
+const READER_GESTURES = ['wheel', 'touchmove', 'keydown'] as const
+const SCROLL_KEYS = new Set(['ArrowUp', 'ArrowDown', 'PageUp', 'PageDown', 'Home', 'End', ' '])
+
 interface ReadingView {
   /** Hauteur visible de la zone qui défile. */
   height: number
+  /** Distance déjà défilée. */
+  scrolled: number
   /** Distance qui reste à défiler. */
   remaining: number
 }
@@ -13,10 +19,18 @@ interface ReadingView {
 /**
  * Rang de la section en cours, d'après la position des titres dans la zone visible.
  * Près de la fin, la ligne de lecture descend avec le défilement : les dernières
- * sections, trop courtes pour atteindre le haut, ont ainsi leur tour.
+ * sections, trop courtes pour atteindre le haut, ont ainsi leur tour. Elle part toujours
+ * du haut : une page courte, ou un grand écran, commence bien par la première section.
  */
-export function findCurrentSection(tops: number[], { height, remaining }: ReadingView): number {
-  const line = Math.max(READING_OFFSET, height - Math.max(0, remaining))
+export function findCurrentSection(
+  tops: number[],
+  { height, scrolled, remaining }: ReadingView
+): number {
+  const travel = Math.max(0, height - READING_OFFSET)
+  // Fin de page où la ligne descend : la page entière quand elle défile moins que `travel`
+  const stretch = Math.min(travel, scrolled + remaining)
+  const progress = stretch > 0 ? Math.min(1, Math.max(0, 1 - remaining / stretch)) : 0
+  const line = READING_OFFSET + travel * progress
   let current = 0
   tops.forEach((top, index) => {
     if (top <= line) current = index
@@ -116,6 +130,7 @@ export function useCurrentSection(hrefs: string[], enabled: boolean): string | u
       })
       const index = findCurrentSection(tops, {
         height: area.clientHeight,
+        scrolled: area.scrollTop,
         remaining: area.scrollHeight - area.clientHeight - area.scrollTop,
       })
       setCurrent(sections[index].href)
@@ -147,6 +162,13 @@ export function useCurrentSection(hrefs: string[], enabled: boolean): string | u
       schedule()
     }
 
+    // Section déjà à l'écran : le lien n'a rien fait défiler. Un geste du lecteur suffit
+    // alors à dire que le prochain défilement est le sien, quel que soit le délai
+    const handleGesture = (event: Event) => {
+      if (event instanceof KeyboardEvent && !SCROLL_KEYS.has(event.key)) return
+      arrived = true
+    }
+
     const handleClick = (event: MouseEvent) => {
       if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return
       const link = event.target instanceof Element ? event.target.closest('a[href^="#"]') : null
@@ -165,6 +187,9 @@ export function useCurrentSection(hrefs: string[], enabled: boolean): string | u
     // `scroll` ne remonte pas : la phase de capture couvre la page comme un conteneur
     document.addEventListener('scroll', handleScroll, { capture: true, passive: true })
     document.addEventListener('click', handleClick)
+    for (const type of READER_GESTURES) {
+      document.addEventListener(type, handleGesture, { capture: true, passive: true })
+    }
     window.addEventListener('hashchange', handleHashChange)
     window.addEventListener('resize', schedule)
     return () => {
@@ -172,6 +197,9 @@ export function useCurrentSection(hrefs: string[], enabled: boolean): string | u
       window.clearTimeout(settleTimer)
       document.removeEventListener('scroll', handleScroll, { capture: true })
       document.removeEventListener('click', handleClick)
+      for (const type of READER_GESTURES) {
+        document.removeEventListener(type, handleGesture, { capture: true })
+      }
       window.removeEventListener('hashchange', handleHashChange)
       window.removeEventListener('resize', schedule)
     }
