@@ -1,3 +1,8 @@
+# [v1.13.0](https://github.com/ra-nouvelle-aquitaine/dsfrkit/compare/@dsfrkit/react@1.12.1...@dsfrkit/react@1.13.0) (2026-12-27)
+
+## ✨ Nouvelles fonctionnalités
+- [`530eacb`](https://github.com/ra-nouvelle-aquitaine/dsfrkit/commit/530eacb)  bloc de code à copier et contrôle segmenté qui garde un choix
+
 # [v1.12.1](https://github.com/ra-nouvelle-aquitaine/dsfrkit/compare/@dsfrkit/react@1.12.0...@dsfrkit/react@1.12.1) (2026-12-26)
 
 ## 🐛 Corrections de bugs
