@@ -1,3 +1,14 @@
+# [v1.6.12](https://github.com/ra-nouvelle-aquitaine/dsfrkit/compare/example-react-vite@1.6.11...example-react-vite@1.6.12) (2026-12-27)
+
+## 📝 Documentation
+- [`2fc5864`](https://github.com/ra-nouvelle-aquitaine/dsfrkit/commit/2fc5864)  exemple : tableau de bord et en-tête retravaillés 
+
+
+
+### Dependencies
+
+* **@dsfrkit/react:** upgraded to 1.13.4
+
 # [v1.6.11](https://github.com/ra-nouvelle-aquitaine/dsfrkit/compare/example-react-vite@1.6.10...example-react-vite@1.6.11) (2026-12-27)
 
 
