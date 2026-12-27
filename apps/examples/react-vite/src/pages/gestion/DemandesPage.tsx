@@ -43,11 +43,7 @@ import {
 } from '@dsfrkit/react'
 import { type MouseEvent, useEffect, useMemo, useRef, useState } from 'react'
 import { DemandeApercuSheet } from '../../components/DemandeApercuSheet'
-import {
-  type Filtres,
-  FiltresDemandesSheet,
-  filtresVides,
-} from '../../components/FiltresDemandesSheet'
+import { FiltresDemandesSheet } from '../../components/FiltresDemandesSheet'
 import { StatutBadge } from '../../components/StatutBadge'
 import { GestionLayout } from '../../layouts/GestionLayout'
 import { aides } from '../../lib/aides'
@@ -55,14 +51,18 @@ import {
   aideLabel,
   type Demande,
   deleteDemandes,
+  instructeurName,
   loadDemandes,
   statuts,
   useDemandes,
 } from '../../lib/demandes'
 import { findEtablissement } from '../../lib/etablissements'
+import { type Filtres, filtresDepuisRoute, filtresVides, routeDesFiltres } from '../../lib/filtres'
 import { formatDate, plural } from '../../lib/format'
 import { usePageTitle } from '../../lib/page'
-import { to } from '../../lib/router'
+import { navigate, to } from '../../lib/router'
+import { findAgent } from '../../lib/service'
+import { estEnRetard } from '../../lib/suivi'
 
 const PAGE_SIZE = 10
 
@@ -71,6 +71,7 @@ const optionalColumns = {
   aide: 'Aide',
   etablissement: 'Établissement',
   depot: 'Date de dépôt',
+  instructeur: 'Instruction par',
 } as const
 type OptionalColumn = keyof typeof optionalColumns
 
@@ -91,6 +92,8 @@ function pageList(current: number, total: number): (number | 'ellipsis')[] {
 const matchesFiltres = (demande: Demande, filtres: Filtres) => {
   if (filtres.statuts.length && !filtres.statuts.includes(demande.statut)) return false
   if (filtres.aides.length && !filtres.aides.includes(demande.aide)) return false
+  if (filtres.instructeur && demande.instructeur !== filtres.instructeur) return false
+  if (filtres.retard && !estEnRetard(demande)) return false
   if (filtres.etablissement && demande.etablissement !== filtres.etablissement) return false
   const { periode } = filtres
   if (periode?.from && periode.to) {
@@ -112,7 +115,8 @@ export function DemandesPage({ route }: { route: string }) {
   const demandes = useDemandes()
   const [loading, setLoading] = useState(true)
   const [query, setQuery] = useState('')
-  const [filtres, setFiltres] = useState<Filtres>(filtresVides)
+  // Les filtres vivent dans l'adresse : une liste filtrée se partage, et le menu y mène
+  const filtres = useMemo(() => filtresDepuisRoute(route), [route])
   const [columns, setColumns] = useState<Set<OptionalColumn>>(
     new Set(['aide', 'etablissement', 'depot'])
   )
@@ -125,6 +129,9 @@ export function DemandesPage({ route }: { route: string }) {
   const deletedRef = useRef(false)
   // Superpositions ouvertes par programme : on mémorise le bouton pour y rendre le focus
   const triggerRef = useRef<HTMLElement | null>(null)
+
+  // biome-ignore lint/correctness/useExhaustiveDependencies: nouveaux filtres, première page
+  useEffect(() => setPage(1), [route])
 
   useEffect(() => {
     let active = true
@@ -174,7 +181,7 @@ export function DemandesPage({ route }: { route: string }) {
     })
 
   const applyFiltres = (next: Filtres) => {
-    setFiltres(next)
+    navigate(routeDesFiltres(next))
     setPage(1)
   }
 
@@ -220,6 +227,24 @@ export function DemandesPage({ route }: { route: string }) {
       label: `Aide : ${aideLabel(aide)}`,
       remove: () => applyFiltres({ ...filtres, aides: filtres.aides.filter((a) => a !== aide) }),
     })),
+    ...(filtres.retard
+      ? [
+          {
+            key: 'retard',
+            label: 'En retard',
+            remove: () => applyFiltres({ ...filtres, retard: false }),
+          },
+        ]
+      : []),
+    ...(filtres.instructeur
+      ? [
+          {
+            key: 'instructeur',
+            label: `Instruction : ${findAgent(filtres.instructeur)?.name ?? ''}`,
+            remove: () => applyFiltres({ ...filtres, instructeur: '' }),
+          },
+        ]
+      : []),
     ...(filtres.etablissement
       ? [
           {
@@ -380,6 +405,7 @@ export function DemandesPage({ route }: { route: string }) {
               {columns.has('aide') && <TableHead>Aide</TableHead>}
               {columns.has('etablissement') && <TableHead>Établissement</TableHead>}
               {columns.has('depot') && <TableHead>Dépôt</TableHead>}
+              {columns.has('instructeur') && <TableHead>Instruction par</TableHead>}
               <TableHead>Statut</TableHead>
               <TableHead>
                 <span className="sr-only">Actions</span>
@@ -433,6 +459,11 @@ export function DemandesPage({ route }: { route: string }) {
                       {columns.has('depot') && (
                         <TableCell className="whitespace-nowrap">
                           <time dateTime={demande.depot}>{formatDate(demande.depot)}</time>
+                        </TableCell>
+                      )}
+                      {columns.has('instructeur') && (
+                        <TableCell className="whitespace-nowrap">
+                          {instructeurName(demande)}
                         </TableCell>
                       )}
                       <TableCell className="whitespace-nowrap">

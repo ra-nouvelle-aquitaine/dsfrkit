@@ -12,8 +12,8 @@ Elle met en scène **Écoliance**, un service public **fictif** d’aides à la 
 | `#/aides/:id` | Page d’une aide | Fil d’Ariane, `Summary`, `DataList`, `Highlight`, `Callout`, FAQ en `Accordion` |
 | `#/aides/:id/demande` | Demande en ligne (famille) | Formulaire en étapes ; succès en `Alert` qui reste affiché (la référence est à conserver) |
 | `#/composants` | Démonstration des composants | Chaque composant avec la règle qui dit quand l’utiliser |
-| `#/gestion` | Tableau de bord | Indicateurs, demandes prioritaires (`Table`), objectifs (`Progress`) |
-| `#/gestion/demandes` | Liste des demandes | Recherche, filtres dans un `Sheet`, colonnes dans un `Popover`, filtres actifs en `Tag`, sélection par `Checkbox`, aperçu dans un `Sheet`, suppression confirmée par une `Modal size="sm"`, pagination, état vide, `Skeleton` au chargement |
+| `#/gestion` | Tableau de bord | Indicateurs cliquables avec leur contexte, demandes prioritaires et leur motif (`Table`, `Badge`, `Progress`), vues au choix (`ButtonGroup`), graphique en CSS avec son tableau équivalent, avancement par aide (`Artwork`), charge de l’équipe (`Avatar`), activité récente |
+| `#/gestion/demandes` | Liste des demandes | Recherche, filtres dans un `Sheet`, colonnes dans un `Popover`, filtres actifs en `Tag`, sélection par `Checkbox`, aperçu dans un `Sheet`, suppression confirmée par une `Modal size="sm"`, pagination, état vide, `Skeleton` au chargement. Les filtres sont dans l’adresse (`?statut=…`, `?retard=oui`, `?instructeur=…`) : une vue filtrée se partage |
 | `#/gestion/demandes/:id` | Fiche d’une demande | Page partageable : `Tabs` Informations / Documents / Historique, `DataList`, demande de pièce en `Modal` (tâche courte), suppression confirmée |
 | `#/gestion/demandes/nouvelle` | Enregistrer une demande (agent) | `Stepper`, `DatePicker`, `Select` (7 classes), `Autocomplete` (64 établissements avec commune et UAI), `RadioGroup` riche, `Upload`, récapitulatif, `Alert` d’erreur, `toast()` de succès |
 
@@ -32,15 +32,17 @@ src/
 │   ├── public/              AccueilPage, AidePage, DemandeEnLignePage, ComposantsPage
 │   ├── gestion/             TableauDeBordPage, DemandesPage, DemandeDetailPage, NouvelleDemandePage
 │   └── NotFoundPage.tsx
-├── components/              DemandeForm (formulaire en étapes partagé), FiltresDemandesSheet,
+├── components/              Panneau, PrioritesTable et DepotsGraphique (tableau de bord), AgentAvatar,
+│                            DemandeForm (formulaire en étapes partagé), FiltresDemandesSheet,
 │                            DemandeApercuSheet, NotificationsPopover, CommandPalette, PageBreadcrumb,
 │                            StatutBadge, FieldError
-└── lib/                     données fictives (aides, établissements, demandes), routeur, utilitaires
+└── lib/                     données fictives (aides, établissements, demandes, agents), délais (suivi.ts),
+                             filtres dans l’adresse (filtres.ts), routeur, utilitaires
 ```
 
 Le routage passe par le fragment d’adresse (`#/gestion/demandes`) : le site est publié en statique sur GitHub Pages, sans serveur pour renvoyer `index.html` sur une adresse profonde. Les fragments sans `/` (`#main-content`, `#faq`) restent des ancres. Dans une vraie application, utiliser react-router ou TanStack Router avec `RouterProvider`. À chaque changement d’écran, le titre de l’onglet change et le focus va sur `<main>`.
 
-Les données sont en mémoire (`src/lib/demandes.ts`), avec des délais simulés : aucune API.
+Les données sont en mémoire (`src/lib/demandes.ts`), avec des délais simulés : aucune API. La date du jour y est figée au 15 octobre 2026 ; retards, échéances et indicateurs se calculent à partir d’elle.
 
 ## Lancer l'exemple
 
