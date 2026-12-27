@@ -1,3 +1,8 @@
+# [v1.13.3](https://github.com/ra-nouvelle-aquitaine/dsfrkit/compare/@dsfrkit/react@1.13.2...@dsfrkit/react@1.13.3) (2026-12-27)
+
+## 🐛 Corrections de bugs
+- [`21c104d`](https://github.com/ra-nouvelle-aquitaine/dsfrkit/commit/21c104d)  paquet react : retrait des entrées layout et dashboard
+
 # [v1.13.2](https://github.com/ra-nouvelle-aquitaine/dsfrkit/compare/@dsfrkit/react@1.13.1...@dsfrkit/react@1.13.2) (2026-12-27)
 
 ## 🐛 Corrections de bugs
