@@ -108,7 +108,10 @@ const CodeBlock = React.forwardRef<HTMLDivElement, CodeBlockProps>(
         icon={state === 'copied' ? <CheckIcon /> : <CopyIcon />}
         onClick={copy}
       >
-        {state === 'copied' ? 'Copié' : 'Copier'}
+        {/* Sans bandeau, le bouton prend sur la largeur du code : l'icône suffit sur petit écran. */}
+        <span className={cn(!title && 'sr-only sm:not-sr-only')}>
+          {state === 'copied' ? 'Copié' : 'Copier'}
+        </span>
         <span className="sr-only">{` : ${name}`}</span>
       </Button>
     ) : null

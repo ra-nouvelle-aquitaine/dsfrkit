@@ -69,4 +69,10 @@ describe('Component: CodeBlock', () => {
     expect(screen.getByRole('group', { name: 'Clé publique' })).toHaveAttribute('tabindex', '0')
     expect(screen.queryByRole('button')).not.toBeInTheDocument()
   })
+
+  it('should keep the accessible name when only the icon shows on small screens', () => {
+    render(<CodeBlock code="a" label="Clé publique" />)
+    expect(screen.getByRole('button')).toHaveAccessibleName('Copier : Clé publique')
+    expect(screen.getByText('Copier')).toHaveClass('sr-only', 'sm:not-sr-only')
+  })
 })
