@@ -1,3 +1,8 @@
+# [v1.13.2](https://github.com/ra-nouvelle-aquitaine/dsfrkit/compare/@dsfrkit/react@1.13.1...@dsfrkit/react@1.13.2) (2026-12-27)
+
+## 🐛 Corrections de bugs
+- [`b464d5c`](https://github.com/ra-nouvelle-aquitaine/dsfrkit/commit/b464d5c)  sommaire : section en cours juste en haut de page et après un clic
+
 # [v1.13.1](https://github.com/ra-nouvelle-aquitaine/dsfrkit/compare/@dsfrkit/react@1.13.0...@dsfrkit/react@1.13.1) (2026-12-27)
 
 ## 💄 Interface & style
