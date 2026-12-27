@@ -1,3 +1,11 @@
+# [v1.6.8](https://github.com/ra-nouvelle-aquitaine/dsfrkit/compare/example-react-vite@1.6.7...example-react-vite@1.6.8) (2026-12-27)
+
+
+
+### Dependencies
+
+* **@dsfrkit/react:** upgraded to 1.13.0
+
 # [v1.6.7](https://github.com/ra-nouvelle-aquitaine/dsfrkit/compare/example-react-vite@1.6.6...example-react-vite@1.6.7) (2026-12-26)
 
 
