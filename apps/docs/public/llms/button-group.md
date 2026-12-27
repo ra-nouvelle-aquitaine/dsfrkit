@@ -24,7 +24,7 @@ Contrôle segmenté : groupe de boutons à bascule pour choisir une option, ou p
 **Comportement :**
 - `type` obligatoire : `single` (rôle `radiogroup`, les flèches déplacent et sélectionnent) ou `multiple`.
 - `value` / `defaultValue` / `onValueChange` : chaîne en `single`, tableau en `multiple`.
-- En `single`, un nouveau clic sur le segment actif le désélectionne et `onValueChange` reçoit `''` : ignorer la valeur vide pour toujours garder une option active.
+- En `single`, un nouveau clic sur le segment actif le désélectionne et `onValueChange` reçoit `''`. Avec `required`, une option reste toujours choisie : c'est ce qu'il faut pour un mode d'affichage.
 
 **Bonnes pratiques :**
 - Un nom accessible toujours : `legend` (affiche une légende et crée un `fieldset`) ou `aria-label`.
@@ -40,7 +40,7 @@ Composant ButtonGroup / Contrôle segmenté DSFR
 
 @example
 ```tsx
-<ButtonGroup type="single" defaultValue="carte">
+<ButtonGroup type="single" required defaultValue="carte" aria-label="Affichage">
   <ButtonGroupItem value="carte">Carte</ButtonGroupItem>
   <ButtonGroupItem value="liste">Liste</ButtonGroupItem>
   <ButtonGroupItem value="tableau">Tableau</ButtonGroupItem>
@@ -57,6 +57,7 @@ export interface ButtonGroupMultipleProps extends ButtonGroupBaseProps {
   value?: string[]
   defaultValue?: string[]
   onValueChange?: (value: string[]) => void
+  required?: never
 }
 
 export type ButtonGroupProps = ButtonGroupSingleProps | ButtonGroupMultipleProps
@@ -66,6 +67,12 @@ export interface ButtonGroupSingleProps extends ButtonGroupBaseProps {
   value?: string
   defaultValue?: string
   onValueChange?: (value: string) => void
+  /**
+   * Garde toujours une option choisie : un clic sur le segment actif ne le désélectionne plus.
+   * Donner aussi `value` ou `defaultValue`, pour partir d'une option choisie.
+   * @default false
+   */
+  required?: boolean
 }
 ```
 

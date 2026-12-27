@@ -143,6 +143,7 @@ export {
 export type { CheckboxProps } from './components/ui/checkbox'
 export { Checkbox, checkboxVariants } from './components/ui/checkbox'
 export { Code, type CodeProps } from './components/ui/code'
+export { CodeBlock, type CodeBlockProps } from './components/ui/code-block'
 export {
   Command,
   CommandDialog,

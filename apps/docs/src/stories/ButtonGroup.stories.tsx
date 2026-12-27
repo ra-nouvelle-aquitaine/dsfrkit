@@ -22,7 +22,7 @@ const meta = {
 **Comportement :**
 - \`type\` obligatoire : \`single\` (rôle \`radiogroup\`, les flèches déplacent et sélectionnent) ou \`multiple\`.
 - \`value\` / \`defaultValue\` / \`onValueChange\` : chaîne en \`single\`, tableau en \`multiple\`.
-- En \`single\`, un nouveau clic sur le segment actif le désélectionne et \`onValueChange\` reçoit \`''\` : ignorer la valeur vide pour toujours garder une option active.
+- En \`single\`, un nouveau clic sur le segment actif le désélectionne et \`onValueChange\` reçoit \`''\`. Avec \`required\`, une option reste toujours choisie : c'est ce qu'il faut pour un mode d'affichage.
 
 **Bonnes pratiques :**
 - Un nom accessible toujours : \`legend\` (affiche une légende et crée un \`fieldset\`) ou \`aria-label\`.
@@ -45,6 +45,12 @@ const meta = {
       description:
         "Mode de sélection: 'single' (un seul choix actif) ou 'multiple' (plusieurs choix possibles).",
     },
+    required: {
+      control: 'boolean',
+      description:
+        "Garde toujours une option choisie : un clic sur le segment actif ne le désélectionne plus. Pour `type='single'`.",
+      table: { type: { summary: 'boolean' }, defaultValue: { summary: 'false' } },
+    },
     defaultValue: {
       control: 'text',
       description: 'La/les valeurs sélectionnées par défaut.',
@@ -62,6 +68,23 @@ export const Single: Story = {
       <ButtonGroupItem value="list">Liste</ButtonGroupItem>
       <ButtonGroupItem value="grid">Grille</ButtonGroupItem>
       <ButtonGroupItem value="map">Carte</ButtonGroupItem>
+    </ButtonGroup>
+  ),
+}
+
+/** Un second clic sur le segment actif ne le désélectionne pas : l'affichage a toujours un mode. */
+export const Required: Story = {
+  args: {
+    type: 'single',
+    required: true,
+    defaultValue: 'semaine',
+    legend: 'Période du graphique',
+  },
+  render: (args) => (
+    <ButtonGroup {...args}>
+      <ButtonGroupItem value="jour">Jour</ButtonGroupItem>
+      <ButtonGroupItem value="semaine">Semaine</ButtonGroupItem>
+      <ButtonGroupItem value="mois">Mois</ButtonGroupItem>
     </ButtonGroup>
   ),
 }
