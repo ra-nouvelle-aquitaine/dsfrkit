@@ -21,11 +21,11 @@ Construisez votre service public, pas ses boutons.
 <a href="https://ra-nouvelle-aquitaine.github.io/dsfrkit/example/#/gestion">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset=".github/assets/apercu-gestion-sombre.png" />
-    <img src=".github/assets/apercu-gestion-clair.png" width="880" alt="Tableau de bord d'un service fictif construit avec DSFRKit : menu latéral, indicateurs et tableau des demandes" />
+    <img src=".github/assets/apercu-gestion-clair.png" width="880" alt="Tableau de bord d'un service fictif construit avec DSFRKit : menu latéral à compteurs, indicateurs avec leur tendance, demandes à traiter en priorité avec leur motif et leur délai, graphique des dépôts et des décisions par semaine" />
   </picture>
 </a>
 
-<sub>Un tableau de bord complet, assemblé uniquement avec des composants DSFRKit. <a href="https://ra-nouvelle-aquitaine.github.io/dsfrkit/example/#/gestion">Ouvrez-le</a>, tout fonctionne.</sub>
+<sub>Un tableau de bord complet, assemblé avec les composants et les couleurs de DSFRKit. <a href="https://ra-nouvelle-aquitaine.github.io/dsfrkit/example/#/gestion">Ouvrez-le</a>, tout fonctionne.</sub>
 
 </div>
 

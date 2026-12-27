@@ -213,6 +213,8 @@ export function PublicLayout({
             <a href={to('/accessibilite')}>Accessibilité&nbsp;: partiellement conforme</a>
             <a href={to('/mentions-legales')}>Mentions légales</a>
             <a href={to('/donnees-personnelles')}>Données personnelles</a>
+            {/* Comme le prévoit le DSFR ; seul accès au thème sous lg */}
+            <ThemeToggle size="sm" className="min-h-0 p-0 font-normal hover:bg-transparent" />
           </FooterLegalLinks>
         </FooterBottom>
       </Footer>

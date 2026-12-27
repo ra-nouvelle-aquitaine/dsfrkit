@@ -4,7 +4,11 @@ import {
   Button,
   Checkbox,
   DatePicker,
-  type DateRange,
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
   Sheet,
   SheetContent,
   SheetDescription,
@@ -14,29 +18,12 @@ import {
   SheetTrigger,
 } from '@dsfrkit/react'
 import { type FormEvent, useRef, useState } from 'react'
-import { type AideId, aides } from '../lib/aides'
+import { aides } from '../lib/aides'
 import { type Statut, statuts } from '../lib/demandes'
 import { etablissementOptions } from '../lib/etablissements'
-
-export type Filtres = {
-  statuts: Statut[]
-  aides: AideId[]
-  etablissement: string
-  periode?: DateRange
-}
-
-export const filtresVides: Filtres = { statuts: [], aides: [], etablissement: '' }
-
-/** Une période ne filtre la liste que si elle a une date de début et une date de fin. */
-export const hasPeriode = (
-  periode: DateRange | undefined
-): periode is DateRange & { from: Date; to: Date } => Boolean(periode?.from && periode.to)
-
-export const countFiltres = (filtres: Filtres) =>
-  filtres.statuts.length +
-  filtres.aides.length +
-  (filtres.etablissement ? 1 : 0) +
-  (hasPeriode(filtres.periode) ? 1 : 0)
+import { countFiltres, type Filtres, filtresVides, hasPeriode } from '../lib/filtres'
+import { agents } from '../lib/service'
+import { DELAI_JOURS } from '../lib/suivi'
 
 const toggle = <T,>(list: T[], value: T, checked: boolean) =>
   checked ? [...list, value] : list.filter((item) => item !== value)
@@ -140,6 +127,40 @@ export function FiltresDemandesSheet({
                 />
               ))}
             </fieldset>
+
+            <fieldset className="m-0 space-y-3 border-0 p-0">
+              <legend className="mb-3 text-base font-bold leading-6">Délai</legend>
+              <Checkbox
+                label="En retard seulement"
+                hint={`Sans décision après ${DELAI_JOURS} jours`}
+                checked={draft.retard}
+                onCheckedChange={(checked) => setDraft((d) => ({ ...d, retard: checked === true }))}
+              />
+            </fieldset>
+
+            <div>
+              <label htmlFor="filtre-instructeur" className="mb-2 block text-base leading-6">
+                Instruction par
+              </label>
+              <Select
+                value={draft.instructeur || 'tous'}
+                onValueChange={(value) =>
+                  setDraft((d) => ({ ...d, instructeur: value === 'tous' ? '' : value }))
+                }
+              >
+                <SelectTrigger id="filtre-instructeur">
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="tous">Toute l’équipe</SelectItem>
+                  {agents.map((agent) => (
+                    <SelectItem key={agent.id} value={agent.id}>
+                      {agent.name}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+            </div>
 
             {/* Liste longue aux libellés qui se répètent : Autocomplete avec description */}
             <Autocomplete

@@ -12,13 +12,37 @@ import {
   TooltipTrigger,
 } from '@dsfrkit/react'
 import { useState } from 'react'
+import { type Demande, useDemandes } from '../lib/demandes'
+import { formatDayMonth, plural } from '../lib/format'
 import { to } from '../lib/router'
+import { currentAgent } from '../lib/service'
+import { priorites } from '../lib/suivi'
 
-const notifications = [
-  { id: '1', label: 'Nouvelle demande ECO-2026-0001 à instruire', when: 'Il y a 5 min' },
-  { id: '3', label: 'Pièce reçue pour ECO-2026-0003', when: 'Il y a 2 h' },
-  { id: '6', label: 'Demande ECO-2026-0006 réaffectée', when: 'Hier' },
-]
+/** Ce qui concerne l'agent connecté : dépôt du jour, échéance la plus proche, pièce à relancer. */
+const notificationsDe = (demandes: Demande[]) => {
+  const miennes = demandes.filter((demande) => demande.instructeur === currentAgent.id)
+  const aSuivre = priorites(miennes)
+  const nouvelle = miennes.find((demande) => demande.statut === 'a-instruire')
+  const proche = aSuivre.find(({ motif }) => motif === 'echeance')
+  const relance = aSuivre.find(({ motif }) => motif === 'relance')
+  return [
+    nouvelle && {
+      id: nouvelle.id,
+      label: `Nouvelle demande ${nouvelle.reference} à instruire`,
+      when: `Déposée le ${formatDayMonth(nouvelle.depot)}`,
+    },
+    proche && {
+      id: proche.demande.id,
+      label: `La demande ${proche.demande.reference} arrive à échéance`,
+      when: proche.jours === 0 ? 'Aujourd’hui' : `Dans ${plural(proche.jours, 'jour')}`,
+    },
+    relance && {
+      id: relance.demande.id,
+      label: `Pièce toujours attendue pour ${relance.demande.reference}`,
+      when: `Depuis ${plural(relance.jours, 'jour')}`,
+    },
+  ].filter((item) => item !== undefined)
+}
 
 /**
  * Petit contenu interactif ancré à un bouton (une liste de liens) : `Popover`.
@@ -26,6 +50,7 @@ const notifications = [
  */
 export function NotificationsPopover() {
   const [open, setOpen] = useState(false)
+  const notifications = notificationsDe(useDemandes())
   const label = `Notifications, ${notifications.length} non lues`
 
   return (
@@ -34,8 +59,14 @@ export function NotificationsPopover() {
       <Tooltip>
         <TooltipTrigger asChild>
           <PopoverTrigger asChild>
-            <Button variant="ghost" size="sm" aria-label={label}>
-              <Indicator count={notifications.length} placement="corner" aria-hidden="true">
+            <Button variant="tertiary" className="w-10 px-0" aria-label={label}>
+              <Indicator
+                count={notifications.length}
+                show={notifications.length > 0}
+                variant="info"
+                placement="corner"
+                aria-hidden="true"
+              >
                 <RiNotification3LineIcon size={20} aria-hidden="true" />
               </Indicator>
             </Button>

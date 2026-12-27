@@ -33,7 +33,7 @@ export function AidePage({ aide }: { aide: Aide }) {
     <>
       <Container size="xl">
         <PageBreadcrumb
-          className="pt-4"
+          className="mb-6 pt-4"
           items={[{ label: 'Accueil', href: to('/') }, { label: 'Aides' }, { label: aide.title }]}
         />
       </Container>

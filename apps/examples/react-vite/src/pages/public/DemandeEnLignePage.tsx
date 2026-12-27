@@ -24,7 +24,7 @@ export function DemandeEnLignePage({ aide }: { aide: Aide }) {
   return (
     <Container size="xl">
       <PageBreadcrumb
-        className="pt-4"
+        className="mb-6 pt-4"
         items={[
           { label: 'Accueil', href: to('/') },
           { label: aide.title, href: to(`/aides/${aide.id}`) },

@@ -14,7 +14,9 @@ export function usePageTitle(title: string) {
  * que le lecteur d'écran annonce le nouvel écran (RGAA 12.x). Rien au premier
  * affichage. Appelé une fois, à la racine (App.tsx), pour tous les gabarits.
  */
-export function useFocusOnRouteChange(route: string) {
+export function useFocusOnRouteChange(fullRoute: string) {
+  // Les filtres d'une liste (« ?statut=… ») ne changent pas d'écran
+  const route = fullRoute.split('?')[0]
   // Route précédente plutôt qu'un drapeau « premier rendu » : le double montage
   // de StrictMode ne doit pas déplacer le focus au chargement
   const previousRoute = useRef(route)

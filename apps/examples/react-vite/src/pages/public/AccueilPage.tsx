@@ -269,7 +269,7 @@ export function AccueilPage() {
                       <CardTitle as="h3">{actualite.title}</CardTitle>
                       <CardDescription>{actualite.description}</CardDescription>
                     </CardHeader>
-                    <CardFooter>
+                    <CardFooter className="mt-auto pt-4">
                       <Link href={actualite.href}>
                         Lire la suite<span className="sr-only">&nbsp;: {actualite.title}</span>
                       </Link>

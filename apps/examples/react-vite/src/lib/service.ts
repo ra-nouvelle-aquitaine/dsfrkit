@@ -13,8 +13,23 @@ export const SERVICE = {
   demoNotice: 'Site de démonstration de DSFRKit : Écoliance est un service fictif.',
 } as const
 
-export const currentAgent = {
-  name: 'Camille Martin',
-  initials: 'CM',
-  role: 'Instructrice',
+export type Agent = { id: string; name: string; initials: string; role: string }
+
+/** Équipe d'instruction, inventée elle aussi. */
+export const agents: Agent[] = [
+  { id: 'camille', name: 'Camille Martin', initials: 'CM', role: 'Instructrice' },
+  { id: 'sacha', name: 'Sacha Maquette', initials: 'SM', role: 'Instruction' },
+  { id: 'nour', name: 'Nour Prototype', initials: 'NP', role: 'Instruction' },
+  { id: 'alix', name: 'Alix Démo', initials: 'AD', role: 'Coordination' },
+]
+
+export const findAgent = (id: string) => agents.find((agent) => agent.id === id)
+
+/** Agent connecté. */
+export const currentAgent = agents[0]
+
+/** Période de dépôt des demandes. */
+export const CAMPAGNE = {
+  debut: new Date(2026, 7, 24),
+  fin: new Date(2026, 9, 31),
 }
