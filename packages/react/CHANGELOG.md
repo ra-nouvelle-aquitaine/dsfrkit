@@ -1,3 +1,8 @@
+# [v1.13.4](https://github.com/ra-nouvelle-aquitaine/dsfrkit/compare/@dsfrkit/react@1.13.3...@dsfrkit/react@1.13.4) (2026-12-27)
+
+## 🐛 Corrections de bugs
+- [`3c1f6a8`](https://github.com/ra-nouvelle-aquitaine/dsfrkit/commit/3c1f6a8)  paquet react : titres, logo d&#x27;en-tête et icône de thème
+
 # [v1.13.3](https://github.com/ra-nouvelle-aquitaine/dsfrkit/compare/@dsfrkit/react@1.13.2...@dsfrkit/react@1.13.3) (2026-12-27)
 
 ## 🐛 Corrections de bugs
