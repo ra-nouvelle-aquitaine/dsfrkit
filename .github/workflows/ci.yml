@@ -30,6 +30,16 @@ jobs:
       - name: Lint
         run: pnpm lint
 
+      # Les fiches pour les IA sont générées depuis le code et les stories : elles doivent suivre.
+      - name: Check llms files
+        run: |
+          pnpm generate:llms
+          if [ -n "$(git status --porcelain -- apps/docs/public)" ]; then
+            git status --short -- apps/docs/public
+            echo "::error::Fiches llms pas à jour : lancer « pnpm generate:llms » et commiter le résultat."
+            exit 1
+          fi
+
       - name: Typecheck
         run: pnpm typecheck
 
