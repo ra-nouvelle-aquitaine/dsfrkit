@@ -46,16 +46,6 @@
       "import": "./dist/components/navigation/index.mjs",
       "require": "./dist/components/navigation/index.js"
     },
-    "./layout": {
-      "types": "./dist/components/layout/index.d.ts",
-      "import": "./dist/components/layout/index.mjs",
-      "require": "./dist/components/layout/index.js"
-    },
-    "./dashboard": {
-      "types": "./dist/components/dashboard/index.d.ts",
-      "import": "./dist/components/dashboard/index.mjs",
-      "require": "./dist/components/dashboard/index.js"
-    },
     "./components/*": {
       "types": "./dist/components/*.d.ts",
       "import": "./dist/components/*.mjs",
