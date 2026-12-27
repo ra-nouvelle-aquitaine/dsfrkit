@@ -293,9 +293,10 @@ const HeaderBrand = React.forwardRef<HTMLDivElement, HeaderBrandProps>(
   ({ className, logo, serviceTitle, serviceTagline, href = '/', ...props }, ref) => (
     <div ref={ref} className={cn('flex items-center gap-4', className)} {...props}>
       {logo && (
+        // Marge négative : le logo s'aligne sur le contenu, seul le fond du survol déborde
         <RouterAnchor
           href={href}
-          className="flex-shrink-0 p-2 hover:bg-background-alt transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          className="-ml-2 flex-shrink-0 p-2 hover:bg-background-alt transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
         >
           {logo}
         </RouterAnchor>
