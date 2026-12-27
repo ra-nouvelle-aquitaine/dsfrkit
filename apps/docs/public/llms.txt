@@ -54,6 +54,7 @@ Voici la liste exhaustive des exports publics de `@dsfrkit/react`, générée de
 - [Card](llms/card.md) (Card, CardBody, CardContent, CardDescription, CardFooter, CardHeader, CardImage, CardTitle, cardVariants) : Carte : bloc qui présente un élément d'une liste (actualité, ressource, démarche) avec un titre, une description et, au besoin, une image et des actions.
 - [Checkbox](llms/checkbox.md) (Checkbox, checkboxVariants) : Case à cocher : coche une option indépendante, ou plusieurs options d'une liste courte, dans un formulaire.
 - [Code](llms/code.md) : Fragment de code ou de commande affiché dans le fil du texte (balise code).
+- [CodeBlock](llms/code-block.md) : Bloc de code sur plusieurs lignes, avec un bouton qui le copie et confirme la copie.
 - [Command](llms/command.md) (Command, CommandDialog, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList, CommandSeparator, CommandShortcut) : Palette de commandes : champ de recherche suivi d'une liste filtrée d'actions et de destinations, navigable au clavier.
 - [ConsentBanner](llms/consent.md) (ConsentBanner, ConsentBannerActions, ConsentBannerContent, ConsentBannerTitle) : Bandeau de consentement aux cookies, fixé en bas de l'écran, conforme au modèle du DSFR et aux recommandations de la CNIL.
 - [Container](llms/container.md) : Conteneur centré qui limite la largeur du contenu et applique les marges latérales de la page.

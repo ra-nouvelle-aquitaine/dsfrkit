@@ -60,6 +60,7 @@ const buttonGroupItemVariants = cva(
 type ButtonGroupContextValue = {
   size?: 'sm' | 'md' | 'lg'
   type?: 'single' | 'multiple'
+  required?: boolean
 }
 const ButtonGroupContext = React.createContext<ButtonGroupContextValue>({})
 
@@ -79,6 +80,12 @@ export interface ButtonGroupSingleProps extends ButtonGroupBaseProps {
   value?: string
   defaultValue?: string
   onValueChange?: (value: string) => void
+  /**
+   * Garde toujours une option choisie : un clic sur le segment actif ne le désélectionne plus.
+   * Donner aussi `value` ou `defaultValue`, pour partir d'une option choisie.
+   * @default false
+   */
+  required?: boolean
 }
 
 export interface ButtonGroupMultipleProps extends ButtonGroupBaseProps {
@@ -86,6 +93,7 @@ export interface ButtonGroupMultipleProps extends ButtonGroupBaseProps {
   value?: string[]
   defaultValue?: string[]
   onValueChange?: (value: string[]) => void
+  required?: never
 }
 
 export type ButtonGroupProps = ButtonGroupSingleProps | ButtonGroupMultipleProps
@@ -95,7 +103,7 @@ export type ButtonGroupProps = ButtonGroupSingleProps | ButtonGroupMultipleProps
  *
  * @example
  * ```tsx
- * <ButtonGroup type="single" defaultValue="carte">
+ * <ButtonGroup type="single" required defaultValue="carte" aria-label="Affichage">
  *   <ButtonGroupItem value="carte">Carte</ButtonGroupItem>
  *   <ButtonGroupItem value="liste">Liste</ButtonGroupItem>
  *   <ButtonGroupItem value="tableau">Tableau</ButtonGroupItem>
@@ -110,13 +118,14 @@ const ButtonGroup = React.forwardRef<HTMLDivElement, ButtonGroupProps>((props, r
     children,
     'aria-label': ariaLabel,
     'aria-labelledby': ariaLabelledBy,
+    required,
     ...rest
   } = props
   const legendId = React.useId()
 
   const contextValue = React.useMemo(
-    () => ({ size: size ?? 'md', type: props.type }),
-    [size, props.type]
+    () => ({ size: size ?? 'md', type: props.type, required }),
+    [size, props.type, required]
   )
 
   const inner = (
@@ -132,6 +141,7 @@ const ButtonGroup = React.forwardRef<HTMLDivElement, ButtonGroupProps>((props, r
           className
         )}
         role={props.type === 'single' ? 'radiogroup' : 'group'}
+        aria-required={(props.type === 'single' && required) || undefined}
         aria-label={ariaLabel}
         aria-labelledby={ariaLabelledBy ?? (legend ? legendId : undefined)}
         {...(rest as React.ComponentPropsWithoutRef<typeof ToggleGroupPrimitive.Root>)}
@@ -169,8 +179,22 @@ export interface ButtonGroupItemProps
 const ButtonGroupItem = React.forwardRef<
   React.ComponentRef<typeof ToggleGroupPrimitive.Item>,
   ButtonGroupItemProps
->(({ className, children, onKeyDown, ...props }, ref) => {
+>(({ className, children, onClick, onKeyDown, ...props }, ref) => {
   const context = React.useContext(ButtonGroupContext)
+
+  const handleClick = (event: React.MouseEvent<HTMLButtonElement>) => {
+    onClick?.(event)
+
+    // Radix désélectionne le segment actif au second clic, sauf si l'événement est
+    // annulé. Entrée et Espace passent aussi par ici.
+    if (
+      context.required &&
+      context.type === 'single' &&
+      event.currentTarget.getAttribute('aria-checked') === 'true'
+    ) {
+      event.preventDefault()
+    }
+  }
 
   const handleKeyDown = React.useCallback(
     (event: React.KeyboardEvent<HTMLButtonElement>) => {
@@ -226,6 +250,7 @@ const ButtonGroupItem = React.forwardRef<
     <ToggleGroupPrimitive.Item
       ref={ref}
       className={cn(buttonGroupItemVariants({ size: context.size, className }))}
+      onClick={handleClick}
       onKeyDown={handleKeyDown}
       {...props}
     >

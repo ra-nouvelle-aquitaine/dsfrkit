@@ -33,6 +33,7 @@ export default defineConfig({
     'src/components/ui/card.tsx',
     'src/components/ui/checkbox.tsx',
     'src/components/ui/code.tsx',
+    'src/components/ui/code-block.tsx',
     'src/components/ui/command.tsx',
     'src/components/ui/consent.tsx',
     'src/components/ui/container.tsx',
